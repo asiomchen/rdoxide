@@ -13,7 +13,10 @@ use crate::graphmol::atom::{Atom, ChiralType, HybridizationType};
 use crate::graphmol::bond::{Bond, BondDir, BondType};
 use crate::graphmol::canon::{AtomColor, FragmentOptions, MolStackElem, canonicalize_fragment};
 use crate::graphmol::periodic_table::PeriodicTable;
-use crate::graphmol::queries::{AtomQuery, BondQuery, MASS_INTEGER_CONVERSION_FACTOR, QueryKind};
+use crate::graphmol::queries::{
+    AtomQuery, BondQuery, MASS_INTEGER_CONVERSION_FACTOR, QueryKind, RangeQueryType,
+    range_query_type,
+};
 use crate::graphmol::ring_info::FindRingType;
 use crate::graphmol::romol::ROMol;
 use crate::rdgeneral::common_properties as cp;
@@ -142,25 +145,7 @@ fn atom_smarts_simple(
     check_for_symbol: bool,
 ) -> Result<String> {
     let equery = eq_val(query);
-    let mut descrip = query.description.as_str();
-    #[derive(PartialEq)]
-    enum Mods {
-        None,
-        Range,
-        Less,
-        Greater,
-    }
-    let mut mods = Mods::None;
-    if let Some(d) = descrip.strip_prefix("range_") {
-        mods = Mods::Range;
-        descrip = d;
-    } else if let Some(d) = descrip.strip_prefix("less_") {
-        mods = Mods::Less;
-        descrip = d;
-    } else if let Some(d) = descrip.strip_prefix("greater_") {
-        mods = Mods::Greater;
-        descrip = d;
-    }
+    let (mods, descrip) = range_query_type(&query.description);
     let mut res = String::new();
     let mut has_val = false;
     let mut simple = |s: &str, val: bool, paren: bool, res: &mut String, has_val: &mut bool| {
@@ -189,7 +174,7 @@ fn atom_smarts_simple(
         "AtomMinRingSize" => simple("r", true, true, &mut res, &mut has_val),
         "AtomRingSize" => simple("k", true, true, &mut res, &mut has_val),
         "AtomInNRings" => {
-            let hv = mods == Mods::None && equery.is_some_and(|v| v >= 0);
+            let hv = mods == RangeQueryType::Equal && equery.is_some_and(|v| v >= 0);
             simple("R", hv, true, &mut res, &mut has_val);
         }
         "AtomHasHeteroatomNeighbors" => simple("z", false, true, &mut res, &mut has_val),
@@ -200,7 +185,7 @@ fn atom_smarts_simple(
             let val = equery.unwrap_or(0);
             let neg_first = descrip == "AtomFormalCharge";
             res.push(if (val < 0) == neg_first { '-' } else { '+' });
-            if mods == Mods::None && val.abs() != 1 {
+            if mods == RangeQueryType::Equal && val.abs() != 1 {
                 res += &val.abs().to_string();
             }
             *need_paren = true;
@@ -260,11 +245,11 @@ fn atom_smarts_simple(
             res.push('*');
         }
     }
-    if mods != Mods::None {
+    if mods != RangeQueryType::Equal {
         res.push('{');
         match mods {
-            Mods::Less => res += &format!("{}-", equery.unwrap_or(0)),
-            Mods::Range => {
+            RangeQueryType::Less => res += &format!("{}-", equery.unwrap_or(0)),
+            RangeQueryType::Range => {
                 let QueryKind::Range { lower, upper, .. } = query.kind else {
                     return Err(RDKitError::invariant(
                         "query could not be converted to range query",
@@ -272,8 +257,8 @@ fn atom_smarts_simple(
                 };
                 res += &format!("{lower}-{upper}");
             }
-            Mods::Greater => res += &format!("-{}", equery.unwrap_or(0)),
-            Mods::None => {}
+            RangeQueryType::Greater => res += &format!("-{}", equery.unwrap_or(0)),
+            RangeQueryType::Equal => {}
         }
         res.push('}');
     } else if has_val {
@@ -426,6 +411,20 @@ fn bond_smarts_simple(
     Ok(match q.description.as_str() {
         "BondNull" => "~".into(),
         "BondInRing" => "@".into(),
+        d if range_query_type(d).1 == "BondInNRings" => match (range_query_type(d).0, &q.kind) {
+            (RangeQueryType::Equal, _) if q.val < 0 => "@".into(),
+            (RangeQueryType::Equal, _) => format!("@{{{}}}", q.val),
+            (RangeQueryType::Less, _) => format!("@{{{}-}}", q.val),
+            (RangeQueryType::Greater, _) => format!("@{{-{}}}", q.val),
+            (RangeQueryType::Range, QueryKind::Range { lower, upper, .. }) => {
+                format!("@{{{lower}-{upper}}}")
+            }
+            _ => {
+                return Err(RDKitError::invariant(
+                    "query could not be converted to range query",
+                ));
+            }
+        },
         "SingleOrAromaticBond" => match bond.bond_dir() {
             BondDir::EndDownRight => "\\".into(),
             BondDir::EndUpRight => "/".into(),
@@ -476,7 +475,7 @@ fn recurse_bond_smarts(
     let (mut f1, mut f2) = (0u32, 0u32);
     let is_comp = |d: &str| d == "BondOr" || d == "BondAnd";
     let mut csmarts1;
-    let mut csmarts2 = String::new();
+    let mut csmarts2;
     if !is_comp(&child1.description) {
         csmarts1 = bond_smarts_simple(bond, child1, atom_to_left, params)?;
         if negate ^ child1.negate {
@@ -498,8 +497,7 @@ fn recurse_bond_smarts(
             csmarts2 = format!("!{csmarts2}");
         }
     } else {
-        // note: upstream assigns this to csmarts1
-        csmarts1 = recurse_bond_smarts(
+        csmarts2 = recurse_bond_smarts(
             bond,
             child2,
             negate ^ child2.negate,

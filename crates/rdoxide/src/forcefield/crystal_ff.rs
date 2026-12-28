@@ -291,8 +291,7 @@ impl ForceFieldContrib for TorsionAngleContribs {
             let cos_phi5 = cos_phi * cos_phi4;
             let k = &t.force_constants;
             let s = t.signs.map(f64::from);
-            // dE/dPhi is independent of the cartesians. Like upstream, the
-            // sixth term uses the constant and sign of the fifth.
+            // dE/dPhi is independent of the cartesians.
             let de_dphi = -k[0] * s[0] * sin_phi
                 - 2.0 * k[1] * s[1] * (2.0 * cos_phi * sin_phi)
                 - 3.0 * k[2] * s[2] * (4.0 * cos_phi2 * sin_phi - sin_phi)
@@ -302,9 +301,10 @@ impl ForceFieldContrib for TorsionAngleContribs {
                     * s[4]
                     * (16.0 * cos_phi4 * sin_phi - 12.0 * cos_phi2 * sin_phi + sin_phi)
                 - 6.0
-                    * k[4]
-                    * s[4]
-                    * (32.0 * cos_phi5 * sin_phi - 32.0 * cos_phi3 * sin_phi + 6.0 * sin_phi);
+                    * k[5]
+                    * s[5]
+                    * (32.0 * cos_phi5 * sin_phi - 32.0 * cos_phi3 * sin_phi
+                        + 6.0 * cos_phi * sin_phi);
             // the tolerance is the recommendation of Niketic and Rasmussen
             let sin_term = -de_dphi
                 * if is_double_zero(sin_phi) {

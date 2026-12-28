@@ -15,10 +15,10 @@ use crate::geometry::Point3D;
 use crate::graphmol::atom::{Atom, ChiralType, HybridizationType};
 use crate::graphmol::bond::{Bond, BondDir, BondStereo, BondType};
 use crate::graphmol::conformer::Conformer;
-use crate::graphmol::find_rings::find_ring_families;
 use crate::graphmol::monomer_info::{AtomMonomerInfo, AtomMonomerType};
 use crate::graphmol::queries::{
     AtomFn, AtomQuery, BondFn, BondQuery, PropValue, Query, QueryKind, QueryMol, QueryTarget,
+    RangeQueryType, range_query_type,
 };
 use crate::graphmol::ring_info::FindRingType;
 use crate::graphmol::romol::ROMol;
@@ -772,21 +772,13 @@ fn build_base_query<F: QueryTarget>(r: &mut R<'_>, tag: u8, version: i32) -> Res
 /// `QueryOps::finalizeQueryFromDescription` (atoms)
 pub(crate) fn finalize_atom_query(q: &mut AtomQuery) -> Result<()> {
     let full = q.description.clone();
-    let (descr, qtype) = if let Some(d) = full.strip_prefix("range_") {
-        (d, 'r')
-    } else if let Some(d) = full.strip_prefix("less_") {
-        (d, 'l')
-    } else if let Some(d) = full.strip_prefix("greater_") {
-        (d, 'g')
-    } else {
-        (full.as_str(), 'e')
-    };
+    let (qtype, descr) = range_query_type(&full);
     let f = match descr {
         "AtomRingBondCount" => AtomFn::RingBondCount,
         "AtomHasRingBond" => AtomFn::HasRingBond,
         "AtomRingSize" => match qtype {
-            'e' => AtomFn::RingSize(q.val),
-            'r' => match q.kind {
+            RangeQueryType::Equal => AtomFn::RingSize(q.val),
+            RangeQueryType::Range => match q.kind {
                 QueryKind::Range {
                     lower,
                     upper,
@@ -800,13 +792,13 @@ pub(crate) fn finalize_atom_query(q: &mut AtomQuery) -> Result<()> {
                 },
                 _ => return Err(pickle_error("bad range query type")),
             },
-            'l' => AtomFn::RingSizeRange {
+            RangeQueryType::Less => AtomFn::RingSizeRange {
                 lower: q.val,
                 upper: -1,
                 lower_open: false,
                 upper_open: false,
             },
-            _ => AtomFn::RingSizeRange {
+            RangeQueryType::Greater => AtomFn::RingSizeRange {
                 lower: -1,
                 upper: q.val,
                 lower_open: false,
@@ -858,7 +850,7 @@ pub(crate) fn finalize_atom_query(q: &mut AtomQuery) -> Result<()> {
 
 /// `QueryOps::finalizeQueryFromDescription` (bonds)
 pub(crate) fn finalize_bond_query(q: &mut BondQuery) -> Result<()> {
-    let f = match q.description.as_str() {
+    let f = match range_query_type(&q.description).1 {
         "BondRingSize" => {
             if !(3..=20).contains(&q.val) {
                 return Err(RDKitError::range("tgt", q.val, 20));
@@ -1712,18 +1704,15 @@ fn depickle_body(
     }
     let mut tag = r.tag(version)?;
     let ring_type = match tag {
-        BEGINSSSR => Some((FindRingType::Sssr, true)),
-        BEGINSYMMSSSR => Some((FindRingType::SymmSssr, true)),
-        BEGINFASTFIND => Some((FindRingType::Fast, false)),
-        BEGINFINDOTHERORUNKNOWN => Some((FindRingType::OtherOrUnknown, false)),
+        BEGINSSSR => Some(FindRingType::Sssr),
+        BEGINSYMMSSSR => Some(FindRingType::SymmSssr),
+        BEGINFASTFIND => Some(FindRingType::Fast),
+        BEGINFINDOTHERORUNKNOWN => Some(FindRingType::OtherOrUnknown),
         _ => None,
     };
-    if let Some((rt, families)) = ring_type {
+    if let Some(rt) = ring_type {
         read_rings(r, &mut mol, version, rt, wide)?;
         tag = r.tag(version)?;
-        if families {
-            find_ring_families(&mut mol, false, false)?;
-        }
     }
     if tag == BEGINSGROUP {
         let n = r.i32()?;
@@ -1874,8 +1863,8 @@ fn read_rings(
     mol.ring_info_mut().preallocate(na, nb);
     for _ in 0..n {
         let size = r.t(wide)?;
-        if size < 0 {
-            return Err(pickle_error("negative ring size"));
+        if size <= 0 {
+            return Err(pickle_error("invalid ring size"));
         }
         let size = size as usize;
         let mut atoms = Vec::with_capacity(size);
@@ -1895,11 +1884,11 @@ fn read_rings(
                 }
                 *b = v as i32;
             }
-        } else if size > 0 {
+        } else {
             let between = |x: i32, y: i32| -> Result<i32> {
                 mol.bond_idx_between(x as u32, y as u32)
                     .map(|b| b as i32)
-                    .ok_or_else(|| pickle_error("ring bond not found"))
+                    .ok_or_else(|| pickle_error("ring-bond not found"))
             };
             for j in 1..size {
                 bonds[j - 1] = between(atoms[j - 1], atoms[j])?;

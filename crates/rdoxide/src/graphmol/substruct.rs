@@ -21,7 +21,7 @@ use crate::graphmol::atom::{Atom, ChiralType};
 use crate::graphmol::bond::{BondStereo, BondType};
 use crate::graphmol::generic_groups::generic_atom_matcher;
 use crate::graphmol::queries::{
-    AtomQuery, BondQuery, QueryKind, RecursionSets, atom_queries_match, has_recursive_query,
+    AtomQuery, QueryKind, RecursionSets, has_recursive_query, queries_match,
 };
 use crate::graphmol::romol::ROMol;
 use crate::graphmol::stereo_group::StereoGroupType;
@@ -501,51 +501,6 @@ fn bond_match(query: &ROMol, qb: u32, mol: &ROMol, mb: u32, rec: &RecursionSets)
     }
 }
 
-/// `queriesMatch` (QueryBond.cpp)
-fn bond_queries_match(q1: &BondQuery, q2: &BondQuery) -> bool {
-    const EQ: [&str; 6] = [
-        "BondRingSize",
-        "BondMinRingSize",
-        "BondOrder",
-        "BondDir",
-        "BondInRing",
-        "BondInNRings",
-    ];
-    let (d1, d2) = (q1.description.as_str(), q2.description.as_str());
-    if d1 == "BondNull" || d2 == "BondNull" {
-        true
-    } else if d1 == "BondOr" {
-        q1.children.iter().any(|c1| {
-            if d2 == "BondOr" {
-                q2.children.iter().any(|c2| bond_queries_match(c1, c2))
-            } else {
-                bond_queries_match(c1, q2)
-            }
-        })
-    } else if d1 == "BondAnd" {
-        q1.children.iter().all(|c1| {
-            if d2 == "BondAnd" {
-                q2.children.iter().any(|c2| bond_queries_match(c1, c2))
-            } else {
-                bond_queries_match(c1, q2)
-            }
-        })
-    } else if d2 == "BondOr" {
-        q2.children.iter().any(|c2| bond_queries_match(q1, c2))
-    } else if d2 == "BondAnd" {
-        // note: upstream inverts the child results here
-        !q2.children.iter().any(|c2| bond_queries_match(q1, c2))
-    } else if EQ.contains(&d1) {
-        if q1.negate == q2.negate {
-            q1.val == q2.val
-        } else {
-            q1.val != q2.val
-        }
-    } else {
-        false
-    }
-}
-
 /// `propertyCompat`
 fn property_compat(p1: &impl RDProps, p2: &impl RDProps, properties: &[String]) -> bool {
     let as_str = |v: &RDValue| v.to_rd_string();
@@ -598,7 +553,7 @@ impl<'a> Ctx<'a> {
         }
         let res = if self.ps.use_query_query_matches && qa.has_query() && ma.has_query() {
             match (qa.query(), ma.query()) {
-                (Some(q1), Some(q2)) => atom_queries_match(q1, q2),
+                (Some(q1), Some(q2)) => queries_match(q1, q2),
                 _ => false,
             }
         } else {
@@ -645,7 +600,7 @@ impl<'a> Ctx<'a> {
         let (t1, t2) = (b1.bond_type(), b2.bond_type());
         let res = if self.ps.use_query_query_matches && b1.has_query() && b2.has_query() {
             match (b1.query(), b2.query()) {
-                (Some(q1), Some(q2)) => bond_queries_match(q1, q2),
+                (Some(q1), Some(q2)) => queries_match(q1, q2),
                 _ => false,
             }
         } else if self.ps.aromatic_matches_conjugated

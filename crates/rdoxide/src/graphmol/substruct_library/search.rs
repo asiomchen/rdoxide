@@ -14,23 +14,29 @@ use crate::datastructs::ExplicitBitVect;
 use crate::error::{RDKitError, Result};
 use crate::graphmol::find_rings::{SymmetrizeSSSRAlgorithm, symmetrize_sssr};
 use crate::graphmol::generalized_substruct::{ExtendedQueryMol, has_substruct_match_xq};
-use crate::graphmol::queries::QueryKind;
+use crate::graphmol::queries::{AtomQuery, QueryKind};
 use crate::graphmol::romol::ROMol;
 use crate::graphmol::substruct::SubstructMatchParameters;
 use crate::graphmol::substruct_exists::substruct_has_match;
 use crate::graphmol::tautomer_query::TautomerQuery;
 use crate::rdgeneral::threads::{num_threads_to_use, par_map};
 
+/// `atom_query_needs_rings`: descends into recursive structures and the
+/// children of compound queries.
+fn atom_query_needs_rings(q: &AtomQuery) -> bool {
+    if let QueryKind::Recursive { mol, .. } = &q.kind {
+        return query_needs_rings(&mol.0);
+    }
+    q.description.contains("Ring") || q.children.iter().any(atom_query_needs_rings)
+}
+
 /// True if the query depends on ring information that a trusted-SMILES
 /// molecule does not carry (`query_needs_rings`).
 pub(super) fn query_needs_rings(query: &ROMol) -> bool {
-    let atoms = query.atoms().iter().any(|a| {
-        a.query().is_some_and(|q| {
-            q.describe(0).contains("Ring")
-                || (q.description == "RecursiveStructure"
-                    && matches!(&q.kind, QueryKind::Recursive { mol, .. } if query_needs_rings(&mol.0)))
-        })
-    });
+    let atoms = query
+        .atoms()
+        .iter()
+        .any(|a| a.query().is_some_and(atom_query_needs_rings));
     atoms
         || query
             .bonds()

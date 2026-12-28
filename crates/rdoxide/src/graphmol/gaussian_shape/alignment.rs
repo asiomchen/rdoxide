@@ -160,11 +160,7 @@ pub fn calc_shape_vol_and_grads(
 }
 
 /// `calcVolAndGrads` for the colour features: only features of the same type
-/// overlap.
-///
-/// Like upstream, the gradient converters are read from the start of the
-/// scratch space, i.e. those of the first fit atoms rather than the ones
-/// computed for the features (a quirk that is kept for compatibility).
+/// overlap. Their gradient converters start after those of the shape points.
 #[allow(clippy::too_many_arguments)]
 pub fn calc_color_vol_and_grads(
     refc: &[f64],
@@ -205,7 +201,13 @@ pub fn calc_color_vol_and_grads(
             let vij = 8.0 * kij * pi_ai_aj * pi_ai_aj.sqrt();
             vol += vij;
             if let Some((_, g)) = grads.as_mut() {
-                add_grads(g, grad_converters, 12 * j, 2.0 * vij * mult, [dx, dy, dz]);
+                add_grads(
+                    g,
+                    grad_converters,
+                    12 * (num_fit_shape + j),
+                    2.0 * vij * mult,
+                    [dx, dy, dz],
+                );
             }
         }
     }

@@ -628,7 +628,7 @@ impl ShapeInput {
         overlay_opts: &ShapeOverlayOptions,
     ) -> Result<([f64; 3], Option<ShapePair>)> {
         let mut best_sim = [-1.0; 3];
-        if self.max_possible_similarity(fit_shape, &ShapeOverlayOptions::default())? < threshold {
+        if self.max_possible_similarity(fit_shape, overlay_opts)? < threshold {
             return Ok((best_sim, None));
         }
         let mut best = None;
@@ -678,10 +678,10 @@ impl ShapeInput {
         for i in 0..self.num_shapes() {
             for j in 0..fit_shape.num_shapes() {
                 let sim = max_score(
-                    fit_shape.self_overlap_shape_vols[j],
                     self.self_overlap_shape_vols[i],
-                    fit_shape.self_overlap_color_vols[j],
+                    fit_shape.self_overlap_shape_vols[j],
                     self.self_overlap_color_vols[i],
+                    fit_shape.self_overlap_color_vols[j],
                     overlay_opts,
                 );
                 if sim > max_sim {

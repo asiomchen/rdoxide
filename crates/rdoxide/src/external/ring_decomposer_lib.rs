@@ -946,8 +946,8 @@ impl Data {
         total
     }
 
-    /// All relevant cycles, in `RDL_getRCyclesIterator` order.
-    pub fn relevant_cycles(&self) -> Vec<Cycle> {
+    /// The first `limit` relevant cycles, in `RDL_getRCyclesIterator` order.
+    pub fn relevant_cycles(&self, limit: usize) -> Vec<Cycle> {
         let mut out = Vec::new();
         for (b, g) in self.bcc.bcc_graphs.iter().enumerate() {
             let Some(u) = &self.per_bcc[b].urf_info else {
@@ -957,11 +957,14 @@ impl Data {
             for urf in &u.urfs {
                 for &fi in urf {
                     let f = &self.per_bcc[b].fams[fi];
-                    let paths_p = list_paths(f.r, f.p, g, spi);
-                    let paths_q = list_paths(f.r, f.q, g, spi);
+                    let paths_p = list_paths(f.r, f.p, g, spi, limit - out.len());
+                    let paths_q = list_paths(f.r, f.q, g, spi, limit - out.len());
                     // the C iterator advances the q-side fastest
                     for pp in &paths_p {
                         for pq in &paths_q {
+                            if out.len() == limit {
+                                return out;
+                            }
                             let mut cyc: Vec<bool> =
                                 pp.iter().zip(pq).map(|(a, b)| *a || *b).collect();
                             if f.x < NONE {
@@ -1025,9 +1028,9 @@ fn count_paths(a: u32, b: u32, v: usize, spi: &SPathInfo) -> f64 {
     nof_paths[a as usize]
 }
 
-/// All shortest paths from `p` back to `r` as edge bitsets, in the order the
+/// The first `limit` shortest paths from `p` back to `r` as edge bitsets, in the order the
 /// C `RDL_pathIterator` (mode 'b') produces them.
-fn list_paths(r: u32, p: u32, g: &Graph, spi: &SPathInfo) -> Vec<Vec<bool>> {
+fn list_paths(r: u32, p: u32, g: &Graph, spi: &SPathInfo, limit: usize) -> Vec<Vec<bool>> {
     struct Elem {
         p: u32,
         ai_index: usize,
@@ -1042,7 +1045,7 @@ fn list_paths(r: u32, p: u32, g: &Graph, spi: &SPathInfo) -> Vec<Vec<bool>> {
     }];
     loop {
         // one call of RDL_pathIteratorNext
-        if stack.is_empty() {
+        if stack.is_empty() || paths.len() == limit {
             break;
         }
         while let Some(top) = stack.last_mut() {
@@ -1151,7 +1154,7 @@ mod tests {
         ];
         let d = calculate(graph(8, &e)).unwrap();
         assert_eq!(d.sssr().len(), 5);
-        assert_eq!(d.relevant_cycles().len(), 6);
+        assert_eq!(d.relevant_cycles(100).len(), 6);
         assert_eq!(d.num_relevant_cycles(), 6.0);
     }
 

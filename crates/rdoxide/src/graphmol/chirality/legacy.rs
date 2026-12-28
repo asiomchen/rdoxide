@@ -784,6 +784,7 @@ pub(crate) fn find_chiral_atom_special_cases(
     mol: &mut ROMol,
     possible: &mut [bool],
     atom_ranks: &[u32],
+    allow_partial_groups: bool,
 ) -> Result<()> {
     possible.iter_mut().for_each(|x| *x = false);
     if !mol.ring_info().is_symm_sssr() {
@@ -825,8 +826,14 @@ pub(crate) fn find_chiral_atom_special_cases(
                 ring_stereo_atoms = v;
             }
         }
+        let mut tagged_atoms = vec![atom];
+        let mut complete_group = true;
         while let Some(ratom) = next_atoms.pop_front() {
             atoms_seen[ratom as usize] = true;
+            let tagged = mol.atom(ratom).chiral_tag() != ChiralType::Unspecified;
+            if tagged {
+                tagged_atoms.push(ratom);
+            }
             if mol.atom(ratom).chiral_tag() != ChiralType::Unspecified
                 && !mol.atom(ratom).has_prop(cp::_CIPCode)
                 && atom_is_candidate_for_ring_stereochem(mol, ratom, atom_ranks)?
@@ -844,6 +851,8 @@ pub(crate) fn find_chiral_atom_special_cases(
                     .set_prop(cp::_ringStereoAtoms, oring, true)?;
                 possible[ratom as usize] = true;
                 possible[atom as usize] = true;
+            } else if tagged {
+                complete_group = false;
             }
             let rbonds: Vec<u32> = mol.atom_bond_indices(ratom).collect();
             for b in rbonds {
@@ -859,7 +868,13 @@ pub(crate) fn find_chiral_atom_special_cases(
                 }
             }
         }
-        if !ring_stereo_atoms.is_empty() {
+        if !allow_partial_groups && !complete_group {
+            // inverting only part of a coupled ring system can change its stereoisomer
+            for a in tagged_atoms {
+                mol.atom_mut(a).clear_prop(cp::_ringStereoAtoms);
+                possible[a as usize] = false;
+            }
+        } else if !ring_stereo_atoms.is_empty() {
             mol.atom_mut(atom)
                 .set_prop(cp::_ringStereoAtoms, ring_stereo_atoms.clone(), true)?;
             for (ri, &entry) in ring_stereo_atoms.iter().enumerate() {
@@ -922,7 +937,8 @@ fn detect_atropisomers_post_sanitization(mol: &mut ROMol, clean_it: bool) -> Res
     for b in 0..mol.num_bonds() {
         if is_atrop(mol.bond(b).stereo())
             && mol.ring_info().num_bond_rings(b).unwrap_or(0) > 0
-            && mol.ring_info().min_bond_ring_size(b).unwrap_or(0) < 9
+            && mol.ring_info().min_bond_ring_size(b).unwrap_or(0)
+                < super::MIN_RING_SIZE_FOR_DOUBLE_BOND_STEREO
         {
             mol.bond_mut(b).set_stereo(BondStereo::StereoNone)?;
             removed = true;
@@ -1049,7 +1065,7 @@ pub fn legacy_stereo_perception(
             a.clear_prop(cp::_ringStereoAtoms);
         }
         let mut possible = vec![false; mol.num_atoms() as usize];
-        find_chiral_atom_special_cases(mol, &mut possible, &atom_ranks)?;
+        find_chiral_atom_special_cases(mol, &mut possible, &atom_ranks, true)?;
         for i in 0..mol.num_atoms() {
             let a = mol.atom(i);
             if a.chiral_tag() != ChiralType::Unspecified

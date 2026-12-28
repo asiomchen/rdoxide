@@ -489,7 +489,7 @@ impl DrawShape {
                     d.set_active_atm_idx(self.atom1, self.atom2);
                 }
                 d.set_active_bnd_idx(self.bond);
-                if p.len() == 3 || p.len() == 9 {
+                if p.len() == 3 || p.len() == 9 || p.len() == 12 {
                     d.draw_triangle(p[0], p[1], p[2], true)?;
                 }
                 if p.len() == 6 {
@@ -502,6 +502,13 @@ impl DrawShape {
                     }
                     d.set_colour(*col2);
                     d.draw_polygon(&[p[4], p[5], p[6], p[7]], true)?;
+                } else if p.len() == 12 {
+                    // the same, but the wedge end is not a straight line
+                    if d.split_bonds() {
+                        d.set_active_atm_idx(self.atom2, -1);
+                    }
+                    d.set_colour(*col2);
+                    d.draw_polygon(&[p[3], p[4], p[5], p[10], p[7], p[11]], true)?;
                 }
                 Ok(())
             }
@@ -667,7 +674,9 @@ impl DrawShape {
                     || (p.len() >= 6
                         && (does_triangle_intersect(rect, p[3], p[4], p[5], padding)
                             || (p.len() >= 9
-                                && does_triangle_intersect(rect, p[6], p[7], p[8], padding))))
+                                && does_triangle_intersect(rect, p[6], p[7], p[8], padding))
+                            || (p.len() == 12
+                                && does_triangle_intersect(rect, p[9], p[10], p[11], padding))))
             }
             ShapeKind::DashedWedge {
                 at1, end1, end2, ..

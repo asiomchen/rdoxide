@@ -4,7 +4,7 @@
 //! Copyright (C) 2003-2025 Greg Landrum and other RDKit contributors.
 //! Licensed under the BSD 3-Clause license (see LICENSES/RDKit-BSD-3-Clause.txt).
 
-use std::collections::{BTreeMap, BTreeSet, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, HashSet, VecDeque};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU8, Ordering};
 
@@ -799,6 +799,8 @@ fn legacy_symmetrize_sssr(
     include_hydrogen: bool,
 ) -> Result<Vec<Vec<i32>>> {
     let mut res = find_sssr(mol, include_dative, include_hydrogen)?;
+    // so that later code does not discard the extra rings
+    mol.ring_info_mut().initialize(FindRingType::SymmSssr);
     let fig = Figueras {
         mol,
         n_atoms: mol.num_atoms() as usize,
@@ -886,9 +888,7 @@ pub fn symmetrize_sssr(
             mol.ring_info_mut().preallocate(na, nb);
             find_ring_families(mol, include_dative, include_hydrogen)?;
         }
-        let mut res = mol.ring_info().atom_relevant_cycles()?;
-        // RDKit 2026.09.3 lists the rings by size, then by atoms
-        res.sort_by(|a, b| a.len().cmp(&b.len()).then_with(|| a.cmp(b)));
+        let res = mol.ring_info().atom_relevant_cycles()?;
         for ring in &res {
             let bonds = convert_to_bonds(ring, mol)?;
             mol.ring_info_mut().add_ring(ring.clone(), bonds)?;
@@ -899,12 +899,29 @@ pub fn symmetrize_sssr(
     }
 }
 
-/// Atom rings of the relevant cycles stored in RDL data (`RingInfo::atomRelevantCycles`).
+/// Beyond this many relevant cycles (plus one per ring family), `symmetrize_sssr` does not list them all.
+pub const MAX_SYMMETRIZED_RINGS: usize = 10000;
+
+/// Atom rings of the relevant cycles stored in RDL data (`RingInfo::atomRelevantCycles`), by size and then by atoms.
 pub fn atom_relevant_cycles(data: &rdl::Data) -> Vec<Vec<i32>> {
-    data.relevant_cycles()
-        .iter()
-        .map(rdl_cycle_to_atom_ring)
-        .collect()
+    let max = MAX_SYMMETRIZED_RINGS + data.num_urfs();
+    let cycles = data.relevant_cycles(max);
+    let mut res: Vec<Vec<i32>>;
+    if data.num_relevant_cycles() > max as f64 {
+        crate::rd_log_warning!(
+            "Number of relevant cycles truncated to {max}. Symmetric rings will not be correct."
+        );
+        // keep the SSSR rings first
+        res = data.sssr().iter().map(rdl_cycle_to_atom_ring).collect();
+        let sssr: HashSet<Vec<i32>> = res.iter().cloned().collect();
+        let others = cycles.iter().map(rdl_cycle_to_atom_ring);
+        res.extend(others.filter(|r| !sssr.contains(r)));
+        res.truncate(max);
+    } else {
+        res = cycles.iter().map(rdl_cycle_to_atom_ring).collect();
+    }
+    res.sort_by(ring_cmp);
+    res
 }
 
 #[cfg(test)]

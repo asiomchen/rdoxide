@@ -126,7 +126,7 @@ impl SubstructLibrary {
 
     /// The inverse of [`to_text`](Self::to_text).
     pub fn from_text(text: &str) -> Result<Self> {
-        Self::from_bytes(&base64_decode(text.trim().as_bytes()))
+        Self::from_bytes(&base64_decode(text.trim().as_bytes())?)
     }
 
     /// The inverse of [`to_bytes`](Self::to_bytes).

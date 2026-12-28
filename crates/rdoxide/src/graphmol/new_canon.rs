@@ -55,7 +55,16 @@ impl BondHolder {
     }
 
     fn flip_if_needed(st: &mut BondStereo, ctrl: &[Option<u32>; 4], atoms: &[CanonAtom]) {
+        if !matches!(st, BondStereo::StereoCis | BondStereo::StereoTrans) {
+            return;
+        }
         let idx = |o: Option<u32>| o.map(|a| atoms[a as usize].index);
+        let tied = |a, b| idx(a).is_some() && idx(a) == idx(b);
+        if tied(ctrl[1], ctrl[0]) || tied(ctrl[3], ctrl[2]) {
+            // the current partition can't choose a reference on this end yet
+            *st = BondStereo::StereoNone;
+            return;
+        }
         let mut flip = false;
         if let (Some(c1), Some(c0)) = (idx(ctrl[1]), idx(ctrl[0])) {
             if c1 > c0 {
@@ -1090,13 +1099,19 @@ fn rank_with_functor<F: Comparer + UseNbrs>(
     let mut branching = false;
     let ri = mol.ring_info();
     for i in 0..n {
-        let oi = p.order[i] as u32;
-        if ri.is_initialized() && ri.num_atom_rings(oi).unwrap_or(0) != 0 {
-            if p.count[oi as usize] > 2 {
-                sym_ring_atoms += p.count[oi as usize] as u32;
+        let num_rings = if ri.is_initialized() {
+            ri.num_atom_rings(i as u32).unwrap_or(0)
+        } else {
+            0
+        };
+        if num_rings != 0 {
+            // a partition can have atoms with different ring memberships
+            let partition_size = p.count[p.order[atoms[i].index as usize] as usize];
+            if partition_size > 2 {
+                sym_ring_atoms += 1;
             }
             ring_atoms += 1;
-            if ri.num_atom_rings(oi).unwrap_or(0) > 1 && p.count[oi as usize] > 1 {
+            if num_rings > 1 && partition_size > 1 {
                 branching = true;
             }
         }
@@ -1128,6 +1143,7 @@ fn make_bond_holder(
     bond_idx: u32,
     other_idx: u32,
     include_chirality: bool,
+    in_play: Option<(&[bool], &[bool])>,
 ) -> BondHolder {
     let bond = mol.bond(bond_idx);
     let stereo = if include_chirality {
@@ -1145,6 +1161,8 @@ fn make_bond_holder(
         res.stype = bond.stereo();
         let (b, e) = (bond.begin_atom_idx(), bond.end_atom_idx());
         if matches!(res.stype, BondStereo::StereoCis | BondStereo::StereoTrans) {
+            // the same value for cis and trans, so that neither sorts first here
+            res.bond_stereo = BondStereo::StereoCis as u32;
             let sa = bond.stereo_atoms();
             res.controlling_atoms[0] = Some(sa[0] as u32);
             res.controlling_atoms[2] = Some(sa[1] as u32);
@@ -1159,6 +1177,32 @@ fn make_bond_holder(
                 for nbr in mol.atom_neighbors(e) {
                     if nbr != b && nbr != sa[1] as u32 {
                         res.controlling_atoms[3] = Some(nbr);
+                    }
+                }
+            }
+            if let Some((atoms_in_play, bonds_in_play)) = in_play {
+                for (i, end) in [(0, b), (2, e)] {
+                    for r in &mut res.controlling_atoms[i..i + 2] {
+                        *r = r.filter(|&a| {
+                            atoms_in_play[a as usize]
+                                && mol
+                                    .bond_idx_between(end, a)
+                                    .is_some_and(|b| bonds_in_play[b as usize])
+                        });
+                    }
+                    if res.controlling_atoms[i].is_none() {
+                        if res.controlling_atoms[i + 1].is_none() {
+                            res.stype = BondStereo::StereoNone;
+                            res.bond_stereo = BondStereo::StereoNone as u32;
+                            break;
+                        }
+                        // switching to the surviving ligand reverses the relative parity
+                        res.controlling_atoms.swap(i, i + 1);
+                        res.stype = if res.stype == BondStereo::StereoCis {
+                            BondStereo::StereoTrans
+                        } else {
+                            BondStereo::StereoCis
+                        };
                     }
                 }
             }
@@ -1236,6 +1280,7 @@ fn init_canon_atoms(
                         b,
                         mol.bond(b).other_atom_idx(at).expect("in bond"),
                         include_chirality,
+                        None,
                     )
                 })
                 .collect();
@@ -1404,8 +1449,9 @@ pub fn rank_fragment_atoms(
             atoms[be as usize].degree += 1;
             atoms[ee as usize].nbr_ids.push(be as i32);
             atoms[ee as usize].degree += 1;
-            let mut h1 = make_bond_holder(m, bi, ee, opts.include_chirality);
-            let mut h2 = make_bond_holder(m, bi, be, opts.include_chirality);
+            let in_play = Some((atoms_in_play, bonds_in_play));
+            let mut h1 = make_bond_holder(m, bi, ee, opts.include_chirality, in_play);
+            let mut h2 = make_bond_holder(m, bi, be, opts.include_chirality, in_play);
             if let Some(bs) = opts.bond_symbols {
                 h1.symbol = Some(bs[bi as usize].clone());
                 h2.symbol = Some(bs[bi as usize].clone());

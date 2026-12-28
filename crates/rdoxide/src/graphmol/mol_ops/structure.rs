@@ -6,8 +6,9 @@
 
 use crate::graphmol::atom::ChiralType;
 use crate::graphmol::bond::{BondDir, BondStereo, BondType};
+use crate::graphmol::canon::is_dative;
 use crate::graphmol::conformer::Conformer;
-use crate::graphmol::ring_info::FindRingType;
+use crate::graphmol::find_rings::find_ring_families;
 use crate::graphmol::romol::{ROMol, RWMol};
 use crate::graphmol::stereo_group::StereoGroup;
 use crate::rdgeneral::common_properties as cp;
@@ -93,10 +94,21 @@ pub fn renumber_atoms(mol: &ROMol, new_order: &[u32]) -> Result<RWMol> {
     if old_rings.is_initialized() {
         let rings = res.ring_info_mut();
         rings.reset(true);
-        rings.initialize(FindRingType::OtherOrUnknown);
+        rings.initialize(old_rings.ring_type());
         for (atom_ring, bond_ring) in old_rings.atom_rings().iter().zip(old_rings.bond_rings()) {
             let renumbered = atom_ring.iter().map(|&a| rev[a as usize] as i32).collect();
             rings.add_ring(renumbered, bond_ring.clone())?;
+        }
+        // stereo perception needs the ring families, which depend on the atom numbers
+        if old_rings.are_ring_families_initialized() {
+            // these bonds are only in a family if they were included when it was computed
+            let in_family = |wanted: fn(BondType) -> bool| {
+                let mut bonds = old_rings.bond_ring_families().iter().flatten();
+                bonds.any(|&b| wanted(mol.bond(b as u32).bond_type()))
+            };
+            let dative = in_family(is_dative);
+            let hydrogen = in_family(|t| t == BondType::Hydrogen);
+            find_ring_families(&mut res, dative, hydrogen)?;
         }
     }
 

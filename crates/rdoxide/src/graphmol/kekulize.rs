@@ -5,10 +5,10 @@
 
 use std::collections::{BTreeMap, VecDeque};
 
-use super::aromaticity::{make_ring_neighbor_map, pick_fused_rings};
+use super::aromaticity::find_fused_ring_systems;
 use super::atom::{ValenceType, is_aromatic_atom, is_early_atom};
 use super::bond::{BondDir, BondType};
-use super::find_rings::{convert_to_bonds, find_sssr};
+use super::find_rings::find_sssr;
 use super::periodic_table::PeriodicTable;
 use super::queries::has_bond_type_query;
 use super::romol::RWMol;
@@ -525,72 +525,24 @@ pub fn kekulize_fragment(
         (0..n).collect()
     };
     if bonds_to_use.iter().any(|&b| b) {
-        let mut wedged = vec![false; n as usize];
-        for b in mol.bonds() {
-            if bonds_to_use[b.idx() as usize]
-                && matches!(b.bond_dir(), BondDir::BeginWedge | BondDir::BeginDash)
-            {
-                wedged[b.begin_atom_idx() as usize] = true;
-            }
-        }
         let allrings: Vec<Vec<i32>> = if !mol.ring_info().is_initialized() {
             find_sssr(mol, false, false)?
         } else {
             mol.ring_info().atom_rings().to_vec()
         };
-        let mut tmp: VecDeque<Vec<i32>> = VecDeque::new();
-        for ring in &allrings {
-            let mut ok = false;
-            let mut all_in = true;
-            for &ai in ring {
-                if !atoms_to_use[ai as usize] {
-                    all_in = false;
-                    break;
-                }
-                if !dummy_ats[ai as usize] {
-                    ok = true;
-                }
-            }
-            if !(all_in && ok) {
-                continue;
-            }
-            let start = ring.iter().position(|&a| wedged[a as usize]);
-            let sp = start.unwrap_or(0);
-            let nring: Vec<i32> = (0..ring.len())
-                .map(|ri| ring[(ri + sp) % ring.len()])
-                .collect();
-            if start.is_none() {
-                tmp.push_back(nring);
-            } else {
-                tmp.push_front(nring);
+        let (mut arings, mut brings) = (Vec::new(), Vec::new());
+        for (ring, bonds) in allrings.into_iter().zip(mol.ring_info().bond_rings()) {
+            if ring.iter().all(|&a| atoms_to_use[a as usize])
+                && !ring.iter().all(|&a| dummy_ats[a as usize])
+                && bonds.iter().all(|&b| bonds_to_use[b as usize])
+            {
+                arings.push(ring);
+                brings.push(bonds.clone());
             }
         }
-        let arings_all: Vec<Vec<i32>> = tmp.into_iter().collect();
-        let allbrings: Vec<Vec<i32>> = arings_all
-            .iter()
-            .map(|r| convert_to_bonds(r, mol))
-            .collect::<Result<_>>()?;
-        let mut brings = Vec::new();
-        let mut arings = Vec::new();
-        for (i, br) in allbrings.iter().enumerate() {
-            if br.iter().all(|&bi| bonds_to_use[bi as usize]) {
-                brings.push(br.clone());
-                arings.push(arings_all[i].clone());
-            }
-        }
-        let neigh_map = make_ring_neighbor_map(&brings, 0, 0);
-        let cnrs = arings.len();
-        let mut fus_done = vec![false; cnrs];
-        let mut curr = 0;
-        while curr < cnrs {
-            let mut fused = Vec::new();
-            pick_fused_rings(curr as i32, &neigh_map, &mut fused, &mut fus_done);
+        for fused in find_fused_ring_systems(&brings) {
             let frings: Vec<Vec<i32>> = fused.iter().map(|&r| arings[r as usize].clone()).collect();
             kekulize_fused(mol, &frings, &atom_ranks, max_back_tracks)?;
-            match fus_done.iter().position(|&d| !d) {
-                Some(r) => curr = r,
-                None => break,
-            }
         }
     }
     if mark_atoms_bonds {

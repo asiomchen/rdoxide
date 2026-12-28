@@ -126,11 +126,12 @@ fn mol_bond_arom(mol: &RWMol, a: u32, b: u32) -> bool {
         .is_some_and(|bi| mol.bond(bi).is_aromatic())
 }
 
-/// `readFormalChargesFromAttr`
-fn read_formal_charges_from_attr(stream: &mut LineStream<'_>, mol: &mut RWMol) -> Result<()> {
+/// `readFormalChargesFromAttr`: whether there were any formal charges
+fn read_formal_charges_from_attr(stream: &mut LineStream<'_>, mol: &mut RWMol) -> Result<bool> {
     if stream.eof() {
         return Err(RDKitError::precondition("inStream is at eof"));
     }
+    let mut found = false;
     let mut temp = line_string(stream);
     if stream.eof() {
         return Err(file_parse_error("premature EOF in readFormalCharges"));
@@ -160,6 +161,7 @@ fn read_formal_charges_from_attr(stream: &mut LineStream<'_>, mol: &mut RWMol) -
                         return Err(RDKitError::precondition("Atom index out of range"));
                     }
                     mol.atom_mut(atom_idx - 1).set_formal_charge(charge);
+                    found = true;
                 }
             }
         }
@@ -171,7 +173,7 @@ fn read_formal_charges_from_attr(stream: &mut LineStream<'_>, mol: &mut RWMol) -
             break;
         }
     }
-    Ok(())
+    Ok(found)
 }
 
 /// `guessFormalCharges`
@@ -674,15 +676,18 @@ pub fn mol_from_mol2_block(block: &str, params: &Mol2ParserParams) -> Result<Opt
         parse_bond_block(&mut stream, &mut mol, n_bonds, &corresp)?;
     }
 
-    if charge_start == 0 {
+    let mut has_charges = false;
+    if charge_start != 0 {
+        stream.seek(charge_start);
+        has_charges = read_formal_charges_from_attr(&mut stream, &mut mol)?;
+    }
+    if !has_charges {
+        // no UNITY_ATOM_ATTR section, or one without formal charges
         if params.cleanup_substructures && !clean_up_mol2_substructures(&mut mol)? {
             return Ok(None);
         }
         // mol2 has no formal charges, so guess them from the valences
         guess_formal_charges(&mut mol)?;
-    } else {
-        stream.seek(charge_start);
-        read_formal_charges_from_attr(&mut stream, &mut mol)?;
     }
 
     // chirality comes from the 3D coordinates and must be set before the Hs go

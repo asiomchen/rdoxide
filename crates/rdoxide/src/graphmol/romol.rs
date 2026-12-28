@@ -1135,7 +1135,11 @@ impl ROMol {
     /// `Atom::getTotalNumHs(includeNeighbors)`
     pub fn total_num_hs(&self, idx: u32, include_neighbors: bool) -> Result<u32> {
         let a = &self.atoms[idx as usize];
-        let mut res = a.num_explicit_hs() + a.num_implicit_hs()?;
+        let mut res = a.num_explicit_hs();
+        // fails for a normal atom without a calculated implicit valence, but not for a query atom
+        if a.query().is_none() || a.implicit_valence > -1 {
+            res += a.num_implicit_hs()?;
+        }
         if include_neighbors {
             res += self
                 .atom_neighbors(idx)

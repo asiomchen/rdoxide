@@ -1363,8 +1363,14 @@ pub fn complete_mol_queries(mol: &mut ROMol, magic_val: u32) -> Result<()> {
     Ok(())
 }
 
-/// The `queriesMatch` equality descriptions (QueryAtom.cpp).
-const EQUALITY_QUERIES: [&str; 20] = [
+/// The `queriesMatch` equality descriptions (QueryAtom.cpp, QueryBond.cpp).
+const EQUALITY_QUERIES: [&str; 26] = [
+    "BondRingSize",
+    "BondMinRingSize",
+    "BondOrder",
+    "BondDir",
+    "BondInRing",
+    "BondInNRings",
     "AtomType",
     "AtomRingBondCount",
     "AtomRingSize",
@@ -1387,41 +1393,73 @@ const EQUALITY_QUERIES: [&str; 20] = [
     "AtomInNRings",
 ];
 
-/// `queriesMatch` (QueryAtom.cpp): whether two atom queries can match each other.
-pub fn atom_queries_match(q1: &AtomQuery, q2: &AtomQuery) -> bool {
-    let local = |a: &AtomQuery, b: &AtomQuery| {
-        if a.negate == b.negate {
-            a.val == b.val
-        } else {
-            a.val != b.val
+/// `QueryOps::detail::RangeQueryType`
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum RangeQueryType {
+    Equal,
+    Less,
+    Greater,
+    Range,
+}
+
+/// `QueryOps::detail::parseRangeQueryType`: also returns the description without its prefix.
+pub fn range_query_type(descr: &str) -> (RangeQueryType, &str) {
+    for (prefix, t) in [
+        ("range_", RangeQueryType::Range),
+        ("less_", RangeQueryType::Less),
+        ("greater_", RangeQueryType::Greater),
+    ] {
+        if let Some(d) = descr.strip_prefix(prefix) {
+            return (t, d);
         }
-    };
+    }
+    (RangeQueryType::Equal, descr)
+}
+
+/// `QueryOps::queriesMatch`: whether two atom queries, or two bond queries, can match each other.
+pub fn queries_match<F: QueryTarget>(q1: &Query<F>, q2: &Query<F>) -> bool {
     let (d1, d2) = (q1.description.as_str(), q2.description.as_str());
-    if d1 == "AtomNull" || d2 == "AtomNull" {
+    let null = |d| matches!(d, "AtomNull" | "BondNull");
+    let or = |d| matches!(d, "AtomOr" | "BondOr");
+    let and = |d| matches!(d, "AtomAnd" | "BondAnd");
+    if null(d1) || null(d2) {
         true
-    } else if d1 == "AtomOr" {
+    } else if or(d1) {
         q1.children.iter().any(|c1| {
-            if d2 == "AtomOr" {
-                q2.children.iter().any(|c2| atom_queries_match(c1, c2))
+            if or(d2) {
+                q2.children.iter().any(|c2| queries_match(c1, c2))
             } else {
-                atom_queries_match(c1, q2)
+                queries_match(c1, q2)
             }
         })
-    } else if d1 == "AtomAnd" {
+    } else if and(d1) {
         q1.children.iter().all(|c1| {
-            if d2 == "AtomAnd" {
-                q2.children.iter().any(|c2| atom_queries_match(c1, c2))
+            if and(d2) {
+                q2.children.iter().any(|c2| queries_match(c1, c2))
             } else {
-                atom_queries_match(c1, q2)
+                queries_match(c1, q2)
             }
         })
-    } else if d2 == "AtomOr" {
-        q2.children.iter().any(|c2| atom_queries_match(q1, c2))
-    } else if d2 == "AtomAnd" {
-        q2.children.iter().all(|c2| atom_queries_match(q1, c2))
-    } else if d1 == d2 && EQUALITY_QUERIES.contains(&d1) {
-        local(q1, q2)
+    } else if or(d2) {
+        q2.children.iter().any(|c2| queries_match(q1, c2))
+    } else if and(d2) {
+        q2.children.iter().all(|c2| queries_match(q1, c2))
     } else {
-        false
+        let base = range_query_type(d1).1;
+        if base != range_query_type(d2).1 || !EQUALITY_QUERIES.contains(&base) {
+            return false;
+        }
+        match (&q1.kind, &q2.kind) {
+            (
+                QueryKind::Range { lower, upper, .. },
+                QueryKind::Range {
+                    lower: lower2,
+                    upper: upper2,
+                    ..
+                },
+            ) => lower == lower2 && upper == upper2,
+            (QueryKind::Range { .. }, _) | (_, QueryKind::Range { .. }) => false,
+            _ => (q1.val == q2.val) == (q1.negate == q2.negate),
+        }
     }
 }

@@ -13,7 +13,7 @@ pub mod embedded_frag;
 pub mod templates;
 
 use crate::geometry::{Point2D, Point3D};
-use crate::graphmol::aromaticity::{make_ring_neighbor_map, pick_fused_rings};
+use crate::graphmol::aromaticity::find_fused_ring_systems;
 use crate::graphmol::atom::ChiralType;
 use crate::graphmol::bond::{BondStereo, BondType};
 use crate::graphmol::chirality::legacy::assign_stereochemistry;
@@ -277,13 +277,7 @@ fn embed_fused_systems<'a>(
     coord_map: Option<&IntPoint2DMap>,
     use_ring_templates: bool,
 ) -> Result<()> {
-    let neigh_map = make_ring_neighbor_map(arings, 0, 0);
-    let cnrs = arings.len();
-    let mut fus_done = vec![false; cnrs];
-    let mut curr = 0usize;
-    while curr < cnrs {
-        let mut fused = Vec::new();
-        pick_fused_rings(curr as i32, &neigh_map, &mut fused, &mut fus_done);
+    for fused in find_fused_ring_systems(arings) {
         let frings: Vec<Vec<i32>> = fused.iter().map(|&r| arings[r as usize].clone()).collect();
         let mut allow = use_ring_templates;
         if use_ring_templates && let Some(cm) = coord_map {
@@ -301,10 +295,6 @@ fn embed_fused_systems<'a>(
         f.setup_new_neighs()?;
         f.seq = efrags.len();
         efrags.push(f);
-        match (0..cnrs).find(|&r| !fus_done[r]) {
-            Some(r) => curr = r,
-            None => break,
-        }
     }
     Ok(())
 }

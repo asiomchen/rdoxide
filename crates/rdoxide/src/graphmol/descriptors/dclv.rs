@@ -86,7 +86,7 @@ fn is_polar(mol: &ROMol, idx: u32, include_s_and_p: bool, include_hs: bool) -> b
             include_hs
                 && mol
                     .atom_neighbors(idx)
-                    .any(|n| is_polar(mol, n, include_s_and_p, include_hs))
+                    .any(|n| is_polar(mol, n, include_s_and_p, false))
         }
         _ => false,
     }
@@ -133,6 +133,8 @@ impl Voxels {
         let mut nbrs = Vec::new();
         for (atm_idx, pos) in positions.iter().enumerate() {
             if radii[atm_idx] == 0.0 {
+                // the lists are indexed by atom index
+                nbrs.push(Vec::new());
                 continue;
             }
             let range = radii[atm_idx] + probe_radius + probe_radius;
@@ -217,12 +219,11 @@ impl DoubleCubicLatticeVolume {
         let (mut num_atoms, mut centre) = (0u32, Point3D::new(0.0, 0.0, 0.0));
         let mut bounds: Option<(Point3D, Point3D)> = None;
         for (idx, atom) in mol.atoms().iter().enumerate() {
-            num_atoms += 1;
             if is_protein && is_excluded_atom(atom, include_ligand) {
                 radii[idx] = 0.0;
-                num_atoms -= 1;
             }
             if radii[idx] != 0.0 {
+                num_atoms += 1;
                 let p = positions[idx];
                 centre.x += p.x;
                 centre.y += p.y;

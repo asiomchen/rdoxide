@@ -106,20 +106,26 @@ impl RingInfo {
     /// `numRelevantCycles`
     pub fn num_relevant_cycles(&self) -> Result<u32> {
         self.check()?;
-        let d = self
-            .urf_data
-            .as_ref()
-            .ok_or_else(|| RDKitError::precondition("Ring families not initialized"))?;
-        Ok(d.num_relevant_cycles() as u32)
+        let Some(d) = &self.urf_data else {
+            crate::rd_log_warning!("URF data not initialized");
+            return Ok(0);
+        };
+        let n = d.num_relevant_cycles();
+        if n < d.num_urfs() as f64 || n >= f64::from(u32::MAX) {
+            return Err(RDKitError::Value(
+                "Problems in RDL: Number of relevant cycles is invalid".into(),
+            ));
+        }
+        Ok(n as u32)
     }
 
     /// `atomRelevantCycles`
     pub fn atom_relevant_cycles(&self) -> Result<Vec<Vec<i32>>> {
         self.check()?;
-        let d = self
-            .urf_data
-            .as_ref()
-            .ok_or_else(|| RDKitError::precondition("Ring families not initialized"))?;
+        let Some(d) = &self.urf_data else {
+            crate::rd_log_warning!("URF data not initialized");
+            return Ok(Vec::new());
+        };
         Ok(crate::graphmol::find_rings::atom_relevant_cycles(d))
     }
 

@@ -89,8 +89,8 @@ impl BondType {
     pub fn as_double(self) -> Result<f64> {
         use BondType::*;
         Ok(match self {
-            Unspecified | Ionic | Zero | Hydrogen => 0.0,
-            Single | DativeOne | Dative => 1.0,
+            Unspecified | Ionic | Zero | Hydrogen | ThreeCenter | Other => 0.0,
+            Single | DativeOne | Dative | DativeL | DativeR => 1.0,
             Double => 2.0,
             Triple => 3.0,
             Quadruple => 4.0,
@@ -101,9 +101,6 @@ impl BondType {
             ThreeAndAHalf => 3.5,
             FourAndAHalf => 4.5,
             FiveAndAHalf => 5.5,
-            ThreeCenter | DativeL | DativeR | Other => {
-                return Err(RDKitError::invariant("Bad bond type"));
-            }
         })
     }
 
@@ -334,7 +331,7 @@ mod tests {
         assert_eq!(BondType::Zero as u8, 21);
         assert_eq!(BondType::from_u8(12), Some(BondType::Aromatic));
         assert_eq!(BondStereo::StereoAtropCCW.name(), "STEREOATROPCCW");
-        assert!(BondType::Other.as_double().is_err());
+        assert_eq!(BondType::Other.as_double().unwrap(), 0.0);
     }
 
     #[test]

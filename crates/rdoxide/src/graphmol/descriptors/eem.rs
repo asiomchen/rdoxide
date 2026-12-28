@@ -105,8 +105,7 @@ pub fn eem(mol: &ROMol, conf_id: i32) -> Result<Vec<f64>> {
         .collect::<Result<Vec<_>>>()?;
     let nums: Vec<u32> = wmol.atoms().iter().map(|a| a.atomic_num()).collect();
 
-    // The system is laid out like upstream's buffer: entry (i, j) lives at
-    // `i * (n + 1) + j` and the buffer is read column-major.
+    // `a` is column-major
     let dim = n + 1;
     let mut a = vec![0.0; dim * dim];
     for i in 0..n {
@@ -118,8 +117,8 @@ pub fn eem(mol: &ROMol, conf_id: i32) -> Result<Vec<f64>> {
         }
     }
     for i in 0..n {
-        a[n * dim + i] = 1.0;
-        a[i * dim + n] = -1.0;
+        a[i * dim + n] = 1.0; // row
+        a[n * dim + i] = -1.0; // column
     }
     let mut b: Vec<f64> = (0..n).map(|j| -parameter(A, types[j], nums[j])).collect();
     b.push(f64::from(

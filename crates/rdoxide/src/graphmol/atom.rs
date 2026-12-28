@@ -622,11 +622,14 @@ pub fn calculate_explicit_valence(
 ) -> Result<i32> {
     let pt = PeriodicTable::get();
     let atom = mol.atom(idx);
-    let mut accum: f64 = mol
-        .atom_bonds(idx)
-        .map(|b| b.valence_contrib(mol, idx))
-        .sum();
-    accum += f64::from(atom.num_explicit_hs);
+    let mut accum = f64::from(atom.num_explicit_hs);
+    // the lowest possible sum for an aromatic atom: every aromatic bond kekulized to a single bond
+    let mut min_accum = accum;
+    for b in mol.atom_bonds(idx) {
+        let contrib = b.valence_contrib(mol, idx);
+        accum += contrib;
+        min_accum += if b.is_aromatic() { 1.0 } else { contrib };
+    }
     let ovalens = &pt.element(atom.atomic_num()).valences;
     let mut eff = atom.atomic_num();
     if ovalens.len() > 1 || ovalens[0] != -1 {
@@ -642,7 +645,7 @@ pub fn calculate_explicit_valence(
             }
             pval = val;
         }
-        if accum - f64::from(pval) <= 1.5 {
+        if min_accum - f64::from(pval) <= 0.1 && accum - f64::from(pval) <= 1.5 {
             accum = f64::from(pval);
         }
     }

@@ -322,9 +322,10 @@ pub fn chiral_atom_needs_tag_inversion(
     num_closures: usize,
 ) -> bool {
     let a = mol.atom(atom);
+    let has_fourth_valence = atom_has_fourth_valence(a);
     mol.atom_degree(atom) == 3
-        && ((is_atom_first && a.num_explicit_hs() == 1)
-            || (!atom_has_fourth_valence(a) && num_closures == 1 && !is_unsaturated(mol, atom)))
+        && ((is_atom_first && has_fourth_valence)
+            || (!has_fourth_valence && num_closures == 1 && !is_unsaturated(mol, atom)))
 }
 
 /// `AdjustAtomChiralityFlags`

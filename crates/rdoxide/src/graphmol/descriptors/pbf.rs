@@ -40,7 +40,7 @@ pub fn pbf(mol: &mut ROMol, conf_id: i32) -> Result<f64> {
     // the plane is spanned by the two largest principal axes of the covariance
     // matrix; its normal is the axis of the smallest moment
     let Some(axes) =
-        compute_principal_axes_and_moments_from_gyration_matrix(mol, conf_id, false, false, None)?
+        compute_principal_axes_and_moments_from_gyration_matrix(mol, conf_id, false, true, None)?
     else {
         rd_log_error!("eigenvalue calculation did not converge");
         return Ok(0.0);

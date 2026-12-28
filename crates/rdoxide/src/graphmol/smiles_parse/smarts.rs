@@ -116,6 +116,29 @@ const ORGANIC: &[(&str, u32)] = &[
 const AROMATIC: &[(&str, u32)] = &[("b", 5), ("c", 6), ("n", 7), ("o", 8), ("p", 15), ("s", 16)];
 const BRACKET_AROMATIC: &[(&str, u32)] = &[("si", 14), ("as", 33), ("se", 34), ("te", 52)];
 
+/// The query of a range in braces, of which at least one end is given.
+fn range_query<F: QueryTarget>(lo: Option<i32>, hi: Option<i32>, func: F, descr: &str) -> Query<F> {
+    let (kind, val, prefix) = match (lo, hi) {
+        (Some(lower), Some(upper)) => (
+            QueryKind::Range {
+                lower,
+                upper,
+                lower_open: false,
+                upper_open: false,
+            },
+            0,
+            "range",
+        ),
+        (Some(v), None) => (QueryKind::LessEqual, v, "less"),
+        (None, v) => (QueryKind::GreaterEqual, v.unwrap_or(0), "greater"),
+    };
+    let mut q = Query::new(kind);
+    q.val = val;
+    q.data_func = Some(func);
+    q.description = format!("{prefix}_{descr}");
+    q
+}
+
 /// Streaming SMARTS tokenizer with flex semantics (longest match, then
 /// earliest rule; inclusive start conditions kept on a stack).
 #[derive(Debug, Clone)]
@@ -1090,31 +1113,7 @@ impl<'a> SmartsParser<'a> {
         let (lo, hi) = self.range_bounds()?;
         let oq = atom_query_of(&a)?;
         let func = oq.data_func.clone().ok_or(ParseFailure)?;
-        let q = match (lo, hi) {
-            (None, Some(v)) => {
-                let mut q = Query::new(QueryKind::GreaterEqual);
-                q.val = v;
-                q.data_func = Some(func);
-                q.description = format!("greater_{}", oq.description);
-                q
-            }
-            (Some(v), None) => {
-                let mut q = Query::new(QueryKind::LessEqual);
-                q.val = v;
-                q.data_func = Some(func);
-                q.description = format!("less_{}", oq.description);
-                q
-            }
-            (Some(l), Some(u)) => make_atom_range_query(
-                l,
-                u,
-                false,
-                false,
-                func,
-                &format!("range_{}", oq.description),
-            ),
-            (None, None) => return Err(self.syntax_error()),
-        };
+        let q = range_query(lo, hi, func, &oq.description);
         a.query = Some(Box::new(q));
         Ok(a)
     }
@@ -1126,6 +1125,28 @@ impl<'a> SmartsParser<'a> {
             t,
             Tok::Bond(_) | Tok::Minus | Tok::Hash | Tok::Colon | Tok::At | Tok::Not
         )
+    }
+
+    /// The part of `@{n}`, `@{n-}`, `@{-n}` and `@{n-m}` after the `@`
+    fn bond_in_n_rings(&mut self) -> PResult<BondQuery> {
+        self.expect(Tok::RangeOpen)?;
+        let lo = if self.look == Tok::Minus {
+            None
+        } else {
+            Some(self.number()?)
+        };
+        if let (Some(n), Tok::RangeClose) = (lo, &self.look) {
+            self.bump();
+            return Ok(make_bond_in_n_rings_query(n));
+        }
+        self.expect(Tok::Minus)?;
+        let hi = if lo.is_some() && self.look == Tok::RangeClose {
+            None
+        } else {
+            Some(self.number()?)
+        };
+        self.expect(Tok::RangeClose)?;
+        Ok(range_query(lo, hi, BondFn::InNRings, "BondInNRings"))
     }
 
     /// `bondd`
@@ -1170,7 +1191,11 @@ impl<'a> SmartsParser<'a> {
             }
             Tok::At => {
                 let mut b = Bond::new(BondType::Unspecified);
-                b.query = Some(Box::new(make_bond_is_in_ring_query()));
+                b.query = Some(Box::new(if self.look == Tok::RangeOpen {
+                    self.bond_in_n_rings()?
+                } else {
+                    make_bond_is_in_ring_query()
+                }));
                 Ok(b)
             }
             Tok::Not => {

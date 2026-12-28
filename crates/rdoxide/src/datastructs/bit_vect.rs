@@ -147,7 +147,7 @@ impl Reader<'_> {
 pub fn bit_vect_from_binary<T: BitVect>(data: &[u8], is_base64: bool) -> Result<T> {
     let decoded;
     let data = if is_base64 {
-        decoded = base64_decode(data);
+        decoded = base64_decode(data)?;
         &decoded[..]
     } else {
         data
@@ -216,7 +216,7 @@ pub fn base64_encode(input: &[u8]) -> String {
 }
 
 /// `Base64Decode` (stops at a NUL like `strlen`)
-pub fn base64_decode(input: &[u8]) -> Vec<u8> {
+pub fn base64_decode(input: &[u8]) -> Result<Vec<u8>> {
     let input = match input.iter().position(|&c| c == 0) {
         Some(p) => &input[..p],
         None => input,
@@ -234,8 +234,11 @@ pub fn base64_decode(input: &[u8]) -> Vec<u8> {
     let mut res = Vec::with_capacity(3 * input.len() / 4);
     let mut block = [0u8; 4];
     let mut n = 0;
+    let mut n_pad = 0;
     for &c in input {
-        if let Some(v) = tr(c) {
+        if c == b'=' {
+            n_pad += 1;
+        } else if let Some(v) = tr(c) {
             block[n] = v;
             n += 1;
             if n == 4 {
@@ -246,13 +249,20 @@ pub fn base64_decode(input: &[u8]) -> Vec<u8> {
             }
         }
     }
+    // a trailing partial block has to have been padded out to 4 characters,
+    // and 3 characters of padding can never be correct
+    if n + n_pad != 0 && (n + n_pad != 4 || n < 2) {
+        return Err(RDKitError::Value(
+            "Base64Decode: input is not properly padded".into(),
+        ));
+    }
     if n > 1 {
         res.push((block[0] << 2) | (block[1] >> 4));
         if n > 2 {
             res.push((block[1] << 4) | (block[2] >> 2));
         }
     }
-    res
+    Ok(res)
 }
 
 /// `ExplicitBitVect` (a `boost::dynamic_bitset`)

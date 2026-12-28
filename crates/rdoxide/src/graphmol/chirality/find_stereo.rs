@@ -187,10 +187,15 @@ pub fn get_stereo_info_bond(mol: &ROMol, idx: u32) -> Result<StereoInfo> {
                 "invalid atom degree in getStereoInfo(bond)".into(),
             ));
         }
-        sinfo.stereo_type = StereoType::BondDouble;
-        sinfo.centered_on = idx;
         let mut seen_squiggle = false;
         for atom in [beg, end] {
+            // allenes and cumulenes are not supported yet
+            let other_double = mol
+                .atom_bonds(atom)
+                .any(|b| b.idx() != idx && b.bond_type() == BondType::Double);
+            if other_double && mol.atom_degree(atom) == 2 && mol.atom(atom).total_valence()? == 4 {
+                return Ok(StereoInfo::default());
+            }
             for nbr in mol.atom_bonds(atom) {
                 if nbr.idx() != idx {
                     seen_squiggle |= nbr.bond_dir() == BondDir::Unknown;
@@ -201,6 +206,8 @@ pub fn get_stereo_info_bond(mol: &ROMol, idx: u32) -> Result<StereoInfo> {
                 sinfo.controlling_atoms.push(NOATOM);
             }
         }
+        sinfo.stereo_type = StereoType::BondDouble;
+        sinfo.centered_on = idx;
         if !seen_squiggle {
             // a squiggle bond to an H sets _UnknownStereo on the atom
             seen_squiggle = int_flag(mol.atom(beg), cp::_UnknownStereo)
@@ -1109,7 +1116,7 @@ fn run_cleanup(mol: &mut ROMol, flag_possible: bool, clean_it: bool) -> Result<V
     }
 
     let mut special_cases = vec![false; mol.num_atoms() as usize];
-    find_chiral_atom_special_cases(mol, &mut special_cases, &aranks)?;
+    find_chiral_atom_special_cases(mol, &mut special_cases, &aranks, false)?;
     for (i, &rank) in aranks.iter().enumerate() {
         mol.atom_mut(i as u32)
             .set_prop(cp::_ChiralAtomRank, rank, true)?;

@@ -18,77 +18,79 @@ use crate::{RDKitError, Result};
 
 const MAX_FUSED_AROMATIC_RING_SIZE: usize = 24;
 
-/// `INT_INT_VECT_MAP` used for ring-neighbor maps.
-pub type RingNeighborMap = BTreeMap<i32, Vec<i32>>;
-
 // ------------------------------------------------------------------ RingUtils
 
-/// `RingUtils::pickFusedRings`: depth-first collection of the fused system
-/// containing ring `curr`.
-pub fn pick_fused_rings(
-    curr: i32,
-    neigh_map: &RingNeighborMap,
-    res: &mut Vec<i32>,
-    done: &mut [bool],
-) {
-    done[curr as usize] = true;
-    res.push(curr);
-    let mut stack: Vec<(i32, usize)> = vec![(curr, 0)];
-    while let Some(&mut (ring, ref mut next)) = stack.last_mut() {
-        let neighs = &neigh_map[&ring];
-        if *next == neighs.len() {
-            stack.pop();
-            continue;
+/// `RingUtils::findFusedRingSystems`: groups rings that share an atom or bond, directly or through other rings. Both the
+/// rings of a system and the systems (by their first ring) are in ascending order.
+pub fn find_fused_ring_systems(rings: &[Vec<i32>]) -> Vec<Vec<i32>> {
+    let mut parent: Vec<usize> = (0..rings.len()).collect();
+    fn root(parent: &mut [usize], mut ring: usize) -> usize {
+        while parent[ring] != ring {
+            parent[ring] = parent[parent[ring]];
+            ring = parent[ring];
         }
-        let neigh = neighs[*next];
-        *next += 1;
-        if done[neigh as usize] {
-            continue;
-        }
-        done[neigh as usize] = true;
-        res.push(neigh);
-        stack.push((neigh, 0));
+        ring
     }
+    // for each atom or bond, the first ring that has it
+    let mut first_ring_with: BTreeMap<i32, usize> = BTreeMap::new();
+    for (ring, members) in rings.iter().enumerate() {
+        for &idx in members {
+            let first = *first_ring_with.entry(idx).or_insert(ring);
+            let (a, b) = (root(&mut parent, ring), root(&mut parent, first));
+            parent[a.max(b)] = a.min(b);
+        }
+    }
+    let mut systems: BTreeMap<usize, Vec<i32>> = BTreeMap::new();
+    for ring in 0..rings.len() {
+        systems
+            .entry(root(&mut parent, ring))
+            .or_default()
+            .push(ring as i32);
+    }
+    systems.into_values().collect()
 }
 
-/// `RingUtils::checkFused`
-pub fn check_fused(rids: &[i32], ring_neighs: &RingNeighborMap) -> bool {
-    let mut done = vec![false; ring_neighs.len()];
-    for &rid in ring_neighs.keys() {
-        if !rids.contains(&rid) {
-            done[rid as usize] = true;
+/// `areRingsFused`: whether the rings are connected to each other. For aromaticity, two rings only count as fused if they
+/// share exactly one bond.
+fn are_rings_fused(brings: &[Vec<i32>], ring_ids: &[i32]) -> bool {
+    let mut reached = vec![ring_ids[0]];
+    let mut at = 0;
+    while at < reached.len() {
+        for &ring in ring_ids {
+            if !reached.contains(&ring)
+                && intersect(&brings[reached[at] as usize], &brings[ring as usize]).len() == 1
+            {
+                reached.push(ring);
+            }
         }
+        at += 1;
     }
-    let mut fused = Vec::new();
-    pick_fused_rings(rids[0], ring_neighs, &mut fused, &mut done);
-    fused.len() == rids.len()
+    reached.len() == ring_ids.len()
 }
 
-/// `RingUtils::makeRingNeighborMap`
-pub fn make_ring_neighbor_map(
-    brings: &[Vec<i32>],
-    max_size: usize,
-    max_overlap_size: usize,
-) -> RingNeighborMap {
-    let mut map = RingNeighborMap::new();
-    let n = brings.len();
-    for i in 0..n {
-        map.entry(i as i32).or_default();
-        if max_size != 0 && brings[i].len() > max_size {
+/// `findAromaticFusedSystems`: like `are_rings_fused`, but rings above `MAX_FUSED_AROMATIC_RING_SIZE` are never fused.
+fn find_aromatic_fused_systems(brings: &[Vec<i32>]) -> Vec<Vec<i32>> {
+    // give each pair of fused rings a shared id, then group the rings by them
+    let mut rings_with_bond: BTreeMap<i32, Vec<i32>> = BTreeMap::new();
+    let mut links = vec![Vec::new(); brings.len()];
+    let mut n_links = 0;
+    for (ring, bonds) in brings.iter().enumerate() {
+        if bonds.len() > MAX_FUSED_AROMATIC_RING_SIZE {
             continue;
         }
-        for j in i + 1..n {
-            if max_size != 0 && brings[j].len() > max_size {
-                continue;
+        for &bond in bonds {
+            let others = rings_with_bond.entry(bond).or_default();
+            for &other in others.iter() {
+                if are_rings_fused(brings, &[ring as i32, other]) {
+                    links[ring].push(n_links);
+                    links[other as usize].push(n_links);
+                    n_links += 1;
+                }
             }
-            let inter = intersect(&brings[i], &brings[j]);
-            if !inter.is_empty() && (max_overlap_size == 0 || inter.len() <= max_overlap_size) {
-                map.entry(i as i32).or_default().push(j as i32);
-                map.entry(j as i32).or_default().push(i as i32);
-            }
+            others.push(ring as i32);
         }
     }
-    map
+    find_fused_ring_systems(&links)
 }
 
 // ------------------------------------------------------------------ electron donors
@@ -375,7 +377,6 @@ fn apply_huckel_to_fused(
     brings: &[Vec<i32>],
     fused: &[i32],
     edon: &[ElectronDonorType],
-    ring_neighs: &RingNeighborMap,
     narom: &mut i32,
     max_num_fused_rings: usize,
     min_ring_size: usize,
@@ -416,7 +417,7 @@ fn apply_huckel_to_fused(
             continue;
         }
         let cur_rs: Vec<i32> = comb.iter().map(|&i| fused[i as usize]).collect();
-        if !ring_neighs.is_empty() && !check_fused(&cur_rs, ring_neighs) {
+        if !are_rings_fused(brings, &cur_rs) {
             continue;
         }
         let mut ats = vec![0i32; mol.num_atoms() as usize];
@@ -435,42 +436,6 @@ fn apply_huckel_to_fused(
         }
     }
     *narom += arom_rings.len() as i32;
-}
-
-/// Iterate the fused systems of `c_rings` (`pickFusedRings` loop).
-#[allow(clippy::too_many_arguments)]
-fn huckel_over_fused_systems(
-    mol: &mut ROMol,
-    c_rings: &[Vec<i32>],
-    brings: &[Vec<i32>],
-    edon: &[ElectronDonorType],
-    neigh_map: &RingNeighborMap,
-    narom: &mut i32,
-    max_fused: usize,
-    min_ring_size: usize,
-) {
-    let cnrs = c_rings.len();
-    let mut fus_done = vec![false; cnrs];
-    let mut curr = 0usize;
-    while curr < cnrs {
-        let mut fused = Vec::new();
-        pick_fused_rings(curr as i32, neigh_map, &mut fused, &mut fus_done);
-        apply_huckel_to_fused(
-            mol,
-            c_rings,
-            brings,
-            &fused,
-            edon,
-            neigh_map,
-            narom,
-            max_fused,
-            min_ring_size,
-        );
-        match fus_done.iter().position(|&d| !d) {
-            Some(r) => curr = r,
-            None => break,
-        }
-    }
 }
 
 fn is_atom_dummy(mol: &ROMol, at: u32) -> bool {
@@ -540,7 +505,6 @@ fn aromaticity_helper(
         .collect::<Result<_>>()?;
     let mut narom = 0;
     if !include_fused {
-        let empty = RingNeighborMap::new();
         for ri in 0..c_rings.len() {
             apply_huckel_to_fused(
                 mol,
@@ -548,15 +512,15 @@ fn aromaticity_helper(
                 &brings,
                 &[ri as i32],
                 &edon,
-                &empty,
                 &mut narom,
                 6,
                 0,
             );
         }
     } else {
-        let neigh_map = make_ring_neighbor_map(&brings, MAX_FUSED_AROMATIC_RING_SIZE, 1);
-        huckel_over_fused_systems(mol, &c_rings, &brings, &edon, &neigh_map, &mut narom, 6, 0);
+        for fused in find_aromatic_fused_systems(&brings) {
+            apply_huckel_to_fused(mol, &c_rings, &brings, &fused, &edon, &mut narom, 6, 0);
+        }
     }
     mol.set_prop(cp::numArom, narom, true)?;
     Ok(narom)
@@ -610,9 +574,10 @@ fn mdl_aromaticity_helper(mol: &mut RWMol, srings: &[Vec<i32>]) -> Result<i32> {
         .iter()
         .map(|r| convert_to_bonds(r, mol))
         .collect::<Result<_>>()?;
-    let neigh_map = make_ring_neighbor_map(&brings, MAX_FUSED_AROMATIC_RING_SIZE, 1);
     let mut narom = 0;
-    huckel_over_fused_systems(mol, &c_rings, &brings, &edon, &neigh_map, &mut narom, 6, 6);
+    for fused in find_aromatic_fused_systems(&brings) {
+        apply_huckel_to_fused(mol, &c_rings, &brings, &fused, &edon, &mut narom, 6, 6);
+    }
     mol.set_prop(cp::numArom, narom, true)?;
     Ok(narom)
 }

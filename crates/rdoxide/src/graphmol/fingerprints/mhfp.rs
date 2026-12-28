@@ -8,6 +8,8 @@
 
 use crate::datastructs::{BitVect, ExplicitBitVect};
 use crate::graphmol::kekulize::{DEFAULT_MAX_BACKTRACKS, kekulize};
+use crate::graphmol::mol_ops::renumber_atoms;
+use crate::graphmol::new_canon::{RankOptions, rank_mol_atoms};
 use crate::graphmol::romol::ROMol;
 use crate::graphmol::smiles_parse::write::{SmilesWriteParams, get_atom_smiles, mol_to_smiles};
 use crate::graphmol::smiles_parse::{SmilesParserParams, mol_from_smiles};
@@ -115,7 +117,13 @@ impl MhfpEncoder {
 
     /// `CreateShingling`: the circular n-grams (as SMILES) of a molecule.
     pub fn create_shingling(&self, mol: &ROMol, params: &ShinglingParams) -> Result<Vec<String>> {
-        let mut tmol = mol.clone();
+        // number the atoms canonically, so that the input order does not matter
+        let ranks = rank_mol_atoms(&mut mol.clone(), RankOptions::default())?;
+        let mut order = vec![0; ranks.len()];
+        for (i, &rank) in ranks.iter().enumerate() {
+            order[rank as usize] = i as u32;
+        }
+        let mut tmol = renumber_atoms(mol, &order)?;
         if params.kekulize {
             kekulize(&mut tmol, true, false, DEFAULT_MAX_BACKTRACKS)?;
         }

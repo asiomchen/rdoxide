@@ -548,6 +548,8 @@ pub fn path_to_submol(
         copy_as_query: use_query,
         copy_coordinates: true,
         method: SubsetMethod::Bonds,
+        // otherwise the fragment keeps _StereochemDone, and chiral tags that are no stereocentres in it
+        clear_computed_props: true,
         ..SubsetOptions::default()
     };
     let bonds: Vec<u32> = path.iter().map(|&b| b as u32).collect();

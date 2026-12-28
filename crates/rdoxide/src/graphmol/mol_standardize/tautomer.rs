@@ -708,6 +708,27 @@ impl TautomerEnumerator {
         }
         if self.reassign_stereo {
             assign_stereochemistry(taut, true, true, false)?;
+            // A changed CIP environment may have cleared the chiral tag of sp3
+            // atoms that take no part in the tautomerism: restore the tags and
+            // let a second pass clear those that are not chiral here
+            if !self.remove_sp3_stereo {
+                let mut any_restored = false;
+                for (idx, &is_modified) in modified_atoms.iter().enumerate() {
+                    let tag = mol.atom(idx as u32).chiral_tag();
+                    let taut_atom = taut.atom_mut(idx as u32);
+                    if !is_modified
+                        && tag != ChiralType::Unspecified
+                        && taut_atom.chiral_tag() == ChiralType::Unspecified
+                        && taut_atom.hybridization() == HybridizationType::SP3
+                    {
+                        taut_atom.set_chiral_tag(tag);
+                        any_restored = true;
+                    }
+                }
+                if any_restored {
+                    assign_stereochemistry(taut, true, true, false)?;
+                }
+            }
             // assignStereochemistry() may overwrite the explicit "undefined"
             // bond stereo set above: re-apply it
             if self.remove_bond_stereo {
