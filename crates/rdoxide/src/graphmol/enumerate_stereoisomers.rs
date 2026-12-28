@@ -1,7 +1,7 @@
 //! Stereoisomer enumeration.
 //!
 //! Ported from RDKit `Code/GraphMol/EnumerateStereoisomers/{EnumerateStereoisomers,Flippers}.{h,cpp}`
-//! (2026.09.1).
+//! (2026.09.3).
 //!
 //! Copyright (C) 2025 David Cosgrove and other RDKit contributors.
 //! Licensed under the BSD 3-Clause license (see LICENSES/RDKit-BSD-3-Clause.txt).
@@ -13,7 +13,7 @@
 //! (`std::mt19937` and a libstdc++ `bernoulli_distribution`) as upstream so
 //! seeded runs give the same sequence.
 
-use std::collections::HashSet;
+use std::collections::{BTreeSet, HashSet};
 
 use super::atom::ChiralType;
 use super::bond::{BondDir, BondStereo};
@@ -25,6 +25,7 @@ use super::chirality::legacy::assign_stereochemistry;
 use super::conformer::Conformer;
 use super::dist_geom_helpers::{EmbedParameters, embed_molecule};
 use super::mol_ops::add_hs::{AddHsParameters, add_hs};
+use super::ring_system_filter::ring_parity_relations;
 use super::romol::ROMol;
 use super::smiles_parse::cx_write::{RestoreBondDirOption, cx_fields, mol_to_cx_smiles};
 use super::smiles_parse::write::SmilesWriteParams;
@@ -51,6 +52,9 @@ pub struct StereoEnumerationOptions {
     pub max_isomers: u64,
     /// seed of the random number generator, -1 for a non-deterministic one
     pub random_seed: i32,
+    /// leave out isomers with a ring system that is known to be impossible in
+    /// 3D
+    pub use_ring_system_filter: bool,
 }
 
 impl Default for StereoEnumerationOptions {
@@ -60,8 +64,9 @@ impl Default for StereoEnumerationOptions {
             only_unassigned: true,
             only_stereo_groups: false,
             unique: true,
-            max_isomers: 0,
-            random_seed: -1,
+            max_isomers: 16384,
+            random_seed: 0xC0FFEE,
+            use_ring_system_filter: true,
         }
     }
 }
@@ -179,6 +184,8 @@ pub struct StereoisomerEnumerator {
     rng: Mt19937,
     flippers: Vec<Flipper>,
     seen: HashSet<Vec<bool>>,
+    /// pairs of atoms and whether their parities have to be the same
+    ring_parities: BTreeSet<(u32, u32, bool)>,
 }
 
 impl StereoisomerEnumerator {
@@ -219,7 +226,13 @@ impl StereoisomerEnumerator {
         } else {
             options.random_seed as u32
         };
+        let ring_parities = if options.use_ring_system_filter {
+            ring_parity_relations(&mol)?
+        } else {
+            BTreeSet::new()
+        };
         Ok(StereoisomerEnumerator {
+            ring_parities,
             mol,
             options,
             num_returned: 0,
@@ -240,6 +253,9 @@ impl StereoisomerEnumerator {
     fn build_flippers(mol: &mut ROMol, options: &StereoEnumerationOptions) -> Result<Vec<Flipper>> {
         let mut flippers = Vec::new();
         for si in find_potential_stereo(mol, true, true)? {
+            if options.only_stereo_groups {
+                break;
+            }
             if options.only_unassigned
                 && !matches!(
                     si.specified,
@@ -286,13 +302,21 @@ impl StereoisomerEnumerator {
         if self.num_returned == self.num_to_return {
             return Ok(None);
         }
-        if self.flippers.is_empty() {
-            self.num_returned += 1;
-            return Ok(Some(self.mol.clone()));
-        }
         let isomer = self.generate_random_isomer()?;
-        self.num_returned += 1;
+        self.num_returned = match isomer {
+            Some(_) => self.num_returned + 1,
+            None => self.num_to_return,
+        };
         Ok(isomer)
+    }
+
+    fn passes_ring_patterns_check(&self, mol: &ROMol) -> bool {
+        let is_tetrahedral =
+            |t| matches!(t, ChiralType::TetrahedralCW | ChiralType::TetrahedralCCW);
+        self.ring_parities.iter().all(|&(a, b, same)| {
+            let (a, b) = (mol.atom(a).chiral_tag(), mol.atom(b).chiral_tag());
+            !is_tetrahedral(a) || !is_tetrahedral(b) || (a == b) == same
+        })
     }
 
     fn generate_random_isomer(&mut self) -> Result<Option<ROMol>> {
@@ -302,12 +326,12 @@ impl StereoisomerEnumerator {
             if !self.seen.insert(config.clone()) {
                 continue;
             }
-            for (flipper, &flag) in self.flippers.iter().zip(&config) {
-                flipper.flip(&mut self.mol, flag)?;
-            }
             let mut isomer = self.mol.clone();
+            for (flipper, &flag) in self.flippers.iter().zip(&config) {
+                flipper.flip(&mut isomer, flag)?;
+            }
             // the stereo groups are not needed any more
-            if !isomer.stereo_groups().is_empty() {
+            if n > 0 && !isomer.stereo_groups().is_empty() {
                 isomer.set_stereo_groups(Vec::new())?;
             }
             set_double_bond_neighbor_directions(&mut isomer, None)?;
@@ -324,18 +348,24 @@ impl StereoisomerEnumerator {
             for (bond, stereo) in atrop_stereo {
                 isomer.bond_mut(bond).set_stereo(stereo)?;
             }
+            if !self.passes_ring_patterns_check(&isomer) {
+                continue;
+            }
             if self.options.unique {
                 let smiles = mol_to_cx_smiles(
                     &isomer,
                     &SmilesWriteParams::default(),
-                    cx_fields::ALL_BUT_COORDS,
+                    cx_fields::ALL_BUT_COORDS
+                        ^ cx_fields::ATOM_LABELS
+                        ^ cx_fields::MOLFILE_VALUES
+                        ^ cx_fields::ATOM_PROPS,
                     RestoreBondDirOption::Clear,
                 )?;
                 if !self.generated_isomers.insert(smiles) {
                     continue;
                 }
             }
-            if self.options.try_embedding && !embeddable(&mut isomer)? {
+            if self.options.try_embedding && !embeddable(&mut isomer, self.options.random_seed)? {
                 continue;
             }
             return Ok(Some(isomer));
@@ -346,10 +376,14 @@ impl StereoisomerEnumerator {
 
 /// `StereoisomerEnumerator::embeddable`: embeds a copy with Hs and, if that
 /// works, gives the isomer a conformer with the heavy atom coordinates.
-fn embeddable(isomer: &mut ROMol) -> Result<bool> {
+fn embeddable(isomer: &mut ROMol, seed: i32) -> Result<bool> {
     let mut with_hs = isomer.clone();
     add_hs(&mut with_hs, &AddHsParameters::default(), None)?;
-    let cid = embed_molecule(&mut with_hs, &mut EmbedParameters::default())?;
+    let mut params = EmbedParameters {
+        random_seed: if seed >= 0 { seed } else { 0xf00d },
+        ..Default::default()
+    };
+    let cid = embed_molecule(&mut with_hs, &mut params)?;
     if cid >= 0 {
         let mut conf = Conformer::new(isomer.num_atoms() as usize);
         let src = with_hs.conformer(-1)?;
@@ -359,4 +393,46 @@ fn embeddable(isomer: &mut ROMol) -> Result<bool> {
         isomer.add_conformer(conf, true)?;
     }
     Ok(cid >= 0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::graphmol::smiles_parse::write::mol_to_smiles;
+    use crate::graphmol::smiles_parse::{SmilesParserParams, mol_from_smiles};
+
+    fn isomers(smiles: &str, use_ring_system_filter: bool) -> Vec<String> {
+        let mol = mol_from_smiles(smiles, &SmilesParserParams::default());
+        let options = StereoEnumerationOptions {
+            use_ring_system_filter,
+            ..Default::default()
+        };
+        let mut all = StereoisomerEnumerator::new(&mol.unwrap().unwrap(), options).unwrap();
+        let mut res = Vec::new();
+        while let Some(mut m) = all.next().unwrap() {
+            res.push(mol_to_smiles(&mut m, &SmilesWriteParams::default()).unwrap());
+        }
+        res.sort();
+        res
+    }
+
+    /// The example in the documentation of RDKit's `StereoisomerEnumerator`.
+    #[test]
+    fn impossible_ring_systems_are_left_out() {
+        let smiles = "BrC=CC1OC(C2)(F)C2(Cl)C1";
+        assert_eq!(isomers(smiles, false).len(), 16);
+        assert_eq!(
+            isomers(smiles, true),
+            [
+                r"F[C@@]12C[C@]1(Cl)C[C@@H](/C=C/Br)O2",
+                r"F[C@@]12C[C@]1(Cl)C[C@@H](/C=C\Br)O2",
+                r"F[C@@]12C[C@]1(Cl)C[C@H](/C=C/Br)O2",
+                r"F[C@@]12C[C@]1(Cl)C[C@H](/C=C\Br)O2",
+                r"F[C@]12C[C@@]1(Cl)C[C@@H](/C=C/Br)O2",
+                r"F[C@]12C[C@@]1(Cl)C[C@@H](/C=C\Br)O2",
+                r"F[C@]12C[C@@]1(Cl)C[C@H](/C=C/Br)O2",
+                r"F[C@]12C[C@@]1(Cl)C[C@H](/C=C\Br)O2",
+            ]
+        );
+    }
 }

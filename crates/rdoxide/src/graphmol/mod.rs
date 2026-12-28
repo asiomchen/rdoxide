@@ -62,6 +62,7 @@ pub mod reduced_graphs;
 pub mod resonance;
 pub mod rgroup_decomposition;
 pub mod ring_info;
+mod ring_system_filter;
 pub mod romol;
 pub mod scaffold_network;
 pub mod shape_helpers;

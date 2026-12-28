@@ -23,8 +23,28 @@ pub struct PyStereoEnumerationOptions {
 #[pymethods]
 impl PyStereoEnumerationOptions {
     #[new]
-    fn new() -> Self {
-        Self::default()
+    #[pyo3(signature = (tryEmbedding = false, onlyUnassigned = true, onlyStereoGroups = false, unique = true, maxIsomers = 16384, randomSeed = 0xC0FFEE, useRingSystemFilter = true))]
+    #[allow(non_snake_case)]
+    fn new(
+        tryEmbedding: bool,
+        onlyUnassigned: bool,
+        onlyStereoGroups: bool,
+        unique: bool,
+        maxIsomers: u64,
+        randomSeed: i32,
+        useRingSystemFilter: bool,
+    ) -> Self {
+        PyStereoEnumerationOptions {
+            opts: StereoEnumerationOptions {
+                try_embedding: tryEmbedding,
+                only_unassigned: onlyUnassigned,
+                only_stereo_groups: onlyStereoGroups,
+                unique,
+                max_isomers: maxIsomers,
+                random_seed: randomSeed,
+                use_ring_system_filter: useRingSystemFilter,
+            },
+        }
     }
 
     /// If true, the process attempts to generate a standard RDKit distance geometry conformation for the stereoisomer.  If this fails, we assume that the stereoisomer is non-physical and don't return it.  NOTE that this is computationally expensive and is just a heuristic that could result in stereoisomers being lost.  Default=False
@@ -67,7 +87,7 @@ impl PyStereoEnumerationOptions {
         self.opts.unique = v;
     }
 
-    /// The maximum number of isomers to yield.  If the number of possible isomers is greater than maxIsomers, a random subset will be yielded.  If 0, there is no maximum.  Since every additional stereocenter doubles the number of results (and execution time) it's important to keep an eye on this.
+    /// The maximum number of isomers to yield.  If the number of possible isomers is greater than maxIsomers, a random subset will be yielded.  If 0, there is no maximum.  Since every additional stereocenter doubles the number of results (and execution time) it's important to keep an eye on this.  The default value is 16384.
     #[getter(maxIsomers)]
     fn max_isomers(&self) -> u64 {
         self.opts.max_isomers
@@ -77,7 +97,7 @@ impl PyStereoEnumerationOptions {
         self.opts.max_isomers = v;
     }
 
-    /// Seed for random number generator.  Default=-1 means no seed.
+    /// Seed for random number generator. -1 means no seed. Default=0xC0FFEE
     #[getter(randomSeed)]
     fn random_seed(&self) -> i32 {
         self.opts.random_seed
@@ -85,6 +105,16 @@ impl PyStereoEnumerationOptions {
     #[setter(randomSeed)]
     fn set_random_seed(&mut self, v: i32) {
         self.opts.random_seed = v;
+    }
+
+    /// filter out stereoisomers containing ring systems that are known to be impossible in 3D space.  Default=True.
+    #[getter(useRingSystemFilter)]
+    fn use_ring_system_filter(&self) -> bool {
+        self.opts.use_ring_system_filter
+    }
+    #[setter(useRingSystemFilter)]
+    fn set_use_ring_system_filter(&mut self, v: bool) {
+        self.opts.use_ring_system_filter = v;
     }
 }
 
@@ -117,6 +147,15 @@ impl PyStereoisomerEnumerator {
     fn next(&mut self, py: Python<'_>) -> PyResult<Option<Py<PyMol>>> {
         let isomer = py.detach(|| self.enumerator.next()).py()?;
         isomer.map(|mol| Py::new(py, PyMol { mol })).transpose()
+    }
+
+    fn __iter__(slf: PyRef<'_, Self>) -> PyRef<'_, Self> {
+        slf
+    }
+
+    /// Get the next isomer in the sequence. Raises StopIteration at the end.
+    fn __next__(&mut self, py: Python<'_>) -> PyResult<Option<Py<PyMol>>> {
+        self.next(py)
     }
 
     /// Get the number of stereoisomers.
