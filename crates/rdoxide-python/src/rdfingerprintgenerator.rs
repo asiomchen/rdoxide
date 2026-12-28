@@ -608,19 +608,31 @@ macro_rules! bulk_function {
 
 bulk_function!(
     /// Generates sparse count fingerprints for a list of molecules.
-    py_sparse_count_fps, "GetSparseCountFPs", sparse_count_fingerprint, PyULongSIV
+    py_sparse_count_fps,
+    "GetSparseCountFPs",
+    sparse_count_fingerprint,
+    PyULongSIV
 );
 bulk_function!(
     /// Generates sparse bit fingerprints for a list of molecules.
-    py_sparse_fps, "GetSparseFPs", sparse_fingerprint, PySparseBitVect
+    py_sparse_fps,
+    "GetSparseFPs",
+    sparse_fingerprint,
+    PySparseBitVect
 );
 bulk_function!(
     /// Generates count fingerprints for a list of molecules.
-    py_count_fps, "GetCountFPs", count_fingerprint, PyUIntSIV
+    py_count_fps,
+    "GetCountFPs",
+    count_fingerprint,
+    PyUIntSIV
 );
 bulk_function!(
     /// Generates fingerprints for a list of molecules.
-    py_fps, "GetFPs", fingerprint, PyExplicitBitVect
+    py_fps,
+    "GetFPs",
+    fingerprint,
+    PyExplicitBitVect
 );
 
 /// Deserialize a FingerprintGenerator from a JSON string
