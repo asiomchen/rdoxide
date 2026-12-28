@@ -886,7 +886,9 @@ pub fn symmetrize_sssr(
             mol.ring_info_mut().preallocate(na, nb);
             find_ring_families(mol, include_dative, include_hydrogen)?;
         }
-        let res = mol.ring_info().atom_relevant_cycles()?;
+        let mut res = mol.ring_info().atom_relevant_cycles()?;
+        // RDKit 2026.09.3 lists the rings by size, then by atoms
+        res.sort_by(|a, b| a.len().cmp(&b.len()).then_with(|| a.cmp(b)));
         for ring in &res {
             let bonds = convert_to_bonds(ring, mol)?;
             mol.ring_info_mut().add_ring(ring.clone(), bonds)?;

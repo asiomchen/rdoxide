@@ -93,6 +93,73 @@ fn double_bond_presence(mol: &ROMol, atom: u32) -> (i32, i32, i32) {
     (d, known, any)
 }
 
+/// Whether two rings, given by their bonds, share two bonds of one atom, as in a bridge (`ringsSharePathWithInteriorAtom`).
+fn rings_share_path(mol: &ROMol, first: &[i32], second: &[i32]) -> bool {
+    let mut seen = std::collections::HashSet::new();
+    first.iter().filter(|b| second.contains(b)).any(|&b| {
+        let b = mol.bond(b as u32);
+        !seen.insert(b.begin_atom_idx()) || !seen.insert(b.end_atom_idx())
+    })
+}
+
+/// The squared distance of each bond from the centre of its ring system, if all of `bonds` are in one ring system that has a
+/// bridge (`getRingSystemInfo` and `bondMidpointDistanceToPoint`, RDKit 2026.09.3).
+fn distances_to_ring_center(
+    mol: &mut ROMol,
+    bonds: &[u32],
+    conf: &Conformer,
+) -> Result<Option<Vec<f64>>> {
+    let mut system = vec![mol.ring_info().bond_members(bonds[0])?[0] as u32];
+    let mut bridged = false;
+    let mut at = 0;
+    while at < system.len() {
+        let ring = system[at];
+        for other in mol.ring_info_mut().fused_ring_neighbors(ring)? {
+            let rings = mol.ring_info().bond_rings();
+            bridged =
+                bridged || rings_share_path(mol, &rings[ring as usize], &rings[other as usize]);
+            if !system.contains(&other) {
+                system.push(other);
+            }
+        }
+        at += 1;
+    }
+    if !bridged {
+        return Ok(None);
+    }
+    for &b in bonds {
+        if !mol
+            .ring_info()
+            .bond_members(b)?
+            .iter()
+            .any(|&r| system.contains(&(r as u32)))
+        {
+            return Ok(None);
+        }
+    }
+    let atoms: std::collections::BTreeSet<i32> = system
+        .iter()
+        .flat_map(|&r| mol.ring_info().atom_rings()[r as usize].iter().copied())
+        .collect();
+    let (mut x, mut y) = (0.0, 0.0);
+    for &a in &atoms {
+        let p = conf.atom_pos(a as u32)?;
+        x += p.x;
+        y += p.y;
+    }
+    let (x, y) = (x / atoms.len() as f64, y / atoms.len() as f64);
+    let distance = |&b: &u32| {
+        let b = mol.bond(b);
+        let (p, q) = (
+            conf.atom_pos(b.begin_atom_idx())?,
+            conf.atom_pos(b.end_atom_idx())?,
+        );
+        let (dx, dy) = ((p.x + q.x) / 2.0 - x, (p.y + q.y) / 2.0 - y);
+        Ok(dx * dx + dy * dy)
+    };
+    bonds.iter().map(distance).collect::<Result<_>>().map(Some)
+}
+
 /// `detail::pickBondToWedge`
 fn pick_bond_to_wedge(
     mol: &mut ROMol,
@@ -100,6 +167,7 @@ fn pick_bond_to_wedge(
     n_chiral_nbrs: &[i32],
     wedge_bonds: &WedgeBonds,
     no_nbrs: i32,
+    conf: Option<&Conformer>,
 ) -> Result<Option<u32>> {
     if !mol.ring_info().is_sssr_or_better() {
         find_sssr(mol, false, false)?;
@@ -131,6 +199,21 @@ fn pick_bond_to_wedge(
         }
         scores.push((score, bid));
     }
+    // in a bridged ring system, prefer the bonds near its centre
+    if let Some(conf) = conf.filter(|c| !c.is_3d()) {
+        let bonds: Vec<u32> = scores.iter().map(|p| p.1).collect();
+        let mut in_rings = !bonds.is_empty() && scores.iter().all(|p| p.0 != -1000000);
+        for &b in &bonds {
+            in_rings = in_rings && mol.ring_info().num_bond_rings(b)? > 0;
+        }
+        if in_rings && let Some(d) = distances_to_ring_center(mol, &bonds, conf)? {
+            let nearest = d
+                .iter()
+                .zip(&scores)
+                .min_by(|a, b| a.0.total_cmp(b.0).then(a.1.cmp(b.1)));
+            return Ok(nearest.map(|p| p.1.1));
+        }
+    }
     // std::min_element: the first minimum
     Ok(scores.iter().min_by_key(|p| *p).map(|p| p.1))
 }
@@ -151,7 +234,7 @@ pub fn pick_bonds_to_wedge(mol: &mut ROMol, conf: Option<&Conformer>) -> Result<
         if !is_tetra(mol.atom(idx).chiral_tag()) {
             break;
         }
-        if let Some(b) = pick_bond_to_wedge(mol, idx, &n, &wedge, NO_NBRS)? {
+        if let Some(b) = pick_bond_to_wedge(mol, idx, &n, &wedge, NO_NBRS, conf)? {
             wedge.insert(b, WedgeInfo::Chiral(idx));
         }
     }
@@ -190,8 +273,15 @@ pub fn mark_unspecified_stereo_as_unknown(mol: &mut ROMol, conf_id: i32) -> Resu
         {
             continue;
         }
-        let bond = pick_bond_to_wedge(mol, si.centered_on, &n_chiral_nbrs, &no_wedges, NO_NBRS)?
-            .ok_or_else(|| RDKitError::Index("Bond index out of range".into()))?;
+        let bond = pick_bond_to_wedge(
+            mol,
+            si.centered_on,
+            &n_chiral_nbrs,
+            &no_wedges,
+            NO_NBRS,
+            None,
+        )?
+        .ok_or_else(|| RDKitError::Index("Bond index out of range".into()))?;
         mol.bond_mut(bond).set_bond_dir(BondDir::Unknown);
     }
     Ok(())
@@ -546,6 +636,34 @@ pub fn invert_mol_block_wedging_info(mol: &mut ROMol) {
         }
         if let Some(code) = int_prop(&bond.props, cp::_MolFileBondCfg) {
             bond.props.set_val(cp::_MolFileBondCfg, swap(code, 1, 3));
+        }
+    }
+}
+
+#[cfg(test)]
+mod bridged_ring_tests {
+    use crate::graphmol::file_parsers::mol_file_parser::mol_from_mol_block;
+    use crate::graphmol::file_parsers::mol_file_writer::mol_to_mol_block;
+    use crate::graphmol::smiles_parse::mol_from_smiles;
+    use crate::graphmol::smiles_parse::write::mol_to_smiles;
+
+    /// Both lost a stereo centre with the wedges of RDKit 2026.09.1.
+    #[test]
+    fn bridged_rings_keep_their_stereo() {
+        for smiles in [
+            "CC1(C)CC[C@]23CC[C@]4(C)[C@H](CC[C@@H]5[C@@]6(C)CC[C@@H](N)C(C)(C)[C@@H]6CC[C@]54C)[C@H]2[C@H]1OC3",
+            "C[C@H]1C[C@](C)(O)C(=O)[C@@H]2[C@@H](O)[C@H]3[C@H](O)[C@@]4(C)O[C@@]25/C(=C\\1O)C(=O)O[C@@]35C[C@@]4(C)O",
+        ] {
+            let mut mol = mol_from_smiles(smiles, &Default::default())
+                .unwrap()
+                .unwrap();
+            mol.clear_computed_props(false);
+            let block = mol_to_mol_block(&mol, &Default::default(), -1).unwrap();
+            let mut read = mol_from_mol_block(&block, &Default::default())
+                .unwrap()
+                .unwrap();
+            let write = |m: &mut _| mol_to_smiles(m, &Default::default()).unwrap();
+            assert_eq!(write(&mut read), write(&mut mol));
         }
     }
 }
