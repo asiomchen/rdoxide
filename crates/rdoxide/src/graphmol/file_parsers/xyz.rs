@@ -1,6 +1,6 @@
 //! XYZ file parser and writer.
 //!
-//! Ported from RDKit `Code/GraphMol/FileParsers/{XYZFileParser,XYZFileWriter}.cpp` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/FileParsers/{XYZFileParser,XYZFileWriter}.cpp` (2026.09.3).
 //!
 //! Copyright (C) 2022 Rachel Walker and other RDKit contributors.
 //! Licensed under the BSD 3-Clause license (see LICENSES/RDKit-BSD-3-Clause.txt).

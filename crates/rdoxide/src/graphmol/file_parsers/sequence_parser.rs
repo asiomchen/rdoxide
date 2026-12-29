@@ -1,7 +1,7 @@
 //! Sequence and FASTA parsers: peptides and nucleic acids from one letter codes.
 //!
 //! Ported from RDKit `Code/GraphMol/FileParsers/SequenceParsers.cpp`
-//! (2026.09.1); the residue definitions live in the generated
+//! (2026.09.3); the residue definitions live in the generated
 //! `sequence_tables.rs`.
 //!
 //! Copyright (C) 2015,2016 Greg Landrum and NextMove Software.

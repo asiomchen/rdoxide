@@ -1,6 +1,6 @@
 //! Maestro (`.mae`) writer.
 //!
-//! Ported from RDKit `Code/GraphMol/FileParsers/MaeWriter.cpp` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/FileParsers/MaeWriter.cpp` (2026.09.3).
 //! The block layout (property names by type in the order bool, real, int,
 //! string, then the values; indexed blocks with one row per atom or bond;
 //! two spaces of indentation per level) is that of `maeparser`'s writer.

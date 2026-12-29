@@ -1,7 +1,7 @@
 //! Default augmented-atom tables of the structure checker.
 //!
 //! Generated from RDKit `Code/GraphMol/StructChecker/AugmentedAtomData.cpp`
-//! (2026.09.1): only the augmented-atom strings are kept, the other fields of
+//! (2026.09.3): only the augmented-atom strings are kept, the other fields of
 //! the C++ tables are unused.
 //!
 //! Copyright (c) 2016, Novartis Institutes for BioMedical Research Inc.

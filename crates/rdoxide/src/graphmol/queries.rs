@@ -3,7 +3,7 @@
 //! Ported from RDKit `Code/Query/*.h` (Query, EqualityQuery, Less/Greater
 //! queries, RangeQuery, SetQuery, And/Or/XOrQuery, NullQueryAlgebra) and
 //! `Code/GraphMol/QueryOps.{h,cpp}`, `QueryAtom.{h,cpp}`, `QueryBond.{h,cpp}`
-//! (2026.09.1).
+//! (2026.09.3).
 //!
 //! Copyright (C) 2001-2025 Greg Landrum and other RDKit contributors.
 //! Licensed under the BSD 3-Clause license (see LICENSES/RDKit-BSD-3-Clause.txt).

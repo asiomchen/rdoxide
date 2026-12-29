@@ -921,6 +921,7 @@ pub fn init(m: &Bound<'_, PyModule>) -> PyResult<()> {
     crate::rdmoldescriptors_dclv::init(m)?;
     crate::rdmoldescriptors_3d::init(m)?;
     crate::rdmoldescriptors_property::init(m)?;
+    crate::rdmoldescriptors_pyports::init(m)?;
     m.add_function(wrap_pyfunction!(calc_fraction_csp3, m)?)?;
     m.add_function(wrap_pyfunction!(calc_num_heterocycles, m)?)?;
     m.add_function(wrap_pyfunction!(calc_num_aromatic_rings, m)?)?;

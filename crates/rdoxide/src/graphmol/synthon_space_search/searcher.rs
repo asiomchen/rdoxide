@@ -417,7 +417,7 @@ pub fn default_process_to_try_set<'a, S: SynthonSearcher<'a> + ?Sized>(
 ) -> Result<()> {
     // Different fragmentations can produce overlapping synthon lists in the
     // same reaction, so remove the duplicates.
-    details::sort_and_uniquify_to_try(to_try);
+    details::uniquify_to_try(to_try);
     if s.base().params.random_sample {
         s.base().shuffle(to_try);
     } else {

@@ -3,7 +3,7 @@
 //!
 //! Ported from RDKit `Code/DataStructs/{BitVect,ExplicitBitVect,
 //! SparseBitVect,base64}.cpp` and the packed-integer helpers of
-//! `Code/RDGeneral/StreamOps.h` (2026.09.1).
+//! `Code/RDGeneral/StreamOps.h` (2026.09.3).
 //!
 //! Copyright (C) 2002-2025 Greg Landrum and other RDKit contributors.
 //! Licensed under the BSD 3-Clause license (see LICENSES/RDKit-BSD-3-Clause.txt).

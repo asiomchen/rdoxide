@@ -4,7 +4,7 @@
 //! (`expandAttachmentPoints`, `collapseAttachmentPoints`,
 //! `isMarkedAttachmentPoint` and friends of `MolOps.cpp`).
 //!
-//! Ported from RDKit `Code/GraphMol/MolOps.cpp` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/MolOps.cpp` (2026.09.3).
 //!
 //! Copyright (C) 2024 Greg Landrum and other RDKit contributors.
 //! Licensed under the BSD 3-Clause license (see LICENSES/RDKit-BSD-3-Clause.txt).

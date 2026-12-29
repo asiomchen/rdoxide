@@ -1,7 +1,7 @@
 //! Encoding the shapes of molecules on grids and comparing them
 //! (`MolShapes` of RDKit `Code/GraphMol/ShapeHelpers`).
 //!
-//! Ported from `ShapeEncoder.cpp` and `ShapeUtils.cpp` (2026.09.1). The
+//! Ported from `ShapeEncoder.cpp` and `ShapeUtils.cpp` (2026.09.3). The
 //! functions that take a conformer in upstream need the molecule that owns it
 //! (for the atoms), so here they take both.
 //!

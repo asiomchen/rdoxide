@@ -1,8 +1,16 @@
 # Changelog
 
 All notable changes of rdoxide. Versions follow the ported RDKit release
-(`2026.9.1` = RDKit 2026.09.1) with a pre-release suffix while the port is
-incomplete (`a0` = first alpha, PEP 440; `2026.9.1-alpha.0` in Cargo).
+(`2026.9.3` = RDKit 2026.09.3) with a pre-release suffix while the port is
+incomplete (`a0` = first alpha, PEP 440; `2026.9.3-alpha.0` in Cargo).
+
+## 2026.9.3a0 — unreleased
+
+Follows RDKit 2026.09.3. Ported its changes to rings, canonical ranking,
+stereo, SMARTS writing, wedge bonds, stereoisomer enumeration and 3D
+embedding, and the descriptors it moved from Python to C++ (the EState,
+graph, QED, fragment and spacial-score descriptors, which are now in
+`rdMolDescriptors`).
 
 ## 2026.9.1a0 — first alpha
 

@@ -1,7 +1,7 @@
 //! 2D affine transforms (`RDGeom::Transform2D`, a 3x3 `SquareMatrix`).
 //!
 //! Ported from RDKit `Code/Geometry/Transform2D.{h,cpp}` and the
-//! multiplication in `Code/Numerics/SquareMatrix.h` (2026.09.1); the
+//! multiplication in `Code/Numerics/SquareMatrix.h` (2026.09.3); the
 //! arithmetic follows upstream's evaluation order.
 //!
 //! Copyright (C) 2003-2025 Greg Landrum and other RDKit contributors.

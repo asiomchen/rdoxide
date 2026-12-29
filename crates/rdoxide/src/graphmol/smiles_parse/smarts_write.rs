@@ -2,7 +2,7 @@
 //! `GetBondSmarts`.
 //!
 //! Ported from RDKit `Code/GraphMol/SmilesParse/SmartsWrite.{h,cpp}`
-//! (2026.09.1), including the CXSMARTS writers.
+//! (2026.09.3), including the CXSMARTS writers.
 //!
 //! Copyright (C) 2002-2025 Greg Landrum and other RDKit contributors.
 //! Licensed under the BSD 3-Clause license (see LICENSES/RDKit-BSD-3-Clause.txt).

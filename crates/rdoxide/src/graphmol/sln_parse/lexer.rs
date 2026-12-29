@@ -1,4 +1,4 @@
-//! The SLN scanner: a port of the flex rules in `sln.ll` (2026.09.1) with
+//! The SLN scanner: a port of the flex rules in `sln.ll` (2026.09.3) with
 //! their start conditions and "longest match, first rule wins" semantics.
 //!
 //! Copyright (c) 2008, Novartis Institutes for BioMedical Research Inc.

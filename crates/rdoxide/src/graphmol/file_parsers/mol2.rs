@@ -1,7 +1,7 @@
 //! Tripos Mol2 file parser.
 //!
 //! Ported from RDKit `Code/GraphMol/FileParsers/Mol2FileParser.cpp`
-//! (2026.09.1).
+//! (2026.09.3).
 //!
 //! Copyright (c) 2008-2023, Novartis Institutes for BioMedical Research Inc.
 //! and other RDKit contributors

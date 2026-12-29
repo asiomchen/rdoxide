@@ -1,6 +1,6 @@
 //! Bond perception from 3D coordinates (the xyz2mol algorithm).
 //!
-//! Ported from RDKit `Code/GraphMol/DetermineBonds/DetermineBonds.{h,cpp}` (2026.09.1),
+//! Ported from RDKit `Code/GraphMol/DetermineBonds/DetermineBonds.{h,cpp}` (2026.09.3),
 //! which is based on xyz2mol (https://github.com/jensengroup/xyz2mol, MIT).
 //! Extended Hueckel connectivity runs on the YAeHMOP port (`external::yaehmop`).
 //!

@@ -1,6 +1,6 @@
 //! Tautomer standardization of the structure checker.
 //!
-//! Ported from RDKit `Code/GraphMol/StructChecker/Tautomer.cpp` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/StructChecker/Tautomer.cpp` (2026.09.3).
 //!
 //! Copyright (c) 2016, Novartis Institutes for BioMedical Research Inc.
 //! Licensed under the BSD 3-Clause license (see LICENSES/RDKit-BSD-3-Clause.txt).

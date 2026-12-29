@@ -1,7 +1,7 @@
 //! V3000 CTAB reader (`ParseV3000CTAB` and helpers).
 //!
 //! Ported from RDKit `Code/GraphMol/FileParsers/MolFileParser.cpp`
-//! (2026.09.1).
+//! (2026.09.3).
 //!
 //! Copyright (C) 2002-2025 Greg Landrum and other RDKit contributors.
 //! Licensed under the BSD 3-Clause license (see LICENSES/RDKit-BSD-3-Clause.txt).

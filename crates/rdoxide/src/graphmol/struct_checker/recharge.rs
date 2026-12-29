@@ -1,7 +1,7 @@
 //! Neutralization of molecules by removing protons from the most acidic
 //! atoms.
 //!
-//! Ported from RDKit `Code/GraphMol/StructChecker/ReCharge.cpp` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/StructChecker/ReCharge.cpp` (2026.09.3).
 //! The charge tables this needs have no loader upstream, so with the
 //! default options nothing is ever changed; the upstream quirks (marked
 //! below) are kept.

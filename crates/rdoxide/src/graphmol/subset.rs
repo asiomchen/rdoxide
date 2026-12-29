@@ -3,7 +3,7 @@
 //! stereo groups that
 //! touch the selection.
 //!
-//! Ported from RDKit `Code/GraphMol/Subset.cpp` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/Subset.cpp` (2026.09.3).
 //!
 //! Copyright (C) 2025 Hussein Faara, Brian Kelley and other RDKit Contributors.
 //! Licensed under the BSD 3-Clause license (see LICENSES/RDKit-BSD-3-Clause.txt).

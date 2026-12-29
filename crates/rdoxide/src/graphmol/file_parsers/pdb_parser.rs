@@ -1,6 +1,6 @@
 //! PDB file parser.
 //!
-//! Ported from RDKit `Code/GraphMol/FileParsers/PDBParser.cpp` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/FileParsers/PDBParser.cpp` (2026.09.3).
 //!
 //! Copyright (C) 2013-2024 Greg Landrum and NextMove Software.
 //! Licensed under the BSD 3-Clause license (see LICENSES/RDKit-BSD-3-Clause.txt).

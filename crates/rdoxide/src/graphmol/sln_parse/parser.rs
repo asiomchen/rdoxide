@@ -1,5 +1,5 @@
 //! The SLN parser: a recursive descent version of the bison grammar in
-//! `sln.yy` (2026.09.1) that performs the same actions in the same order.
+//! `sln.yy` (2026.09.3) that performs the same actions in the same order.
 //!
 //! Copyright (c) 2008, Novartis Institutes for BioMedical Research Inc.
 //! Licensed under the BSD 3-Clause license (see LICENSES/RDKit-BSD-3-Clause.txt).

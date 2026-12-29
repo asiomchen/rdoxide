@@ -1,7 +1,7 @@
 //! The structure checker (`RDKit::StructureCheck`): checks and fixes the
 //! structure of molecules according to a set of "augmented atom" rules.
 //!
-//! Ported from RDKit `Code/GraphMol/StructChecker` (2026.09.1). This is
+//! Ported from RDKit `Code/GraphMol/StructChecker` (2026.09.3). This is
 //! beta quality code upstream; its quirks are kept so the results match.
 //!
 //! Copyright (c) 2016, Novartis Institutes for BioMedical Research Inc.

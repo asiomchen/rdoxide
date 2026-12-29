@@ -2,7 +2,7 @@
 //! `SDMolSupplier`) and SD property lists (`processMolPropertyList`).
 //!
 //! Ported from RDKit `Code/GraphMol/FileParsers/ForwardSDMolSupplier.cpp`,
-//! `SDMolSupplier.cpp` and `FileParserUtils.h` (2026.09.1). The input is held
+//! `SDMolSupplier.cpp` and `FileParserUtils.h` (2026.09.3). The input is held
 //! in memory; stream positions are byte offsets.
 //!
 //! Copyright (C) 2002-2025 Greg Landrum and other RDKit contributors.

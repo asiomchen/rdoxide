@@ -19,6 +19,7 @@ use rdoxide::rdgeneral::dict::RDProps;
 
 use crate::errors::IntoPyResult;
 use crate::mol::PyMol;
+use crate::pyconv::float64_array;
 use crate::rdmoldescriptors::bool_arg;
 use crate::vects::{PyVectD, PyVectStr};
 
@@ -138,6 +139,35 @@ fn registered(py: Python<'_>) -> PyResult<Vec<Py<PyPropertyFunctor>>> {
     Ok(lock_registry().iter().map(|p| p.clone_ref(py)).collect())
 }
 
+impl PyProperties {
+    /// `computePropertiesForMols`
+    fn compute_batch(&self, mols: &Bound<'_, PyAny>) -> PyResult<Py<PyAny>> {
+        let py = mols.py();
+        let mut values = Vec::new();
+        let mut n_mols = 0;
+        for item in mols.try_iter()? {
+            let item = item?;
+            n_mols += 1;
+            if item.is_none() {
+                values.resize(values.len() + self.properties.len(), f64::NAN);
+                continue;
+            }
+            let mol = item.cast::<PyMol>()?;
+            for prop in &self.properties {
+                values.push(match compute(prop, mol) {
+                    // only the built-in properties have a data function
+                    Err(_) if prop.borrow(py).functor.data_func.is_some() => f64::NAN,
+                    value => value?,
+                });
+            }
+        }
+        let shape = (n_mols, self.properties.len());
+        Ok(float64_array(py, &values)?
+            .call_method1("reshape", (shape,))?
+            .unbind())
+    }
+}
+
 /// `Properties::getProperty`
 fn get_property(py: Python<'_>, name: &str) -> PyResult<Py<PyPropertyFunctor>> {
     registered(py)?
@@ -201,14 +231,28 @@ impl PyProperties {
     }
 
     /// Return a list of computed properties, if annotateMol==True, annotate the molecule with the computed properties.
-    #[pyo3(name = "ComputeProperties", signature = (mol, annotateMol = None))]
+    ///
+    /// With an iterable of molecules (`ComputeProperties(mols, numThreads=1)`), return a numpy array with
+    /// one row per molecule. None entries give a row of NaNs, and so do single values that cannot be
+    /// computed. Exceptions raised by Python-defined properties are propagated.
+    // shortcut: numThreads is accepted but the batch runs on one thread, use threads if it gets slow
+    #[pyo3(name = "ComputeProperties", signature = (mol = None, annotateMol = None, *, mols = None, numThreads = None))]
     #[allow(non_snake_case)]
     fn compute_properties(
         &self,
         py: Python<'_>,
-        mol: &Bound<'_, PyMol>,
+        mol: Option<&Bound<'_, PyAny>>,
         annotateMol: Option<&Bound<'_, PyAny>>,
+        mols: Option<&Bound<'_, PyAny>>,
+        numThreads: Option<i32>,
     ) -> PyResult<Py<PyAny>> {
+        let _ = numThreads;
+        let what = mol.or(mols).ok_or_else(|| {
+            PyTypeError::new_err("ComputeProperties() needs a molecule or molecules")
+        })?;
+        let Ok(mol) = what.cast::<PyMol>() else {
+            return self.compute_batch(what);
+        };
         let annotate = bool_arg(annotateMol, false)?;
         let mut res = Vec::with_capacity(self.properties.len());
         for prop in &self.properties {

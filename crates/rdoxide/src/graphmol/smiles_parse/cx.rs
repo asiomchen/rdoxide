@@ -7,7 +7,7 @@
 //! atom labels), substance groups (data `SgD:`, polymer `Sg:` and the
 //! hierarchy `SgH:`), link nodes and variable attachment points.
 //!
-//! Ported from RDKit `Code/GraphMol/SmilesParse/CXSmilesOps.cpp` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/SmilesParse/CXSmilesOps.cpp` (2026.09.3).
 //!
 //! Copyright (C) 2016-2026 Greg Landrum and other RDKit contributors.
 //! Licensed under the BSD 3-Clause license (see LICENSES/RDKit-BSD-3-Clause.txt).

@@ -3,7 +3,7 @@
 //! "SUP" substance groups).
 //!
 //! Ported from RDKit `Code/GraphMol/Abbreviations/{Abbreviations,AbbreviationsUtils}.{h,cpp}`
-//! (2026.09.1). The default abbreviations are adapted from the OpenBabel
+//! (2026.09.3). The default abbreviations are adapted from the OpenBabel
 //! superatom table (GPL-2.0 data originally from the NCI/CADD OSRA project,
 //! as carried by RDKit).
 //!

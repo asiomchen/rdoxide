@@ -1,6 +1,6 @@
 //! Fragment handling: `MolOps::getMolFrags`.
 //!
-//! Ported from RDKit `Code/GraphMol/MolOps.cpp` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/MolOps.cpp` (2026.09.3).
 //!
 //! Copyright (C) 2001-2025 Greg Landrum and other RDKit contributors.
 //! Licensed under the BSD 3-Clause license (see LICENSES/RDKit-BSD-3-Clause.txt).

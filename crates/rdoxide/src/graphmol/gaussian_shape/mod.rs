@@ -2,7 +2,7 @@
 //! Gaussians (plus optional pharmacophore "colour" features) and overlaid by
 //! maximising their Tversky similarity.
 //!
-//! Ported from RDKit `Code/GraphMol/GaussianShape` (2026.09.1), itself based
+//! Ported from RDKit `Code/GraphMol/GaussianShape` (2026.09.3), itself based
 //! on the PubChem shape-alignment code and Grant, Gallardo & Pickup, J. Comput.
 //! Chem. 17, 1653 (1996).
 //!

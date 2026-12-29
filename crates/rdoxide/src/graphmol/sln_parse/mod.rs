@@ -1,6 +1,6 @@
 //! Sybyl line notation (SLN) parsing.
 //!
-//! Ported from RDKit `Code/GraphMol/SLNParse` (2026.09.1). The flex/bison
+//! Ported from RDKit `Code/GraphMol/SLNParse` (2026.09.3). The flex/bison
 //! sources (`sln.ll`, `sln.yy`) are replaced by a hand-written scanner
 //! ([`lexer`]) and a recursive descent parser ([`parser`]) with the same
 //! semantic actions.

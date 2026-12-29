@@ -2,7 +2,7 @@
 //! (`Canon::canonicalizeFragment` and helpers) and enhanced-stereo
 //! canonicalization.
 //!
-//! Ported from RDKit `Code/GraphMol/Canon.{h,cpp}` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/Canon.{h,cpp}` (2026.09.3).
 //!
 //! Copyright (C) 2004-2025 Greg Landrum and other RDKit contributors.
 //! Licensed under the BSD 3-Clause license (see LICENSES/RDKit-BSD-3-Clause.txt).

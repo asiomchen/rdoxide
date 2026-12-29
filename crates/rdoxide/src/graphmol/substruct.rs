@@ -1,7 +1,7 @@
 //! Substructure matching: VF2 (`vf2.hpp`), `SubstructMatch`,
 //! `SubstructMatchCount`, atom/bond compatibility and recursive queries.
 //!
-//! Ported from RDKit `Code/GraphMol/Substruct/` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/Substruct/` (2026.09.3).
 //!
 //! Copyright (C) 2001-2025 Greg Landrum and other RDKit contributors.
 //! Licensed under the BSD 3-Clause license (see LICENSES/RDKit-BSD-3-Clause.txt).

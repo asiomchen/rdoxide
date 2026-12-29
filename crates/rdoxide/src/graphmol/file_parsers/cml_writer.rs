@@ -1,6 +1,6 @@
 //! CML (Chemical Markup Language) writer.
 //!
-//! Ported from RDKit `Code/GraphMol/FileParsers/CMLWriter.cpp` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/FileParsers/CMLWriter.cpp` (2026.09.3).
 //! The output reproduces what `boost::property_tree::write_xml` writes with a
 //! two-space indent.
 //!

@@ -16,7 +16,7 @@ pub mod utils;
 pub use dict::{Dict, RDProps, RDValue};
 
 /// Upstream RDKit version this crate is a port of (`rdBase.rdkitVersion`).
-pub const RDKIT_VERSION: &str = "2026.09.1";
+pub const RDKIT_VERSION: &str = "2026.09.3";
 
 /// Version of rdoxide itself.
 pub const RDOXIDE_VERSION: &str = env!("CARGO_PKG_VERSION");

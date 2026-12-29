@@ -12,12 +12,12 @@ from rdoxide import Chem          # instead of: from rdkit import Chem
 rdoxide is an independent project and is not affiliated with or endorsed by
 the RDKit project.
 
-* Ported from **RDKit 2026.09.1** (see [`UPSTREAM.toml`](UPSTREAM.toml)).
+* Ported from **RDKit 2026.09.3** (see [`UPSTREAM.toml`](UPSTREAM.toml)).
 * Python **3.10 – 3.15** (single `abi3` wheel).
 * No C/C++ dependencies — the whole stack below Python is Rust.
 
-> **Status: alpha (2026.9.1a0).** Most of RDKit's Python API is ported and
-> checked against the official 2026.09.1 build, but expect gaps and rough
+> **Status: alpha (2026.9.3a0).** Most of RDKit's Python API is ported and
+> checked against the official 2026.09.3 build, but expect gaps and rough
 > edges. 2081 of 2105 tests of RDKit's own Python test-suite pass (see
 > [docs/UPSTREAM_TESTS.md](docs/UPSTREAM_TESTS.md) for the rest and [CHANGELOG.md](CHANGELOG.md)). Symbols
 > that are not ported are absent rather than stubbed.
@@ -65,7 +65,7 @@ macOS x86-64/arm64, Windows x86-64) are attached to the
 toolchain is needed:
 
 ```bash
-pip install --pre rdoxide-2026.9.1a0-*.whl
+pip install --pre rdoxide-2026.9.3a0-*.whl
 ```
 
 ### From the repository

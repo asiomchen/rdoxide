@@ -1,6 +1,6 @@
 //! Molecule metadata in PNG files.
 //!
-//! Ported from RDKit `Code/GraphMol/FileParsers/PNGParser.{h,cpp}` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/FileParsers/PNGParser.{h,cpp}` (2026.09.3).
 //! Molecules are stored in `tEXt`/`zTXt` chunks; the zlib streams of the
 //! latter are handled by the small `inflate`/`zlib_store` helpers below, so
 //! no compression library is needed.

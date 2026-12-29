@@ -23,11 +23,13 @@ use crate::geometry::{Point3D, Transform3D};
 use crate::graphmol::bond::BondType;
 use crate::graphmol::chirality::from_coords::assign_stereochemistry_from_3d;
 use crate::graphmol::dist_geom_helpers::EmbedParameters;
+use crate::graphmol::dist_geom_helpers::embed_molecule;
 use crate::graphmol::find_rings::get_mol_frags;
 use crate::graphmol::gaussian_shape::{
     CARBON_RAD, CustomFeature, ShapeInput, ShapeInputOptions, ShapeOverlayOptions, StartMode,
     align_molecule_to_shape, align_shape, find_features, max_score, score_shape,
 };
+use crate::graphmol::mol_ops::add_hs::{AddHsParameters, RemoveHsParameters, add_hs, remove_hs};
 use crate::graphmol::mol_transforms::{get_bond_length, transform_conformer};
 use crate::graphmol::periodic_table::PeriodicTable;
 use crate::graphmol::romol::{ROMol, RWMol};
@@ -1158,20 +1160,52 @@ impl<'a> SynthonSearcher<'a> for ShapeSearcher<'a> {
             .map(|i| hitset.synthons_to_use[i][synth_nums[i]].1.orig_mol())
             .collect();
         let shape_refs: Vec<&ROMol> = shape_synths.iter().flatten().collect();
+        let mut dg_params = EmbedParameters::etkdg_v3();
+        dg_params.random_seed = self.base.params.random_seed;
+        dg_params.timeout = self.base.params.time_out as u32;
         let mut prod = details::build_product(&shape_refs);
         if prod.is_none() {
             // Try it with the plain synthons, which will obviously need
             // coordinates creating later on.
             prod = details::build_product(&plain_synths);
-            if prod.is_none() {
+            let Some(p) = prod.as_mut() else {
                 println!("Failed building ");
                 for s in synth_names.iter() {
                     println!("{s} ");
                 }
                 println!(" for reaction {}", hitset.reaction.id());
+                return None;
+            };
+            embed_molecule(p, &mut dg_params).ok()?;
+        }
+        let prod = prod.as_mut()?;
+        // Optimise the torsions in the zipped molecule in case they have
+        // ended up somewhere that isn't sensible. The Hs need coordinates
+        // too or this can fail with v3.
+        dg_params.optimize_conf_with_id = Some(prod.conformer(-1).ok()?.id());
+        let mut with_hs = prod.clone();
+        add_hs(
+            &mut with_hs,
+            &AddHsParameters {
+                add_coords: true,
+                ..AddHsParameters::default()
+            },
+            None,
+        )
+        .ok()?;
+        if embed_molecule(&mut with_hs, &mut dg_params).ok()? == -1 {
+            // It's a duff conformation, probably because the zip got
+            // confused, as in the triazole test where the connection points
+            // of a flipped synthon aren't well aligned. Build a single
+            // decent conformation to be getting on with.
+            dg_params.optimize_conf_with_id = None;
+            if embed_molecule(&mut with_hs, &mut dg_params).ok()? == -1 {
+                // It's beyond hope, it seems.
+                return None;
             }
         }
-        prod
+        remove_hs(&mut with_hs, &RemoveHsParameters::default(), true).ok()?;
+        Some(with_hs)
     }
 
     fn extra_search_setup(
@@ -1301,7 +1335,7 @@ impl<'a> SynthonSearcher<'a> for ShapeSearcher<'a> {
         libcxx_sort_by(&mut approx_sims, |a, b| a.1 > b.1);
         let new_to_try: ToTry<'_, 'a> = approx_sims.iter().map(|a| to_try[a.0].clone()).collect();
         *to_try = new_to_try;
-        details::sort_and_uniquify_to_try(to_try);
+        details::uniquify_to_try(to_try);
         make_hits_from_to_try(
             self,
             to_try,

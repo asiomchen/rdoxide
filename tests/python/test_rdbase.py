@@ -8,7 +8,7 @@ from rdoxide import RDLogger, rdBase
 
 
 def test_versions():
-    assert rdBase.rdkitVersion == "2026.09.1"
+    assert rdBase.rdkitVersion == "2026.09.3"
     assert rdoxide.__version__ == rdBase.rdkitVersion
     assert rdBase._version() == rdBase.rdkitVersion
 

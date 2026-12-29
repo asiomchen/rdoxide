@@ -4,17 +4,17 @@
 # changed; after porting the changes run `tools/sync_upstream.py stamp MODULE`.
 
 [module."rdoxide::rdgeneral::dict".sources]
-"Code/RDGeneral/Dict.h" = "021addc5ee60c74d4e87eaeaab3a36e30de32809"
+"Code/RDGeneral/Dict.h" = "06f3db129661780908e457f96b24559b86eceba6"
 "Code/RDGeneral/RDProps.h" = "d7efff136c7faa9691050de943f495f693645de6"
 "Code/RDGeneral/RDValue.h" = "1bdbe00a2cab00c1ee863112769fcabab83c4d03"
-"Code/RDGeneral/RDValue-taggedunion.h" = "fd6d99c9492287a07e8a622029feae0813db1f68"
+"Code/RDGeneral/RDValue-taggedunion.h" = "2da2c381b2acccb5e73b128c466df00db074d788"
 
 [module."rdoxide::rdgeneral::log".sources]
-"Code/RDGeneral/RDLog.h" = "b69864d30ad248ba49cfb7404547ac4c306b559b"
+"Code/RDGeneral/RDLog.h" = "609748013f642431dab634f911e27eebaa8416ce"
 "Code/RDGeneral/RDLog.cpp" = "2abb2da8e69baca79f80989e0a3124b6d441672a"
 
 [module."rdoxide::rdgeneral::random".sources]
-"Code/RDGeneral/utils.h" = "99ea0f7e833c4cc53a084f6057c23b60666c3ea5"
+"Code/RDGeneral/utils.h" = "51f5f54989b19f693d5d7bb2a142f6089c59fa4d"
 "Code/RDGeneral/utils.cpp" = "7549ad58bb62d188b3a50274ff3ebe9d31a33f98"
 
 [module."rdoxide::graphmol::periodic_table".sources]
@@ -30,51 +30,51 @@
 "Code/GraphMol/Wrap/Table.cpp" = "8f66014772cd97894de74b11f57efbb5dee18d4e"
 
 [module."python::rdoxide.Chem.__init__".sources]
-"rdkit/Chem/__init__.py" = "fa0e7f12b763cd4312eea7d1a9d879c07cac32db"
+"rdkit/Chem/__init__.py" = "f6213496edb8fb42382e645c94488b99c1eb46a1"
 
 [module."rdoxide::rdgeneral::common_properties".sources]
-"Code/RDGeneral/types.h" = "42f6ae3d94dd06c85f73adb390174b510ed13507"
+"Code/RDGeneral/types.h" = "ec3149e07a90d2371bc7f670422bd5b77d1c7b33"
 
 [module."rdoxide::rdgeneral::utils".sources]
-"Code/RDGeneral/utils.h" = "99ea0f7e833c4cc53a084f6057c23b60666c3ea5"
+"Code/RDGeneral/utils.h" = "51f5f54989b19f693d5d7bb2a142f6089c59fa4d"
 
 [module."rdoxide::error".sources]
 "Code/RDGeneral/Invariant.h" = "060b541df3807c225cd0679ad8afb26b98f8b608"
 "Code/RDGeneral/Invariant.cpp" = "5cb61dba759b80a6e9ffa6f07eddf7005b87808a"
 
 [module."rdoxide::geometry::point".sources]
-"Code/Geometry/point.h" = "6fc8a29071705a3a3db2213f26f91953ec6d477a"
+"Code/Geometry/point.h" = "64bf79f1f8523099a6c2d01f96685b55df89ce25"
 "Code/Geometry/point.cpp" = "c3439d70d14936e6adf97c2623326a98c2adcabf"
 
 [module."rdoxide::graphmol::atom".sources]
-"Code/GraphMol/Atom.h" = "558a1c3bffb593001dee392d0863c854beb4a61f"
-"Code/GraphMol/Atom.cpp" = "c4c2721635e22bc1201745346a22fb04729a05fe"
+"Code/GraphMol/Atom.h" = "5ad069fc53263f742ae076683e959ede4a39d86a"
+"Code/GraphMol/Atom.cpp" = "7b3cb56e4a53d1ead31e001c5db4727fdd0b45c3"
 
 [module."rdoxide::graphmol::bond".sources]
-"Code/GraphMol/Bond.h" = "ce05dc5dc1cfe7c68041cdc210005c6ae876db70"
-"Code/GraphMol/Bond.cpp" = "69ddc08e2018937f7a43f9a42e7d13b3fffe1ab4"
+"Code/GraphMol/Bond.h" = "5b626179f6596d73252697ef16002bf5255a3c35"
+"Code/GraphMol/Bond.cpp" = "6af548ff46b60d0d26e38425976253dfbf5ebc3c"
 
 [module."rdoxide::graphmol::conformer".sources]
-"Code/GraphMol/Conformer.h" = "df203c3d2b094d5965b349b36109f6993935eedd"
+"Code/GraphMol/Conformer.h" = "f76d8aeb081653591f9d34aae1c60f01306d3160"
 "Code/GraphMol/Conformer.cpp" = "3d7e23b4e24e6f8ac83952fc9bf846891f162591"
 
 [module."rdoxide::graphmol::ring_info".sources]
-"Code/GraphMol/RingInfo.h" = "224f9694274c5bbab56950d4483c2829eb0abde8"
-"Code/GraphMol/RingInfo.cpp" = "6f0d2bd7fd6e4a80faf78d2260ab5a36b6b0b03e"
+"Code/GraphMol/RingInfo.h" = "da5b397a02d7362890789a9fb0abf644a82f1ff7"
+"Code/GraphMol/RingInfo.cpp" = "7920e342e4f555934583947c92fcad3c6a61e4cb"
 
 [module."rdoxide::graphmol::stereo_group".sources]
 "Code/GraphMol/StereoGroup.h" = "136bf222cdb91eba67f4fc82caef65256959105c"
 "Code/GraphMol/StereoGroup.cpp" = "5e04632e462a4a9991e15f5024df6da194e4961a"
 
 [module."rdoxide::graphmol::romol".sources]
-"Code/GraphMol/ROMol.h" = "6e401da3e7f79762b38493b25a682182a93f398b"
+"Code/GraphMol/ROMol.h" = "d54e6339b0e39bc483826d72d42fa075c8a2a8f6"
 "Code/GraphMol/ROMol.cpp" = "358085ced5f048064615fac4ea124fb2ac75b968"
-"Code/GraphMol/RWMol.h" = "7b4d0aed7d750ee63ebada203e37aa7d50bead33"
-"Code/GraphMol/RWMol.cpp" = "31e79904f62417d4b7f62ef2c72355bb352d2206"
+"Code/GraphMol/RWMol.h" = "dadd1f256cf47afa3d060777d73032f6f67dea04"
+"Code/GraphMol/RWMol.cpp" = "a98d37c7d407d372f45a88febe0721383311c29b"
 
 [module."rdoxide::graphmol::debug".sources]
-"Code/GraphMol/Atom.cpp" = "c4c2721635e22bc1201745346a22fb04729a05fe"
-"Code/GraphMol/Bond.cpp" = "69ddc08e2018937f7a43f9a42e7d13b3fffe1ab4"
+"Code/GraphMol/Atom.cpp" = "7b3cb56e4a53d1ead31e001c5db4727fdd0b45c3"
+"Code/GraphMol/Bond.cpp" = "6af548ff46b60d0d26e38425976253dfbf5ebc3c"
 "Code/GraphMol/StereoGroup.cpp" = "5e04632e462a4a9991e15f5024df6da194e4961a"
 
 [module."rdoxide_python::props".sources]
@@ -87,7 +87,7 @@
 "Code/GraphMol/Wrap/Bond.cpp" = "c0cf898bccc0f465e63a2865fd5026db55d4dcb7"
 
 [module."rdoxide_python::mol".sources]
-"Code/GraphMol/Wrap/Mol.cpp" = "8c57aa57c2e1af86142c97971f50947f8974a678"
+"Code/GraphMol/Wrap/Mol.cpp" = "ceceea9af1067dcd168373def43de3e2ca1bce0f"
 "Code/GraphMol/Wrap/EditableMol.cpp" = "41c0eb995ad9f14b5d0b50cedab95548ef34637c"
 "Code/GraphMol/Wrap/seqs.hpp" = "90f79509c054152a926e686883393923bf23bce1"
 
@@ -144,7 +144,7 @@
 "Code/GraphMol/AdjustQuery.cpp" = "1dfe502cfc05eccd5839e7fe88218c15e24aca94"
 
 [module."rdoxide_python::rdmolops_adjust_query".sources]
-"Code/GraphMol/Wrap/MolOps.cpp" = "2dc7ae10c4ce7523938a4db10e31215cfe2162db"
+"Code/GraphMol/Wrap/MolOps.cpp" = "c4b9da860d34cd3a3c123c66ce0db62543c42f12"
 
 [module."rdoxide_python::rdqueries".sources]
 "Code/GraphMol/Wrap/Queries.cpp" = "39d575ecd9ce29b85f7b271e5b773277df84106a"
@@ -161,14 +161,14 @@
 
 [module."rdoxide::graphmol::smiles_parse".sources]
 "Code/GraphMol/SmilesParse/SmilesParse.cpp" = "da2c774ada6847ae0c42348394013caeb3a3b5d8"
-"Code/GraphMol/SmilesParse/SmilesParse.h" = "2d672235b3a044ef571d49370e88095b39a9889f"
+"Code/GraphMol/SmilesParse/SmilesParse.h" = "db1aaa852d58bf5764fc22e8f0894f1041215994"
 
 [module."rdoxide::graphmol::smiles_parse::ops".sources]
 "Code/GraphMol/SmilesParse/SmilesParseOps.cpp" = "40f9bf3ddff97b5b3866cf6ee574aee2dfcc3800"
-"Code/GraphMol/Canon.cpp" = "e4e60c911669bb7ae61e7ff797d8209c2c09aa85"
+"Code/GraphMol/Canon.cpp" = "184d7a59fdb11d01d68d08d6686462c8d497424d"
 
 [module."rdoxide::graphmol::chirality".sources]
-"Code/GraphMol/Chirality.h" = "00f628293afe048e44e86c120e86acc3a6e9d280"
+"Code/GraphMol/Chirality.h" = "d70e6cebab40d592030810c9d0cebd1b32d22bf3"
 
 [module."rdoxide::graphmol::chirality::nontetrahedral".sources]
 "Code/GraphMol/NontetrahedralStereo.cpp" = "5168ccef3f31ceaf443bebd82eef5126d901017f"
@@ -177,64 +177,64 @@
 "Code/GraphMol/Wrap/rdmolfiles.cpp" = "829058d8e8a382c358d2464cee762f8cff04f75f"
 
 [module."rdoxide::graphmol::find_rings".sources]
-"Code/GraphMol/FindRings.cpp" = "21d8bd7404e0fd6d8305ca07f1d5b6718bee2c4e"
-"Code/GraphMol/RingInfo.cpp" = "6f0d2bd7fd6e4a80faf78d2260ab5a36b6b0b03e"
-"Code/GraphMol/MolOps.cpp" = "86965b783ea65fab3ded49a13dc3cc8ddba9c315"
+"Code/GraphMol/FindRings.cpp" = "1e1406cfd6eb5306b12bd63322849dbc5d6c509f"
+"Code/GraphMol/RingInfo.cpp" = "7920e342e4f555934583947c92fcad3c6a61e4cb"
+"Code/GraphMol/MolOps.cpp" = "e61b41dcf77e87010646a8723f1caeecc9613fe6"
 
 [module."rdoxide_python::rdmolops".sources]
-"Code/GraphMol/Wrap/MolOps.cpp" = "2dc7ae10c4ce7523938a4db10e31215cfe2162db"
+"Code/GraphMol/Wrap/MolOps.cpp" = "c4b9da860d34cd3a3c123c66ce0db62543c42f12"
 
 # RingDecomposerLib is external (UPSTREAM.toml [external]); its sources are not
 # tracked by blob hash. Re-port when the pinned version/md5 changes.
 
 [module."rdoxide::graphmol::aromaticity".sources]
-"Code/GraphMol/Aromaticity.cpp" = "07f12501f6ddc962d172df0202deceb46a62c058"
+"Code/GraphMol/Aromaticity.cpp" = "31da7671b94a429b9a3e222cd7793fae596d213d"
 
 [module."rdoxide::graphmol::kekulize".sources]
-"Code/GraphMol/Kekulize.cpp" = "59014ab3916701d65eb6406fdc06f57390aac3d3"
+"Code/GraphMol/Kekulize.cpp" = "e6aa9fc2727758da05c81a24724f86356b056091"
 
 [module."rdoxide::graphmol::conjug_hybrid".sources]
 "Code/GraphMol/ConjugHybrid.cpp" = "19cfc6144fbd1ac1ed0294ddb014ff96faa40504"
 
 [module."rdoxide::graphmol::mol_ops".sources]
-"Code/GraphMol/MolOps.h" = "c5a0698d6bf73d26329ac02a32ac4b694ca2d10f"
-"Code/GraphMol/QueryOps.cpp" = "1f093329f2fa6643fa16a706b3ca97ad48cbfe2e"
+"Code/GraphMol/MolOps.h" = "0ce6c4c83464fd360fe6c4fe55a8adb5871df9de"
+"Code/GraphMol/QueryOps.cpp" = "57401a124fef1fc83ef1de96da83202410ed2000"
 "Code/GraphMol/Atropisomers.cpp" = "31a89e53044311a590576f635cb7e814d5a940cc"
-"Code/GraphMol/Chirality.cpp" = "4ae1eb5d92ea880ef07395a25b33c647ec87b09b"
+"Code/GraphMol/Chirality.cpp" = "8482a0189012d653a180ec386d9ad3e2cfb1f754"
 
 [module."rdoxide::rdgeneral::types".sources]
 "Code/RDGeneral/types.cpp" = "801620e08f476e577d140c04e73d8ddc10dd1dff"
 
 [module."rdoxide::graphmol::new_canon".sources]
-"Code/GraphMol/new_canon.h" = "fdb8f65ec94dcb3e963947831189510d4dacd4dd"
-"Code/GraphMol/new_canon.cpp" = "38498ec4e39d163a1403e3551fa58c53d67cf0d6"
+"Code/GraphMol/new_canon.h" = "798fb444bdadccb28d76c872a2e02405bba81543"
+"Code/GraphMol/new_canon.cpp" = "f9af2211301ec2bb1d02eb1eac7cef3522a76e83"
 "Code/RDGeneral/hanoiSort.h" = "69182b49fa4393d77ce2ba7d6b3c9053e94f7d38"
 
 [module."rdoxide::graphmol::chirality::legacy".sources]
-"Code/GraphMol/Chirality.cpp" = "4ae1eb5d92ea880ef07395a25b33c647ec87b09b"
+"Code/GraphMol/Chirality.cpp" = "8482a0189012d653a180ec386d9ad3e2cfb1f754"
 "Code/GraphMol/Atropisomers.cpp" = "31a89e53044311a590576f635cb7e814d5a940cc"
 "Code/RDGeneral/Ranking.h" = "21a9b52d975836c7d4a67415db30c497394aebbc"
 
 [module."rdoxide::graphmol::chirality::bond_dirs".sources]
-"Code/GraphMol/Chirality.cpp" = "4ae1eb5d92ea880ef07395a25b33c647ec87b09b"
+"Code/GraphMol/Chirality.cpp" = "8482a0189012d653a180ec386d9ad3e2cfb1f754"
 
 [module."rdoxide::graphmol::mol_ops::add_hs".sources]
 "Code/GraphMol/AddHs.cpp" = "ac653bc04e5c317b9803d986fcdef668fb17759e"
-"Code/GraphMol/MolOps.h" = "c5a0698d6bf73d26329ac02a32ac4b694ca2d10f"
+"Code/GraphMol/MolOps.h" = "0ce6c4c83464fd360fe6c4fe55a8adb5871df9de"
 
 [module."rdoxide_python::rdmolops_hs".sources]
-"Code/GraphMol/Wrap/MolOps.cpp" = "2dc7ae10c4ce7523938a4db10e31215cfe2162db"
+"Code/GraphMol/Wrap/MolOps.cpp" = "c4b9da860d34cd3a3c123c66ce0db62543c42f12"
 
 [module."rdoxide::graphmol::canon".sources]
 "Code/GraphMol/Canon.h" = "c16523ab3ad8100f747a0038dfd8567d88af6be2"
-"Code/GraphMol/Canon.cpp" = "e4e60c911669bb7ae61e7ff797d8209c2c09aa85"
-"Code/GraphMol/FindStereo.cpp" = "a3ad1280f33a06430df7d566a825dc80e589cbb9"
+"Code/GraphMol/Canon.cpp" = "184d7a59fdb11d01d68d08d6686462c8d497424d"
+"Code/GraphMol/FindStereo.cpp" = "fe4aa4c5b0e2e6a5c2cc32d0d706c2b1ba19fa77"
 "Code/RDGeneral/hash/hash.hpp" = "0a296f3a3ae2b4872185bb4119ba1d6e2f0c0bd6"
 
 [module."rdoxide::graphmol::mol_ops::frags".sources]
-"Code/GraphMol/Subset.cpp" = "2cf759a4725b21574e4a9eb913047e6dbd373290"
+"Code/GraphMol/Subset.cpp" = "1319d0978594c3da07b1a43bc5905e89cdc54148"
 "Code/GraphMol/Subset.h" = "0ce93092d0a9bb0a2e3b31a81761f8b55e308afd"
-"Code/GraphMol/MolOps.cpp" = "86965b783ea65fab3ded49a13dc3cc8ddba9c315"
+"Code/GraphMol/MolOps.cpp" = "e61b41dcf77e87010646a8723f1caeecc9613fe6"
 
 [module."rdoxide::graphmol::smiles_parse::write".sources]
 "Code/GraphMol/SmilesParse/SmilesWrite.h" = "b0a648a8b05239ae2122852131ba1e06cc9d7191"
@@ -251,27 +251,27 @@
 "Code/Query/GreaterQuery.h" = "aea9a5a96324c3d71e7934d49ade4e37174698a8"
 "Code/Query/GreaterEqualQuery.h" = "16797f965ec6b076f969955807aa2ee0d39aed4b"
 "Code/Query/RangeQuery.h" = "69c9ec0aac2f99729c2199a5abc3867510607d4b"
-"Code/Query/SetQuery.h" = "5a2b004643aa02128d6132c322878b806a09d597"
-"Code/Query/AndQuery.h" = "89efc438b133eb4ae6a9765397eff2c8cff37fdc"
-"Code/Query/OrQuery.h" = "c35d649c046ac22c37d97908ebf9bbb4e98b1dd7"
-"Code/Query/XOrQuery.h" = "41c8ed289f4563711f50f6bd5a6edb98a7bea0b3"
+"Code/Query/SetQuery.h" = "f7489ed3af06d38935c418f36967bf34c6b98462"
+"Code/Query/AndQuery.h" = "898cbee7462e603b45f7bae0ba2508a7120a0bd0"
+"Code/Query/OrQuery.h" = "8c998e497ad873fef4b9b7f4b287530d8241b5e1"
+"Code/Query/XOrQuery.h" = "5c6fdf51f7001cba48aeda1398cd1db89e820209"
 "Code/Query/NullQueryAlgebra.h" = "337f18cd58ed3e6e4a65dff5f80b7e0d4de71cd2"
-"Code/GraphMol/QueryOps.h" = "ebfd6a3841b35ebfe42dc21ea302cfd9a50d18ef"
+"Code/GraphMol/QueryOps.h" = "5b7f785fb579f78e1a7d33c6c8212dcf71a4ed67"
 "Code/GraphMol/QueryAtom.h" = "695b562fd1b46417345eeef45509496780b2407d"
-"Code/GraphMol/QueryAtom.cpp" = "21494efddf8c7df4ac5d33bf8dc3348697f5390f"
+"Code/GraphMol/QueryAtom.cpp" = "78d6cfc364f3778d10e3c2a7792bf6eccf023744"
 "Code/GraphMol/QueryBond.h" = "1265f25b5e4fb05e41ac0c80b908ab604cb98eaa"
-"Code/GraphMol/QueryBond.cpp" = "f3eff715819c91519c626b46bf83941706a7f2eb"
+"Code/GraphMol/QueryBond.cpp" = "5d4b32d080db3e821e233b7cd6909c7522b8cdce"
 
 [module."rdoxide::graphmol::smiles_parse::smarts".sources]
 "Code/GraphMol/SmilesParse/smarts.ll" = "1d954172c15baf59f90a62a7a1a05f2df468ccd4"
-"Code/GraphMol/SmilesParse/smarts.yy" = "eb2aa309e82031916f872f7b14e734dfbd610b6b"
+"Code/GraphMol/SmilesParse/smarts.yy" = "d5becefb9b456e328a8ebbd35cebcb05a5c8aaec"
 
 [module."rdoxide_python::rdmolfiles_smarts".sources]
 "Code/GraphMol/Wrap/rdmolfiles.cpp" = "829058d8e8a382c358d2464cee762f8cff04f75f"
 
 [module."rdoxide::graphmol::smiles_parse::smarts_write".sources]
 "Code/GraphMol/SmilesParse/SmartsWrite.h" = "060abe2a9fb0a34b9260d608c777670db60d629e"
-"Code/GraphMol/SmilesParse/SmartsWrite.cpp" = "44c4c747bb6c8e1e9fc9e3d9caf22aef1bf34264"
+"Code/GraphMol/SmilesParse/SmartsWrite.cpp" = "074f19a716d4a10666b6a9b3c393a96e7d2db6fe"
 
 [module."rdoxide::graphmol::substruct".sources]
 "Code/GraphMol/Substruct/vf2.hpp" = "03aebed47b9c79c598e963450aa6dbb44d111538"
@@ -279,15 +279,15 @@
 "Code/GraphMol/Substruct/SubstructMatch.cpp" = "3da4d71491736b8d670c823224a6473b7fd605cc"
 "Code/GraphMol/Substruct/SubstructUtils.cpp" = "7766d6ea469775fa6dd84aed34e6d877f085e397"
 "Code/GraphMol/Substruct/SubstructUtils.h" = "e1e547d0a758c1015607c1cb6cfb9b4f9decd643"
-"Code/GraphMol/Substruct/SubstructDetails.h" = "32d110771874efe026e167aa9c4fefdff061fef3"
+"Code/GraphMol/Substruct/SubstructDetails.h" = "58ecace97b0405440d5078eaa1ea7f74231cf783"
 
 [module."rdoxide_python::substruct".sources]
-"Code/GraphMol/Wrap/Mol.cpp" = "8c57aa57c2e1af86142c97971f50947f8974a678"
+"Code/GraphMol/Wrap/Mol.cpp" = "ceceea9af1067dcd168373def43de3e2ca1bce0f"
 "Code/GraphMol/Wrap/substructmethods.h" = "3e103d11aff40d13eff013b8c705eb95abee1fba"
 
 [module."rdoxide::graphmol::pickle".sources]
 "Code/GraphMol/MolPickler.h" = "cde12436c1c300c02c32da14f884643fa0ece630"
-"Code/GraphMol/MolPickler.cpp" = "fe6ad6bbbaaf36c48457e269458323ea63db4b8d"
+"Code/GraphMol/MolPickler.cpp" = "75cf0902a947e04979f1122b5bbfd55f274ac695"
 "Code/RDGeneral/StreamOps.h" = "e4ea5443f1eef66d03fb2deb8f2d82f79aa017bf"
 
 [module."rdoxide::graphmol::file_parsers::mol_file_parser".sources]
@@ -302,10 +302,10 @@
 "Code/GraphMol/Atropisomers.cpp" = "31a89e53044311a590576f635cb7e814d5a940cc"
 
 [module."rdoxide::graphmol::chirality::from_coords".sources]
-"Code/GraphMol/Chirality.cpp" = "4ae1eb5d92ea880ef07395a25b33c647ec87b09b"
+"Code/GraphMol/Chirality.cpp" = "8482a0189012d653a180ec386d9ad3e2cfb1f754"
 
 [module."rdoxide::graphmol::query_ops".sources]
-"Code/GraphMol/QueryOps.cpp" = "1f093329f2fa6643fa16a706b3ca97ad48cbfe2e"
+"Code/GraphMol/QueryOps.cpp" = "57401a124fef1fc83ef1de96da83202410ed2000"
 "Code/GraphMol/QueryAtom.h" = "695b562fd1b46417345eeef45509496780b2407d"
 "Code/GraphMol/QueryBond.h" = "1265f25b5e4fb05e41ac0c80b908ab604cb98eaa"
 
@@ -333,9 +333,9 @@
 "Code/GraphMol/Wrap/MolSupplier.h" = "a931d5f55aafe8de95c48c9e44fffd2ba0e88d15"
 
 [module."rdoxide::graphmol::file_parsers::mol_file_writer".sources]
-"Code/GraphMol/FileParsers/MolFileWriter.cpp" = "832cbeef027b5177fa63edaa237f384b5875daa1"
-"Code/GraphMol/WedgeBonds.cpp" = "044bdfab9574115913e2f4ff57ae5dc7c99b4dac"
-"Code/GraphMol/Chirality.cpp" = "4ae1eb5d92ea880ef07395a25b33c647ec87b09b"
+"Code/GraphMol/FileParsers/MolFileWriter.cpp" = "e4b2ec70cd3b572d2116d98e5245e3f705cadbad"
+"Code/GraphMol/WedgeBonds.cpp" = "0ce09f9081c3a1560f9879f6b4724e5ac8fb500c"
+"Code/GraphMol/Chirality.cpp" = "8482a0189012d653a180ec386d9ad3e2cfb1f754"
 "Code/GraphMol/StereoGroup.cpp" = "5e04632e462a4a9991e15f5024df6da194e4961a"
 "Code/GraphMol/Atropisomers.cpp" = "31a89e53044311a590576f635cb7e814d5a940cc"
 
@@ -345,13 +345,13 @@
 [module."rdoxide::geometry::transform2d".sources]
 "Code/Geometry/Transform2D.h" = "ee774587aea919b28dbe7ed764b3bf5f80bf08e7"
 "Code/Geometry/Transform2D.cpp" = "c2091c93e114bdc1d7e41b78416734d65b2676fd"
-"Code/Numerics/SquareMatrix.h" = "dbe5ed53d34bc78e672c1137dba8ae260726ce15"
+"Code/Numerics/SquareMatrix.h" = "ec66d18068c9487493cfa71e547c29d405dcc75f"
 
 [module."rdoxide::graphmol::matrices".sources]
 "Code/GraphMol/Matrices.cpp" = "a0a036ef7fe7cce7454fafcd07c9eb7a565f00b0"
 
 [module."rdoxide::graphmol::depictor".sources]
-"Code/GraphMol/Depictor/RDDepictor.cpp" = "31a4547458b6fb1bf0ba2a1128f4362457b7ecd9"
+"Code/GraphMol/Depictor/RDDepictor.cpp" = "ff03a5009561eca9199565ebd915d6ae995b4974"
 "Code/GraphMol/Depictor/RDDepictor.h" = "920846744603ec126c1690bc8ee247778ab9129e"
 
 [module."rdoxide::graphmol::depictor::templates".sources]
@@ -360,8 +360,8 @@
 "Code/GraphMol/Depictor/TemplateSmarts.h" = "e4e2914ca3fafefc35fe94b57ad1c3fde0dd55fc"
 
 [module."rdoxide::graphmol::depictor::depict_utils".sources]
-"Code/GraphMol/Depictor/DepictUtils.cpp" = "167919ec1c130a0c7bd59c99f909b380150a1901"
-"Code/GraphMol/Depictor/DepictUtils.h" = "109fe3bd93ac5ec047293a55fd8347df51d012ad"
+"Code/GraphMol/Depictor/DepictUtils.cpp" = "1be7d7919b780dfd5d5b97e050001b0d8d68cc69"
+"Code/GraphMol/Depictor/DepictUtils.h" = "5e58b7af2d31365905dc6105cf181d979a25152e"
 
 [module."rdoxide::graphmol::depictor::embedded_frag".sources]
 "Code/GraphMol/Depictor/EmbeddedFrag.cpp" = "93a08c2d53e0144c58be43da9f003ca03aaaa808"
@@ -372,7 +372,7 @@
 
 [module."rdoxide::graphmol::file_parsers::sd_writer".sources]
 "Code/GraphMol/FileParsers/SDWriter.cpp" = "a2f3949be241ae0eabda34572090ae88bc657c78"
-"Code/GraphMol/FileParsers/MolWriters.h" = "81f419c173ddedfd1790a39da4c1acbdf3061955"
+"Code/GraphMol/FileParsers/MolWriters.h" = "b078db537aedc9c586ea766279a632cd01cb14bc"
 
 [module."rdoxide_python::rdmolfiles_sdwriter".sources]
 "Code/GraphMol/Wrap/SDWriter.cpp" = "88a92d85958a621ba2c4972fe4278fbcd5ac3753"
@@ -387,15 +387,15 @@
 "Code/DataStructs/ExplicitBitVect.h" = "252ba1ef48f07972ef04683350e87073ee0fcba7"
 "Code/DataStructs/SparseBitVect.cpp" = "801bf8aaebe83fa083c9f70e76d954296bae0a30"
 "Code/DataStructs/SparseBitVect.h" = "879f8da477bf386fde873a409a94f9934ca33af8"
-"Code/DataStructs/base64.cpp" = "a03864baf7232bfcca80f8efdf3edb8251727580"
-"Code/DataStructs/base64.h" = "05a70b0212b35f3a1e6249437e02ed23461101c7"
+"Code/DataStructs/base64.cpp" = "c1a5b4b69724cc4743480749ef9719b9dd3173d1"
+"Code/DataStructs/base64.h" = "c43590654681cc6099c1cb74080849c01023e0fa"
 
 [module."rdoxide::datastructs::bit_ops".sources]
 "Code/DataStructs/BitOps.cpp" = "60e8b371375b015429b458295e735f778efe2cb7"
 "Code/DataStructs/BitOps.h" = "e18431058bd84a3adb2a0101abc687526623a54b"
 
 [module."rdoxide::datastructs::fpb_reader".sources]
-"Code/DataStructs/FPBReader.cpp" = "50f05e241fc23dd17885fb7297390a411814eb2c"
+"Code/DataStructs/FPBReader.cpp" = "f87bf8ebb05add7dcbe9e58516e9d4f67e63cd8c"
 "Code/DataStructs/FPBReader.h" = "7b22c3caeffa02307871099fcec0c02af5de08a5"
 
 [module."rdoxide::datastructs::multi_fpb_reader".sources]
@@ -411,8 +411,8 @@
 [module."rdoxide_python::datastructs".sources]
 "Code/DataStructs/Wrap/DataStructs.cpp" = "4b28e37bc4881df060259a715912bb2fbcbd887c"
 "Code/DataStructs/Wrap/wrap_BitOps.cpp" = "cd1280597fecd22e676956edf4d5682477b47158"
-"Code/DataStructs/Wrap/wrap_ExplicitBV.cpp" = "90eabc9c0e97a3f2a2ebde9621a17c5a9d871ccc"
-"Code/DataStructs/Wrap/wrap_SparseBV.cpp" = "a6a1b885ffd3ae6731dd2086ee6ededf50b90b64"
+"Code/DataStructs/Wrap/wrap_ExplicitBV.cpp" = "df4011dbf272a3b8496a81378d764e64e5da4bf8"
+"Code/DataStructs/Wrap/wrap_SparseBV.cpp" = "9c0d2e4811141ccab6f2733083f01400f0921f3f"
 "Code/DataStructs/Wrap/wrap_Utils.cpp" = "eb020c2fe13c558f63b01cfc746c9966e839a62c"
 
 [module."rdoxide::datastructs::sparse_int_vect".sources]
@@ -458,7 +458,7 @@
 [module."rdoxide::graphmol::subgraphs".sources]
 "Code/GraphMol/Subgraphs/Subgraphs.cpp" = "5a7c403b1a59772617e03a85ba1691207af787e8"
 "Code/GraphMol/Subgraphs/Subgraphs.h" = "91a7fe800370a5d55466a82237474c3868ff9077"
-"Code/GraphMol/Subgraphs/SubgraphUtils.cpp" = "871fb0ef2858827922e521b870ff4af068edc52a"
+"Code/GraphMol/Subgraphs/SubgraphUtils.cpp" = "ed8c48c227117900c30fdc1d3705ef83f2320878"
 "Code/GraphMol/Subgraphs/SubgraphUtils.h" = "bd76772bbca551bbe2af9087749be114a9c7ad58"
 
 [module."rdoxide::graphmol::fingerprints::torsion".sources]
@@ -478,7 +478,7 @@
 "Code/GraphMol/Fingerprints/Fingerprints.h" = "053a0d293d077991107ababd3a7c453d7f064a45"
 
 [module."rdoxide_python::rdmoldescriptors".sources]
-"Code/GraphMol/Descriptors/Wrap/rdMolDescriptors.cpp" = "4d3c2e1d6315579af9f3bf02b1564224fe48b82e"
+"Code/GraphMol/Descriptors/Wrap/rdMolDescriptors.cpp" = "53db4e55f7114582c88473be4fb9ab07a797a453"
 
 [module."rdoxide::graphmol::fingerprints::layered".sources]
 "Code/GraphMol/Fingerprints/Fingerprints.cpp" = "842e2dbe592e21982f3273457874fef95e8b3820"
@@ -515,14 +515,14 @@
 
 [module."rdoxide_python::rdmoldescriptors_props".sources]
 "Code/GraphMol/Descriptors/MolDescriptors.cpp" = "5529fa1ecd5217a2f4cf6dd7819bbd9df4f2f450"
-"Code/GraphMol/Descriptors/MolDescriptors.h" = "274525c5fbdb54adb090a30fcf366c17d351ed1f"
+"Code/GraphMol/Descriptors/MolDescriptors.h" = "7233efae2a0766647e1a01b9322162118e643069"
 
 [module."rdoxide::graphmol::descriptors::mol_surf".sources]
 "Code/GraphMol/Descriptors/MolSurf.cpp" = "03c712bce40ed037bf5b35cbe8f8d7cbc709dd74"
 "Code/GraphMol/Descriptors/MolSurf.h" = "7f9ebf97f8151cb33b45303ae03e6f80f32f57c1"
 
 [module."rdoxide_python::rdmoldescriptors_molsurf".sources]
-"Code/GraphMol/Descriptors/Wrap/rdMolDescriptors.cpp" = "4d3c2e1d6315579af9f3bf02b1564224fe48b82e"
+"Code/GraphMol/Descriptors/Wrap/rdMolDescriptors.cpp" = "53db4e55f7114582c88473be4fb9ab07a797a453"
 
 
 [module."rdoxide::graphmol::partial_charges::gasteiger".sources]
@@ -537,18 +537,18 @@
 "Code/GraphMol/PartialCharges/Wrap/rdPartialCharges.cpp" = "a3b8c2ec1de06218315622e327b28b4c133454ac"
 
 [module."rdoxide_python::rdmoldescriptors_connectivity".sources]
-"Code/GraphMol/Descriptors/Wrap/rdMolDescriptors.cpp" = "4d3c2e1d6315579af9f3bf02b1564224fe48b82e"
+"Code/GraphMol/Descriptors/Wrap/rdMolDescriptors.cpp" = "53db4e55f7114582c88473be4fb9ab07a797a453"
 
 [module."rdoxide::graphmol::descriptors::property".sources]
-"Code/GraphMol/Descriptors/Property.cpp" = "2c64cbfc5b08c90ca0cf58a09c07c6bef49805dd"
-"Code/GraphMol/Descriptors/Property.h" = "f17d7e207123da77399f35fd6f394d96cbc5b363"
+"Code/GraphMol/Descriptors/Property.cpp" = "3744b2a9848cbc327cc21c62a11ec022de88de8f"
+"Code/GraphMol/Descriptors/Property.h" = "40f2d7b015e9238ec5d15bc47eca55a61cd08638"
 
 [module."rdoxide_python::rdmoldescriptors_property".sources]
-"Code/GraphMol/Descriptors/Property.cpp" = "2c64cbfc5b08c90ca0cf58a09c07c6bef49805dd"
-"Code/GraphMol/Descriptors/Wrap/rdMolDescriptors.cpp" = "4d3c2e1d6315579af9f3bf02b1564224fe48b82e"
+"Code/GraphMol/Descriptors/Property.cpp" = "3744b2a9848cbc327cc21c62a11ec022de88de8f"
+"Code/GraphMol/Descriptors/Wrap/rdMolDescriptors.cpp" = "53db4e55f7114582c88473be4fb9ab07a797a453"
 
 [module."rdoxide::ml::info_theory".sources]
-"Code/ML/InfoTheory/InfoGainFuncs.h" = "fc72810a5bcb9cbed61f63246b80d9065359b0f3"
+"Code/ML/InfoTheory/InfoGainFuncs.h" = "162a421ba9103812ea79f8034a9fa3a665004c75"
 
 [module."rdoxide::ml::info_bit_ranker".sources]
 "Code/ML/InfoTheory/InfoBitRanker.cpp" = "81037caa45399213eaf665a405d67268e88c5523"
@@ -564,20 +564,20 @@
 "Code/GraphMol/ChemTransforms/ChemTransforms.cpp" = "6171788687c941a6d9f36aa79e397aa0475681f0"
 
 [module."rdoxide_python::rdmolops_matrices".sources]
-"Code/GraphMol/Wrap/MolOps.cpp" = "2dc7ae10c4ce7523938a4db10e31215cfe2162db"
+"Code/GraphMol/Wrap/MolOps.cpp" = "c4b9da860d34cd3a3c123c66ce0db62543c42f12"
 
 [module."rdoxide_python::rdmolops_transforms".sources]
-"Code/GraphMol/Wrap/MolOps.cpp" = "2dc7ae10c4ce7523938a4db10e31215cfe2162db"
+"Code/GraphMol/Wrap/MolOps.cpp" = "c4b9da860d34cd3a3c123c66ce0db62543c42f12"
 
 [module."rdoxide::graphmol::descriptors::bcut".sources]
 "Code/GraphMol/Descriptors/BCUT.cpp" = "8b160c21095bf92975f8e5386f26396d9717d158"
 "Code/GraphMol/Descriptors/BCUT.h" = "af4ce907df6cd94f368def7d5be33103e3f7df9e"
 
 [module."rdoxide_python::rdmoldescriptors_bcut".sources]
-"Code/GraphMol/Descriptors/Wrap/rdMolDescriptors.cpp" = "4d3c2e1d6315579af9f3bf02b1564224fe48b82e"
+"Code/GraphMol/Descriptors/Wrap/rdMolDescriptors.cpp" = "53db4e55f7114582c88473be4fb9ab07a797a453"
 
 [module."python::rdoxide.Chem.AllChem".sources]
-"rdkit/Chem/AllChem.py" = "25c893b1b335fe25af3736d4c1b1413e69d4f1db"
+"rdkit/Chem/AllChem.py" = "e115463d47d73ae240b04fbfc48e2c7b490e5577"
 
 [module."rdoxide::graphmol::file_parsers::smiles_mol_supplier".sources]
 "Code/GraphMol/FileParsers/SmilesMolSupplier.cpp" = "dfae84e8f6e59a412d058073c36f5fc9fb3c55d2"
@@ -612,25 +612,25 @@
 "Code/GraphMol/Descriptors/AUTOCORR2D.h" = "c8a6816646c7340bdc5e9bc081ad8a4739482152"
 
 [module."rdoxide_python::rdmoldescriptors_autocorr".sources]
-"Code/GraphMol/Descriptors/Wrap/rdMolDescriptors.cpp" = "4d3c2e1d6315579af9f3bf02b1564224fe48b82e"
+"Code/GraphMol/Descriptors/Wrap/rdMolDescriptors.cpp" = "53db4e55f7114582c88473be4fb9ab07a797a453"
 
 [module."rdoxide::graphmol::mol_transforms".sources]
 "Code/GraphMol/MolTransforms/MolTransforms.cpp" = "c3a938860f04602e7a3d5c1bff22e7ea7bbe528f"
 "Code/GraphMol/MolTransforms/MolTransforms.h" = "983dfc6390b3268182be6d43ff28f3b236df9980"
 
 [module."rdoxide_python::rdmoltransforms".sources]
-"Code/GraphMol/MolTransforms/Wrap/rdMolTransforms.cpp" = "df8194342d13f68b80372641e5f9109907aba031"
+"Code/GraphMol/MolTransforms/Wrap/rdMolTransforms.cpp" = "9023a3da0687f25da132c22f77fe1072f7ecfd4f"
 
 [module."rdoxide::graphmol::descriptors::pmi".sources]
 "Code/GraphMol/Descriptors/PMI.cpp" = "c2628682addb03435c47f3ae6874d5c6dc851e5a"
 "Code/GraphMol/Descriptors/PMI.h" = "f5fd08df12bd8d826b35a73a842ba84851038a53"
 
 [module."rdoxide::graphmol::descriptors::pbf".sources]
-"Code/GraphMol/Descriptors/PBF.cpp" = "164b6de4896a69b415479c4a28b64c54153fe70d"
+"Code/GraphMol/Descriptors/PBF.cpp" = "73d4e3ddeaa61cc3479c2a5b332abfd5d7cf257e"
 "Code/GraphMol/Descriptors/PBF.h" = "8241caca3b5ccceac3de0127ea7bb73e0bc745d3"
 
 [module."rdoxide_python::rdmoldescriptors_3d".sources]
-"Code/GraphMol/Descriptors/Wrap/rdMolDescriptors.cpp" = "4d3c2e1d6315579af9f3bf02b1564224fe48b82e"
+"Code/GraphMol/Descriptors/Wrap/rdMolDescriptors.cpp" = "53db4e55f7114582c88473be4fb9ab07a797a453"
 
 [module."rdoxide::graphmol::descriptors::autocorr3d".sources]
 "Code/GraphMol/Descriptors/AUTOCORR3D.cpp" = "33bfba4c032025be1392872c5b8417afd61417f3"
@@ -645,7 +645,7 @@
 "Code/GraphMol/Descriptors/MORSE.h" = "1fdcce1dc1fef9e24b2b3c51078abe88bd05900c"
 
 [module."rdoxide_python::rdmoldescriptors_profiles".sources]
-"Code/GraphMol/Descriptors/Wrap/rdMolDescriptors.cpp" = "4d3c2e1d6315579af9f3bf02b1564224fe48b82e"
+"Code/GraphMol/Descriptors/Wrap/rdMolDescriptors.cpp" = "53db4e55f7114582c88473be4fb9ab07a797a453"
 
 [module."rdoxide::graphmol::descriptors::coulomb_mat".sources]
 "Code/GraphMol/Descriptors/CoulombMat.cpp" = "0d6fcc401b0978b337da56f45f89bc62ce12f4bc"
@@ -656,11 +656,11 @@
 "Code/GraphMol/Descriptors/USRDescriptor.h" = "ebd34156aa0930848ad68efa070a63327c421154"
 
 [module."rdoxide_python::rdmoldescriptors_usr".sources]
-"Code/GraphMol/Descriptors/Wrap/rdMolDescriptors.cpp" = "4d3c2e1d6315579af9f3bf02b1564224fe48b82e"
+"Code/GraphMol/Descriptors/Wrap/rdMolDescriptors.cpp" = "53db4e55f7114582c88473be4fb9ab07a797a453"
 
 [module."rdoxide::graphmol::descriptors::eem".sources]
-"Code/GraphMol/Descriptors/EEM.cpp" = "c576eae23d431618e49faf325260c65287deb041"
-"Code/GraphMol/Descriptors/EEM.h" = "e9bdf762d5ded53424b0df1e6a11e2b5bd8f567c"
+"Code/GraphMol/Descriptors/EEM.cpp" = "d88f2ac6e7109aee1f49146c624ecf2d2872a91e"
+"Code/GraphMol/Descriptors/EEM.h" = "5ad963d6737966905435b1f6795b12be58adbf54"
 
 [module."rdoxide::graphmol::descriptors::whim".sources]
 "Code/GraphMol/Descriptors/WHIM.cpp" = "0cd80d3e38db2c01b76a71bd93f6632fab4e0f45"
@@ -671,11 +671,11 @@
 "Code/GraphMol/Descriptors/GETAWAY.h" = "3c0601b195b8a39eb51258ad90e1ea1af8286052"
 
 [module."rdoxide::graphmol::mol_ops::structure".sources]
-"Code/GraphMol/Renumber.cpp" = "e87ef8680a8dd133a959cb3214cec0297b42f073"
-"Code/GraphMol/MolOps.h" = "c5a0698d6bf73d26329ac02a32ac4b694ca2d10f"
+"Code/GraphMol/Renumber.cpp" = "5ffb5dd5a7a27b929d701d0e403f7cbfed80871b"
+"Code/GraphMol/MolOps.h" = "0ce6c4c83464fd360fe6c4fe55a8adb5871df9de"
 
 [module."rdoxide_python::rdmolops_structure".sources]
-"Code/GraphMol/Wrap/MolOps.cpp" = "2dc7ae10c4ce7523938a4db10e31215cfe2162db"
+"Code/GraphMol/Wrap/MolOps.cpp" = "c4b9da860d34cd3a3c123c66ce0db62543c42f12"
 
 [module."rdoxide::graphmol::chem_transforms::replace_core".sources]
 "Code/GraphMol/ChemTransforms/ChemTransforms.cpp" = "6171788687c941a6d9f36aa79e397aa0475681f0"
@@ -685,52 +685,52 @@
 "Code/GraphMol/ChemTransforms/MolFragmenter.h" = "d4154c0400e51d289a33e45206ec6db99fe7484a"
 
 [module."rdoxide_python::rdmolops_fragments".sources]
-"Code/GraphMol/Wrap/MolOps.cpp" = "2dc7ae10c4ce7523938a4db10e31215cfe2162db"
+"Code/GraphMol/Wrap/MolOps.cpp" = "c4b9da860d34cd3a3c123c66ce0db62543c42f12"
 
 [module."rdoxide::graphmol::chem_transforms::mol_zip".sources]
 "Code/GraphMol/ChemTransforms/MolZip.cpp" = "5351e21f553e3c1d4aee2be2d6472e03145a9f24"
 "Code/GraphMol/ChemTransforms/MolFragmenter.h" = "d4154c0400e51d289a33e45206ec6db99fe7484a"
 
 [module."rdoxide_python::rdmolops_zip".sources]
-"Code/GraphMol/Wrap/MolOps.cpp" = "2dc7ae10c4ce7523938a4db10e31215cfe2162db"
+"Code/GraphMol/Wrap/MolOps.cpp" = "c4b9da860d34cd3a3c123c66ce0db62543c42f12"
 
 [module."rdoxide_python::rdmolops_stereo_misc".sources]
-"Code/GraphMol/Wrap/MolOps.cpp" = "2dc7ae10c4ce7523938a4db10e31215cfe2162db"
+"Code/GraphMol/Wrap/MolOps.cpp" = "c4b9da860d34cd3a3c123c66ce0db62543c42f12"
 "Code/GraphMol/FileParsers/MolFileStereochem.cpp" = "b3d1160d4a0913a8b7cfe0f491e23ed68b35f87c"
 
 [module."rdoxide_python::rdchem_atom_funcs".sources]
 "Code/GraphMol/Wrap/Atom.cpp" = "f1f5d4273c1e6ce60fec9fc220888676ae70e036"
 
 [module."rdoxide::graphmol::wedge_bonds".sources]
-"Code/GraphMol/WedgeBonds.cpp" = "044bdfab9574115913e2f4ff57ae5dc7c99b4dac"
-"Code/GraphMol/Chirality.h" = "00f628293afe048e44e86c120e86acc3a6e9d280"
+"Code/GraphMol/WedgeBonds.cpp" = "0ce09f9081c3a1560f9879f6b4724e5ac8fb500c"
+"Code/GraphMol/Chirality.h" = "d70e6cebab40d592030810c9d0cebd1b32d22bf3"
 "Code/GraphMol/FileParsers/MolFileStereochem.cpp" = "b3d1160d4a0913a8b7cfe0f491e23ed68b35f87c"
 
 [module."rdoxide_python::rdmolops_wedging".sources]
-"Code/GraphMol/Wrap/MolOps.cpp" = "2dc7ae10c4ce7523938a4db10e31215cfe2162db"
+"Code/GraphMol/Wrap/MolOps.cpp" = "c4b9da860d34cd3a3c123c66ce0db62543c42f12"
 
 [module."rdoxide::graphmol::subset".sources]
-"Code/GraphMol/Subset.cpp" = "2cf759a4725b21574e4a9eb913047e6dbd373290"
+"Code/GraphMol/Subset.cpp" = "1319d0978594c3da07b1a43bc5905e89cdc54148"
 "Code/GraphMol/Subset.h" = "0ce93092d0a9bb0a2e3b31a81761f8b55e308afd"
 
 [module."rdoxide_python::rdmolops_subset".sources]
-"Code/GraphMol/Wrap/MolOps.cpp" = "2dc7ae10c4ce7523938a4db10e31215cfe2162db"
-"Code/GraphMol/Subgraphs/SubgraphUtils.cpp" = "871fb0ef2858827922e521b870ff4af068edc52a"
+"Code/GraphMol/Wrap/MolOps.cpp" = "c4b9da860d34cd3a3c123c66ce0db62543c42f12"
+"Code/GraphMol/Subgraphs/SubgraphUtils.cpp" = "ed8c48c227117900c30fdc1d3705ef83f2320878"
 
 [module."rdoxide::graphmol::chirality::stereo_groups".sources]
-"Code/GraphMol/Chirality.cpp" = "4ae1eb5d92ea880ef07395a25b33c647ec87b09b"
+"Code/GraphMol/Chirality.cpp" = "8482a0189012d653a180ec386d9ad3e2cfb1f754"
 "Code/GraphMol/FileParsers/MolFileStereochem.cpp" = "b3d1160d4a0913a8b7cfe0f491e23ed68b35f87c"
 
 [module."rdoxide_python::rdmolops_stereo_groups".sources]
-"Code/GraphMol/Wrap/MolOps.cpp" = "2dc7ae10c4ce7523938a4db10e31215cfe2162db"
+"Code/GraphMol/Wrap/MolOps.cpp" = "c4b9da860d34cd3a3c123c66ce0db62543c42f12"
 "Code/GraphMol/Wrap/ChiralityOps.cpp" = "a4f1c978314b55631ee748e8ff6c9a85613ccd8f"
 
 [module."rdoxide::graphmol::attachment_points".sources]
-"Code/GraphMol/MolOps.cpp" = "86965b783ea65fab3ded49a13dc3cc8ddba9c315"
-"Code/GraphMol/MolOps.h" = "c5a0698d6bf73d26329ac02a32ac4b694ca2d10f"
+"Code/GraphMol/MolOps.cpp" = "e61b41dcf77e87010646a8723f1caeecc9613fe6"
+"Code/GraphMol/MolOps.h" = "0ce6c4c83464fd360fe6c4fe55a8adb5871df9de"
 
 [module."rdoxide_python::rdmolops_attachment_points".sources]
-"Code/GraphMol/Wrap/MolOps.cpp" = "2dc7ae10c4ce7523938a4db10e31215cfe2162db"
+"Code/GraphMol/Wrap/MolOps.cpp" = "c4b9da860d34cd3a3c123c66ce0db62543c42f12"
 
 [module."rdoxide::sim_div_pickers".sources]
 "Code/SimDivPickers/DistPicker.cpp" = "8f39da4718600fb5edfc53a684495c7b6346eaf4"
@@ -745,7 +745,7 @@
 
 [module."rdoxide_python::rdsimdivpickers".sources]
 "Code/SimDivPickers/Wrap/rdSimDivPickers.cpp" = "2fe957b8777df8118443d0136fda48342f49192e"
-"Code/SimDivPickers/Wrap/MaxMinPicker.cpp" = "75abbe93556c15e9a2c212f8fc8a88433f7be749"
+"Code/SimDivPickers/Wrap/MaxMinPicker.cpp" = "c79708456203cac5a0c000f2ea7c84278050fc33"
 "Code/SimDivPickers/Wrap/LeaderPicker.cpp" = "05b951272f8568d043c383500ba15a396f6c1c95"
 "Code/SimDivPickers/Wrap/HierarchicalClusterPicker.cpp" = "cd9f07a304c57c9fe5668f82454a4045fc00861a"
 "Code/SimDivPickers/Wrap/PickerHelpers.h" = "31eff4886c91a2000a541406f562ea8b53252b86"
@@ -788,13 +788,13 @@
 "Code/GraphMol/ReducedGraphs/Wrap/rdReducedGraphs.cpp" = "ff0064f49fbfbab14e57ceecf9e32885df10de99"
 
 [module."rdoxide::graphmol::substruct_library".sources]
-"Code/GraphMol/SubstructLibrary/SubstructLibrary.cpp" = "8fc46a24351165e14148609bdbee575901ef4283"
-"Code/GraphMol/SubstructLibrary/SubstructLibrary.h" = "5eaf2c8db298878f685dc13ce04fe8ec3f59e7df"
+"Code/GraphMol/SubstructLibrary/SubstructLibrary.cpp" = "a61351cf1c2e764152f02b24efce7d2db12ae1e4"
+"Code/GraphMol/SubstructLibrary/SubstructLibrary.h" = "cd3318b50af01fbcfa65476772d2b8352ace2d6b"
 "Code/GraphMol/SubstructLibrary/PatternFactory.cpp" = "78c2c0d7be3647479fc168e6b59470ea1eb89f06"
 "Code/GraphMol/SubstructLibrary/PatternFactory.h" = "3d3c5ca1d3b762ace425d6850acbe74570391bee"
 
 [module."rdoxide_python::rdsubstructlibrary".sources]
-"Code/GraphMol/SubstructLibrary/Wrap/SubstructLibraryWrap.cpp" = "ca6a9b9123ea1efdf4d347060031763383965245"
+"Code/GraphMol/SubstructLibrary/Wrap/SubstructLibraryWrap.cpp" = "d682176488bff20ef7ae02fe3b3b07e673bafdbc"
 "Code/GraphMol/SubstructLibrary/Wrap/rdSubstructLibrary.cpp" = "e852d8f6dba0c62e6831933d0a765b3c7e0d9321"
 
 [module."rdoxide::graphmol::smiles_parse::cx_write".sources]
@@ -811,31 +811,31 @@
 "Code/GraphMol/MolHash/Wrap/rdMolHash.cpp" = "e73c98c535bdc473a44aa58cdd97c3e9b2da9d2c"
 
 [module."rdoxide::graphmol::chirality::find_stereo".sources]
-"Code/GraphMol/FindStereo.cpp" = "a3ad1280f33a06430df7d566a825dc80e589cbb9"
-"Code/GraphMol/Chirality.h" = "00f628293afe048e44e86c120e86acc3a6e9d280"
+"Code/GraphMol/FindStereo.cpp" = "fe4aa4c5b0e2e6a5c2cc32d0d706c2b1ba19fa77"
+"Code/GraphMol/Chirality.h" = "d70e6cebab40d592030810c9d0cebd1b32d22bf3"
 
 [module."rdoxide::graphmol::enumerate_stereoisomers".sources]
-"Code/GraphMol/EnumerateStereoisomers/EnumerateStereoisomers.cpp" = "14333233323d63bf0a8cf3ee6d724948949a647e"
-"Code/GraphMol/EnumerateStereoisomers/EnumerateStereoisomers.h" = "731919e7ab883e2ba2d44ebd932b20a4d34a260a"
-"Code/GraphMol/EnumerateStereoisomers/Flippers.cpp" = "ae35a7005243ccb5151008970d4bd5c3aeb7289d"
-"Code/GraphMol/EnumerateStereoisomers/Flippers.h" = "00cfe6a8d48d6caa94c4386e88bfe4dca7c52d43"
+"Code/GraphMol/EnumerateStereoisomers/EnumerateStereoisomers.cpp" = "c2dcc9918ee666694901a71b290abad9b0604aaf"
+"Code/GraphMol/EnumerateStereoisomers/EnumerateStereoisomers.h" = "fb734572046166c2ecbfbfe40cab262d1a3fef13"
+"Code/GraphMol/EnumerateStereoisomers/Flippers.cpp" = "f644c18104dfee9ab44c265b1acb434ad44724f9"
+"Code/GraphMol/EnumerateStereoisomers/Flippers.h" = "c023050c9b25f3a55ac900bbd022d27f99fe5595"
 
 [module."rdoxide_python::rdenumeratestereoisomers".sources]
-"Code/GraphMol/EnumerateStereoisomers/Wrap/rdEnumerateStereoisomers.cpp" = "ac981759a35782681eb18c27ed32e71f4bf2c9c9"
+"Code/GraphMol/EnumerateStereoisomers/Wrap/rdEnumerateStereoisomers.cpp" = "b608ad04bced0b58ac5c1c5af410862cf75857d9"
 
 [module."rdoxide::graphmol::mmpa".sources]
-"Code/GraphMol/MMPA/MMPA.cpp" = "e906039dfae86676826c7a1175889f6cac8503a4"
+"Code/GraphMol/MMPA/MMPA.cpp" = "3032ca5f90d967fe2f7fb8c83c39e44baef758d5"
 "Code/GraphMol/MMPA/MMPA.h" = "a982a62aa4f68d6a2a8569f4df1faa93335895df"
 
 [module."rdoxide_python::rdmmpa".sources]
 "Code/GraphMol/MMPA/Wrap/rdMMPA.cpp" = "3039cee9ff8fb71ffae461defa7f207e817ce473"
 
 [module."rdoxide::graphmol::fingerprints::mhfp".sources]
-"Code/GraphMol/Fingerprints/MHFP.cpp" = "bace09aeeef3a8008716631c7f4d430e128a034f"
+"Code/GraphMol/Fingerprints/MHFP.cpp" = "16022b4ff0a07a919b8690338c4df381d3e6e7c1"
 "Code/GraphMol/Fingerprints/MHFP.h" = "a5044ddd344dfc1c1738a33c2938aa08d56c4bae"
 
 [module."rdoxide_python::rdmhfpfingerprint".sources]
-"Code/GraphMol/Fingerprints/Wrap/MHFPWrapper.cpp" = "9c003b9de63e7c8cb9eff68c433abe294897b90b"
+"Code/GraphMol/Fingerprints/Wrap/MHFPWrapper.cpp" = "9349adb2ef5a607807b4edbc1c0e3213cb87498b"
 
 [module."rdoxide::graphmol::abbreviations".sources]
 "Code/GraphMol/Abbreviations/Abbreviations.cpp" = "0162b72316e16471891a5ad5dd9741f4d83b5dec"
@@ -897,11 +897,11 @@
 
 [module."rdoxide::graphmol::mol_align".sources]
 "Code/GraphMol/MolAlign/AlignMolecules.cpp" = "8875caf54ce329bf75e31fac43807e11408ed9dd"
-"Code/GraphMol/MolAlign/AlignMolecules.h" = "987f33a5e105c8fb1153b21a3342e7dae9b1583b"
+"Code/GraphMol/MolAlign/AlignMolecules.h" = "30eb002c41d0e596f248aa2511ae67ec3c0b50f7"
 "Code/GraphMol/MolAlign/O3AAlignMolecules.cpp" = "61135e8c08a92ea1b317e6ed2e63ecf68779279d"
 
 [module."rdoxide_python::rdmolalign".sources]
-"Code/GraphMol/MolAlign/Wrap/rdMolAlign.cpp" = "56d0ef958c935c02ce7a9db1e6a0497edbe62045"
+"Code/GraphMol/MolAlign/Wrap/rdMolAlign.cpp" = "763c94fe1187fc963e56edd093dccb439beac74c"
 
 [module."rdoxide::chemical_features".sources]
 "Code/ChemicalFeatures/FreeChemicalFeature.cpp" = "5bc1f7b6442bba17bd73eb7be0b69a36b396887c"
@@ -954,7 +954,7 @@
 "Code/GraphMol/ChemReactions/ReactionWriter.cpp" = "ce1e099b0f0b927a736a89269e7f673ec1bbd67a"
 
 [module."rdoxide_python::rdchemreactions".sources]
-"Code/GraphMol/ChemReactions/Wrap/rdChemReactions.cpp" = "a2bba60a070f26399204cd2867735fb15cc58a10"
+"Code/GraphMol/ChemReactions/Wrap/rdChemReactions.cpp" = "93e380c5940f7f9adc3c776755a51ac68083e061"
 
 [module."rdoxide::graphmol::chem_reactions::mdl".sources]
 "Code/GraphMol/ChemReactions/MDLParser.cpp" = "8975fcc62d017855d670f68e03c9cd31759be9ee"
@@ -966,7 +966,7 @@
 
 [module."rdoxide::graphmol::chem_reactions::sanitize".sources]
 "Code/GraphMol/ChemReactions/SanitizeRxn.h" = "5eb5674bca4bd309a83debbdd754004a2eda7736"
-"Code/GraphMol/ChemReactions/SanitizeRxn.cpp" = "70d9d1c1db4f65a0d97d235106fc97a63fd2e33b"
+"Code/GraphMol/ChemReactions/SanitizeRxn.cpp" = "1edecd3de22d24ba9b43223e35bd1c442f578e15"
 
 [module."rdoxide::graphmol::chem_reactions::preprocess".sources]
 "Code/GraphMol/ChemReactions/PreprocessRxn.h" = "d3cdca5ef7af3716634f9acfd2a14bd279926e89"
@@ -982,7 +982,7 @@
 # MolStandardize (stage 20)
 [module."rdoxide::graphmol::mol_standardize".sources]
 "Code/GraphMol/MolStandardize/MolStandardize.h" = "fb523bc70b940bac834b43b6cd178a2b248b662b"
-"Code/GraphMol/MolStandardize/MolStandardize.cpp" = "d98ac6f872e5637ebebb7add54af5fac07455304"
+"Code/GraphMol/MolStandardize/MolStandardize.cpp" = "3ad1d6982c2ab2f76c711e7d9e4a99e8244978ba"
 
 [module."rdoxide::graphmol::mol_standardize::catalogs".sources]
 "Code/GraphMol/MolStandardize/AcidBaseCatalog/AcidBaseCatalogParams.cpp" = "601116b873a183f0a0c4c527f304030a3b548531"
@@ -1022,7 +1022,7 @@
 
 [module."rdoxide::graphmol::mol_standardize::tautomer".sources]
 "Code/GraphMol/MolStandardize/Tautomer.h" = "6ed1c686d18e1d7ab2e52dd142a787e85ca8fd0c"
-"Code/GraphMol/MolStandardize/Tautomer.cpp" = "de74b9d578f7f931d29717343528279a34d8134f"
+"Code/GraphMol/MolStandardize/Tautomer.cpp" = "4a1cb8112f291f6a50c19d4603d88d7fb618de3a"
 
 [module."rdoxide::graphmol::mol_standardize::pipeline".sources]
 "Code/GraphMol/MolStandardize/Pipeline.h" = "96e6baf40c2557839294a85b64f65cb581824600"
@@ -1051,11 +1051,11 @@
 "Code/GraphMol/Wrap/ResonanceMolSupplier.cpp" = "f8a3b44dfaaafc2cb95497d403c2c196f061b27a"
 
 [module."rdoxide::numerics::bfgs".sources]
-"Code/Numerics/Optimizer/BFGSOpt.h" = "16adc668e2df45aca62c5590b4514b30509a765a"
+"Code/Numerics/Optimizer/BFGSOpt.h" = "f74e2de0d63c165a395622664d6a677d1e6a1ede"
 
 [module."rdoxide::forcefield".sources]
-"Code/ForceField/ForceField.h" = "61e7453f5aaa75adcfe2de636d31fa0b59085354"
-"Code/ForceField/ForceField.cpp" = "f909b646d3bcc9da27b1f8d1046dc088f2132805"
+"Code/ForceField/ForceField.h" = "a3af9f06b1d23b63165e60a08d7fba0b6ca4a9ff"
+"Code/ForceField/ForceField.cpp" = "5f642731a8701b3977291c8da1f54bdae92b3e3a"
 "Code/ForceField/Contrib.h" = "df29d020546897614e3e61d04b98907403e3723c"
 
 [module."rdoxide::forcefield::mmff::params".sources]
@@ -1063,7 +1063,7 @@
 "Code/ForceField/MMFF/Params.cpp" = "59ae6638b2fd5f32d2cd7cc769de840d0901e2d1"
 
 [module."rdoxide::graphmol::forcefield_helpers::mmff".sources]
-"Code/GraphMol/ForceFieldHelpers/MMFF/AtomTyper.h" = "94aa69ee78637e4c3b2b655225b1b0c281c45d4b"
+"Code/GraphMol/ForceFieldHelpers/MMFF/AtomTyper.h" = "b9a17c9f67ecf76a62b80363d19f30aa0be62115"
 "Code/GraphMol/ForceFieldHelpers/MMFF/AtomTyper.cpp" = "d3bfffa11fafc5fc3c61e87a5d4fb5fe3120a8ee"
 
 [module."rdoxide::forcefield::mmff::terms".sources]
@@ -1112,7 +1112,7 @@
 "Code/GraphMol/ForceFieldHelpers/UFF/Builder.cpp" = "1750059b43cae821788e3d3725f1e282b83de3dd"
 
 [module."rdoxide_python::rdforcefield".sources]
-"Code/ForceField/Wrap/ForceField.cpp" = "665f8d820ba207a50868c1f77638ad6da2ed8aec"
+"Code/ForceField/Wrap/ForceField.cpp" = "b4f5aaec546f0b3c1cdf26f7244d0e3d14bee778"
 "Code/ForceField/Wrap/PyForceField.h" = "55cc4eb9c5a8cd6124f92af2b471a635f29ce51f"
 "Code/GraphMol/ForceFieldHelpers/Wrap/rdForceFields.cpp" = "0a17ff9109cc6bc06b9b49e0f5b422ac8921b643"
 
@@ -1127,24 +1127,24 @@
 "Code/ForceField/PositionConstraint.cpp" = "01469342409d82be166cbb8b4e6030e0b28049f2"
 
 [module."rdoxide::distgeom".sources]
-"Code/DistGeom/BoundsMatrix.h" = "6f50f408272c8676abe9ffcd1f6b6061cb2bc02e"
-"Code/DistGeom/ChiralSet.h" = "a0c39c1d26841a6ac44bbc5621fa6afc76d300ce"
+"Code/DistGeom/BoundsMatrix.h" = "ad4fb63639f908cdd88da99d623e3a206382df8d"
+"Code/DistGeom/ChiralSet.h" = "d18e8dcd0e2eed38c59608a1777d55aff6517583"
 "Code/DistGeom/TriangleSmooth.h" = "b02cca3d652483707aa2bd9c26c9a6318527b10a"
 "Code/DistGeom/TriangleSmooth.cpp" = "586f56660abcc68076718b09c946e0018373acc7"
 "Code/DistGeom/DistViolationContribs.h" = "4295221f64b4df6faeaaa8278fb838ae4fa7be51"
-"Code/DistGeom/DistViolationContribs.cpp" = "5ccdefcdc7d44e5b420326f96885b526ffcdf8f4"
+"Code/DistGeom/DistViolationContribs.cpp" = "084f602290b14ce4218c0ca1826d3e2dce79dd5f"
 "Code/DistGeom/ChiralViolationContribs.h" = "acbba06965122aba30dcf12ebe56fcbd6aa86d58"
 "Code/DistGeom/ChiralViolationContribs.cpp" = "a7a2aab14ca8ba64110bb231b260e1bf33b1a957"
 "Code/DistGeom/FourthDimContribs.h" = "ca11de4221c9a21cf45c9c9b56cd63faa8e146d0"
 "Code/DistGeom/DistGeomUtils.h" = "6664142274ac87ada04587bd7ec9afdd87a5c254"
 "Code/DistGeom/DistGeomUtils.cpp" = "051e13638b9816edd028dbe5177560764be0a246"
-"Code/DistGeom/ZMatrix.h" = "5beb5ea7e597cc612d8905cf973f6f5e06dfb2ed"
+"Code/DistGeom/ZMatrix.h" = "a6943bbef1dced5b4238ef57c0628ebf26da1aff"
 "Code/DistGeom/ZMatrixUtils.h" = "0b1510d6743aff006c4d638f0c7c7b361f02d7e9"
 
 [module."rdoxide::numerics::power_eigen".sources]
 "Code/Numerics/EigenSolvers/PowerEigenSolver.h" = "fddd84a8c48cc38f3eab1e5a46294f160e4590e8"
-"Code/Numerics/EigenSolvers/PowerEigenSolver.cpp" = "de392953dfd70543acaa27d419486d1cf6a695d4"
-"Code/Numerics/SymmMatrix.h" = "2895eebfec8ea6443196872d9f7d397ff2fc4fa7"
+"Code/Numerics/EigenSolvers/PowerEigenSolver.cpp" = "b591589edef8c0ee746f28ab51951720f74860d5"
+"Code/Numerics/SymmMatrix.h" = "372db7a9097e1d1394492919274106157409d900"
 
 
 [module."rdoxide::geometry::utils".sources]
@@ -1152,23 +1152,23 @@
 
 [module."rdoxide::graphmol::dist_geom_helpers".sources]
 "Code/GraphMol/DistGeomHelpers/BoundsMatrixBuilder.h" = "7af1e7100bc1ac8c33779d8e7640b5490034f40e"
-"Code/GraphMol/DistGeomHelpers/BoundsMatrixBuilder.cpp" = "d5e7463faa8dbef1937d4c3b3b91733703d53401"
-"Code/GraphMol/DistGeomHelpers/BoundsMatrixBuilderDetails.h" = "85c802c6175dfb4d7edb0e930a2dd03101995ddc"
+"Code/GraphMol/DistGeomHelpers/BoundsMatrixBuilder.cpp" = "313f5a7ae37b83b43ac6c370f7fcc5cd94ae6261"
+"Code/GraphMol/DistGeomHelpers/BoundsMatrixBuilderDetails.h" = "8d766773fb62601b8b603170e8728962e208e338"
 "Code/GraphMol/DistGeomHelpers/ZMatrixBuilder.cpp" = "421198bde10181fab2757beb689a12831f1e3733"
 "Code/GraphMol/DistGeomHelpers/ZMatrixBuilder.h" = "c154ad4842012a80062fc61a46d42523e866825f"
-"Code/GraphMol/DistGeomHelpers/Embedder.cpp" = "3b38593df33fa90b63b4b92b532a585658e4287d"
-"Code/GraphMol/DistGeomHelpers/Embedder.h" = "94c3f05f5ba2d39569ace94265b9f2fb96413c0e"
-"Code/GraphMol/DistGeomHelpers/EmbedderUtils.cpp" = "61e5f7a87e887a372a8a784aeb720489cae22f80"
+"Code/GraphMol/DistGeomHelpers/Embedder.cpp" = "d53eb206a3e3790a4094b8c5640d2f6920f8ba15"
+"Code/GraphMol/DistGeomHelpers/Embedder.h" = "f2c8fa4ed26257feb5f35b0eea2a9fa839618fac"
+"Code/GraphMol/DistGeomHelpers/EmbedderUtils.cpp" = "68772e825e21e4d0a90d9505c219d4d174a98cff"
 
 [module."rdoxide::forcefield::crystal_ff".sources]
 "Code/GraphMol/ForceFieldHelpers/CrystalFF/TorsionAngleContribs.h" = "7435e6bcc18938427e5ee8146682a945f6206d8f"
-"Code/GraphMol/ForceFieldHelpers/CrystalFF/TorsionAngleContribs.cpp" = "33cbc9841d36b1bc75e44bbcd220f32107fbd1d9"
+"Code/GraphMol/ForceFieldHelpers/CrystalFF/TorsionAngleContribs.cpp" = "84a610e7a20392a2334bb4f7bfef90a27b61c8ec"
 "Code/GraphMol/ForceFieldHelpers/CrystalFF/GaussianTorsionAngleContribs.h" = "27adf340b03db1860adf6c4662105caddc451cde"
 "Code/GraphMol/ForceFieldHelpers/CrystalFF/GaussianTorsionAngleContribs.cpp" = "2ab986841e098e2637ae8f90ec5bf469c13f13e3"
 "Code/GraphMol/ForceFieldHelpers/CrystalFF/PlanarityContribs.h" = "b3bfd2b78f092d740e3b707574c6d95859ee4e95"
 "Code/GraphMol/ForceFieldHelpers/CrystalFF/PlanarityContribs.cpp" = "2b674457f48fd31b48c9b1e864c718e873e3b6f6"
 "Code/GraphMol/ForceFieldHelpers/CrystalFF/TorsionAngleM6.h" = "95c84b2169ee8cb361692579712f370ee4acae7a"
-"Code/GraphMol/ForceFieldHelpers/CrystalFF/TorsionAngleM6.cpp" = "618a0750c0c18dc698e6f5ca8eaa0ef439ad2902"
+"Code/GraphMol/ForceFieldHelpers/CrystalFF/TorsionAngleM6.cpp" = "22f040b60d8006d1ba5e4b561c00f514f8eb0c64"
 
 [module."rdoxide::graphmol::forcefield_helpers::crystal_ff".sources]
 "Code/GraphMol/ForceFieldHelpers/CrystalFF/TorsionPreferences.h" = "41f388c42b7703ebd8872276fbffa1e2bd508918"
@@ -1182,13 +1182,13 @@
 "Code/GraphMol/ForceFieldHelpers/CrystalFF/torsionData/gaussTorsionPreferences_v4_macrocycles.h" = "2791d706b660ed89411a38fdae6ab739130569a5"
 
 [module."rdoxide_python::rddistgeom".sources]
-"Code/GraphMol/DistGeomHelpers/Wrap/rdDistGeom.cpp" = "45a9e6d784fb3a22b5e5a7177b4628c4fe591e94"
+"Code/GraphMol/DistGeomHelpers/Wrap/rdDistGeom.cpp" = "6661feba5c5616beb90b5e5c4a13e830ebb17d1d"
 
 [module."rdoxide_python::rddistgeom_dg".sources]
 "Code/DistGeom/Wrap/DistGeom.cpp" = "62ac36f6a5e4ec247200dc87757e9aa505260dfc"
 
 [module."rdoxide::graphmol::fmcs".sources]
-"Code/GraphMol/FMCS/FMCS.h" = "30cfd00d65976051fa48850bbba26c258acd2793"
+"Code/GraphMol/FMCS/FMCS.h" = "6ee9aae809e96e6d77af7a3825eea112b0804db5"
 "Code/GraphMol/FMCS/FMCS.cpp" = "edc9d1943b38f23715611807c8f1dca4ed82dc59"
 "Code/GraphMol/FMCS/Graph.h" = "a773115113dbc7093e1380667ceab866b17c59b1"
 "Code/GraphMol/FMCS/Seed.h" = "cbd042c669f4828804dce9283ad07c0975e45f58"
@@ -1245,13 +1245,13 @@
 
 [module."rdoxide::graphmol::rgroup_decomposition".sources]
 "Code/GraphMol/RGroupDecomposition/RGroupCore.cpp" = "b49eb9b65e31fe20d2d4f9ff31fd0d1670e8973c"
-"Code/GraphMol/RGroupDecomposition/RGroupCore.h" = "40c141c97f8be60f55497e96c1044c41e53fcdf8"
+"Code/GraphMol/RGroupDecomposition/RGroupCore.h" = "f1cb71285969c9f0a37bc9502dbc964ef8c39d50"
 "Code/GraphMol/RGroupDecomposition/RGroupData.cpp" = "1a6ce59b8d6f0922109133298a5b7a3fcfce3e67"
 "Code/GraphMol/RGroupDecomposition/RGroupData.h" = "6acda91796de0ec1ae1e7f5da973e69f6d374dc1"
 "Code/GraphMol/RGroupDecomposition/RGroupDecomp.cpp" = "be9cfc8ee9db0347af55cdfe24287fae502dda5e"
 "Code/GraphMol/RGroupDecomposition/RGroupDecomp.h" = "d91110d53e2100210d2c0709ae4a2dd29e2434d5"
-"Code/GraphMol/RGroupDecomposition/RGroupDecompData.cpp" = "07cb27db8c1968c6d3d2861239af66fe76e8c417"
-"Code/GraphMol/RGroupDecomposition/RGroupDecompData.h" = "42f3ef123b27ca3f97586caafc0a7e5607b618ec"
+"Code/GraphMol/RGroupDecomposition/RGroupDecompData.cpp" = "f608ece895a6602f460187ed1f3f5c3000d2d6f0"
+"Code/GraphMol/RGroupDecomposition/RGroupDecompData.h" = "452794254d059f8fcf687a817002d26e089f564f"
 "Code/GraphMol/RGroupDecomposition/RGroupDecompJSONParsers.cpp" = "143cdb1dc6be965303c0551959da1780d14e8c45"
 "Code/GraphMol/RGroupDecomposition/RGroupDecompJSONParsers.h" = "23b102b572a9bebb6c2fd25d357094f4ab793cd4"
 "Code/GraphMol/RGroupDecomposition/RGroupDecompParams.cpp" = "dd34be285964498bfdeb7f887a7845abaddc5d93"
@@ -1268,7 +1268,7 @@
 
 [module."rdoxide_python::rdrgroupdecomposition".sources]
 "Code/GraphMol/RGroupDecomposition/Wrap/rdRGroupComposition.cpp" = "bb89a8cc3df5afaf466b12599139fc101050dccf"
-"Code/GraphMol/RGroupDecomposition/nbWrap/rdRGroupComposition.cpp" = "cad80a0741cbb5ede58fd534f2fe6dc3515e6bc3"
+"Code/GraphMol/RGroupDecomposition/nbWrap/rdRGroupComposition.cpp" = "3a1ba5e87412137c39e69c52615136796904fbae"
 
 [module."rdoxide::graphmol::tautomer_query".sources]
 "Code/GraphMol/TautomerQuery/TautomerQuery.cpp" = "fe003547d57285221a23290f3618919aff1f0a15"
@@ -1279,7 +1279,7 @@
 "Code/GraphMol/TautomerQuery/nbWrap/rdTautomerQuery.cpp" = "5028cfca9c88a09ef9172e46a23e9c729aee3da0"
 
 [module."rdoxide::graphmol::trajectory".sources]
-"Code/GraphMol/Trajectory/Snapshot.h" = "07b35b5b249bd5d0074b8afd889272bdbb2f94e8"
+"Code/GraphMol/Trajectory/Snapshot.h" = "c2d7d2ef13cf8c9171a786a27b55068cd20e5af7"
 "Code/GraphMol/Trajectory/Trajectory.h" = "623bc8d03ce8b772fb2f1e029baa07c1a210c4c7"
 "Code/GraphMol/Trajectory/Trajectory.cpp" = "08ab83e31271da8d41684fd92098c5095877aed3"
 
@@ -1343,11 +1343,11 @@
 "Code/GraphMol/CIPLabeler/nbWrap/rdCIPLabeler.cpp" = "479f47e404e597866ffb66e3d83f78128e3db197"
 
 [module."rdoxide::graphmol::deprotect".sources]
-"Code/GraphMol/Deprotect/Deprotect.cpp" = "260b237239c4b8289b9d1664af745e4f69d4a790"
+"Code/GraphMol/Deprotect/Deprotect.cpp" = "d9d0f4a59e7d22ae39611ae0ff65f1f7236bad6d"
 "Code/GraphMol/Deprotect/Deprotect.h" = "7d97176a0a60b5d3665c722b49b81d435f51cafc"
 
 [module."rdoxide_python::rddeprotect".sources]
-"Code/GraphMol/Deprotect/Wrap/DeprotectWrap.cpp" = "8a8588139d97de57d1e3a6e2e4f9fcef8243123b"
+"Code/GraphMol/Deprotect/Wrap/DeprotectWrap.cpp" = "99588e6dd052c98769f0d8d0fcaa8281ba21f7c0"
 "Code/GraphMol/Deprotect/Wrap/rdDeprotect.cpp" = "60370f48c099e3dd3a9dc323d7274b3840af7aa2"
 
 [module."rdoxide::graphmol::mol_enumerator".sources]
@@ -1383,7 +1383,7 @@
 "Code/GraphMol/GeneralizedSubstruct/TextIO.cpp" = "b1073230496689428aa662f25d21e9e8a7915cdd"
 
 [module."rdoxide_python::rdgeneralizedsubstruct".sources]
-"Code/GraphMol/GeneralizedSubstruct/Wrap/rdGeneralizedSubstruct.cpp" = "e918ac323db2a90f06126849f3f6eac7b096bb24"
+"Code/GraphMol/GeneralizedSubstruct/Wrap/rdGeneralizedSubstruct.cpp" = "107e398279044b84c11c79ddd7f1d35446c34e46"
 "Code/GraphMol/GeneralizedSubstruct/nbWrap/rdGeneralizedSubstruct.cpp" = "c4e9714e3dbc0a841b9293d699fd49a9317b925a"
 
 [module."rdoxide::graphmol::generic_groups".sources]
@@ -1435,7 +1435,7 @@
 
 [module."rdoxide_python::rdmolprocessing".sources]
 "Code/GraphMol/MolProcessing/Wrap/rdMolProcessing.cpp" = "c3a6df650693e7b8587dcec55593e482f7b489f7"
-"Code/GraphMol/MolProcessing/nbWrap/rdMolProcessing.cpp" = "bd06d2f944863b59253d66a809a8b02e6dbcea62"
+"Code/GraphMol/MolProcessing/nbWrap/rdMolProcessing.cpp" = "70c3b053cb09863f99d0da341a763c5a0414e2cc"
 
 [module."rdoxide::graphmol::file_parsers::marvin".sources]
 "Code/GraphMol/MarvinParse/MarvinWriter.cpp" = "1d3f42b4be095c595900f08c1a8b125dc59be8be"
@@ -1460,12 +1460,12 @@
 [module."rdoxide::graphmol::gaussian_shape".sources]
 "Code/GraphMol/GaussianShape/GaussianShape.cpp" = "73ab4c8f3120eab5d0ce2fae395115997f9103e9"
 "Code/GraphMol/GaussianShape/GaussianShape.h" = "9d116a3cfa585ce7912b816070a7b189c54c467d"
-"Code/GraphMol/GaussianShape/ShapeInput.cpp" = "e482efe850d8e65c5f26bcbdd08f082a392ea66c"
+"Code/GraphMol/GaussianShape/ShapeInput.cpp" = "28a646e126a92bf21a6babf58dc503a45efd92bc"
 "Code/GraphMol/GaussianShape/ShapeInput.h" = "ef9333f5ee3bd7a1e7bd999cf6e63b908ceb311a"
 "Code/GraphMol/GaussianShape/ShapeOverlayOptions.h" = "24e82ad749487b1e33b52a3ac9559ddc2cf9ac4e"
-"Code/GraphMol/GaussianShape/SingleConformerAlignment.cpp" = "75a7f575f14debb21c5124ff85d3f28b9b0084ba"
+"Code/GraphMol/GaussianShape/SingleConformerAlignment.cpp" = "51cb100718094d60c36330375c05f34c56bda8f4"
 "Code/GraphMol/GaussianShape/SingleConformerAlignment.h" = "f9b1493903f91b793b74a2bbbcffeb8a4a39124f"
-"Code/GraphMol/GaussianShape/catch_tests.cpp" = "48bd478420b58564c211803bc36560923400af1e"
+"Code/GraphMol/GaussianShape/catch_tests.cpp" = "bcbbebf8924891c7a0fadf2a7bf66fa825088860"
 
 [module."rdoxide_python::rdgaussianshape".sources]
 "Code/GraphMol/GaussianShape/Wrap/rdGaussianShape.cpp" = "29fc9690e74aecb27c2d65bfbdc6b7a3967bf370"
@@ -1494,9 +1494,9 @@
 [module."rdoxide::graphmol::synthon_space_search".sources]
 "Code/GraphMol/SynthonSpaceSearch/SynthonShapeInput.cpp" = "1c20793613a7c8a50fd0e3185e9570be9f528416"
 "Code/GraphMol/SynthonSpaceSearch/SynthonShapeInput.h" = "30b20b28845c6a6e5877c351079fbfb483024fd5"
-"Code/GraphMol/SynthonSpaceSearch/SynthonSpaceShapeSearcher.cpp" = "fe5cd23889b51d301ae22792b12869acf5be9d34"
+"Code/GraphMol/SynthonSpaceSearch/SynthonSpaceShapeSearcher.cpp" = "21c124d4d45a86287dd2dff806ef1535d1ca9dc1"
 "Code/GraphMol/SynthonSpaceSearch/SynthonSpaceShapeSearcher.h" = "80521801c44727bf408fcc9ab23ac6cd3fe02f96"
-"Code/GraphMol/SynthonSpaceSearch/shape_search_catch_tests.cpp" = "2ee0c30e891b8164d5acc43df540dc4f3551f6cc"
+"Code/GraphMol/SynthonSpaceSearch/shape_search_catch_tests.cpp" = "79a4f692235f9e77d84b8dee6fa020172759a8ef"
 "Code/GraphMol/SynthonSpaceSearch/SynthonSpaceFingerprintSearcher.cpp" = "37ea9a835e0af158e330163c7b405a11ab9837a4"
 "Code/GraphMol/SynthonSpaceSearch/SynthonSpaceFingerprintSearcher.h" = "020e068ea4737853d047fee0ecc913474df7f7a1"
 "Code/GraphMol/SynthonSpaceSearch/SynthonSpaceRascalSearcher.cpp" = "ef23a2c6d0854d82a6d253f960ded28e27290396"
@@ -1505,24 +1505,24 @@
 "Code/GraphMol/SynthonSpaceSearch/SearchResults.h" = "2689e8a7a4d1f3a14ebc151121c9975ca6d565de"
 "Code/GraphMol/SynthonSpaceSearch/Synthon.cpp" = "0ef4d0df7988e341d3840772486f4c7a420a46ec"
 "Code/GraphMol/SynthonSpaceSearch/Synthon.h" = "b711af42ac9a2d1cd74e1e37befac53a850d5482"
-"Code/GraphMol/SynthonSpaceSearch/SynthonSet.cpp" = "ac18968a2b519183f4cb254fd4f907f57ea9aa53"
+"Code/GraphMol/SynthonSpaceSearch/SynthonSet.cpp" = "b4ea03e12479b34f8621bcfcb3fb95430d0a5ffe"
 "Code/GraphMol/SynthonSpaceSearch/SynthonSet.h" = "447ecbc176799e72828d361cb0439370a5a06623"
 "Code/GraphMol/SynthonSpaceSearch/SynthonSpace.cpp" = "1c1b23896a70857667d8f106be20212519a1a365"
 "Code/GraphMol/SynthonSpaceSearch/SynthonSpace.h" = "c1e0aa240f8c4810975b44fc11eedda3c17a0be7"
 "Code/GraphMol/SynthonSpaceSearch/SynthonSpaceHitSet.cpp" = "adcd3f888f47e908b9f1711ff2ec7ab9981da23e"
 "Code/GraphMol/SynthonSpaceSearch/SynthonSpaceHitSet.h" = "13f332d1e9d2b48ac137932ae27408fa15eeec2b"
 "Code/GraphMol/SynthonSpaceSearch/SynthonSpaceSearchHelpers.h" = "8b1b9416d0167fc6770cf12ff4da635ad825154c"
-"Code/GraphMol/SynthonSpaceSearch/SynthonSpaceSearch_details.cpp" = "711664698ae9e5b261f4cfb852b7c18b1c1d1bc7"
-"Code/GraphMol/SynthonSpaceSearch/SynthonSpaceSearch_details.h" = "4fecd8c399df3730c40b3ebcbcbc74e9af5c7fb2"
-"Code/GraphMol/SynthonSpaceSearch/SynthonSpaceSearcher.cpp" = "2bd43bb8431e2e95d469f6df8bb2560f4c7b4df6"
-"Code/GraphMol/SynthonSpaceSearch/SynthonSpaceSearcher.h" = "d5578b114c8cf5c56be3a6d16fc327ae90ecf671"
+"Code/GraphMol/SynthonSpaceSearch/SynthonSpaceSearch_details.cpp" = "7fb75bed344e2861d2c4ec32f9b47e4ddf5b00fd"
+"Code/GraphMol/SynthonSpaceSearch/SynthonSpaceSearch_details.h" = "fcab860aaec5bb6d5c847c5d665e4c4f291d1f78"
+"Code/GraphMol/SynthonSpaceSearch/SynthonSpaceSearcher.cpp" = "adea418a1d7db71b79a8c16dee5a3dab107985d1"
+"Code/GraphMol/SynthonSpaceSearch/SynthonSpaceSearcher.h" = "628d1f43de63c56d4528bee2238fe6444930b094"
 "Code/GraphMol/SynthonSpaceSearch/SynthonSpaceSubstructureSearcher.cpp" = "af48b6a79bb955308086fb833e09a2649376cdee"
 "Code/GraphMol/SynthonSpaceSearch/SynthonSpaceSubstructureSearcher.h" = "9aa19003ea31831e54e6f1e9c7f267f3588a0847"
 "Code/GraphMol/SynthonSpaceSearch/substructure_search_catch_tests.cpp" = "1a71dc83d2592ced96b873f2346dab116afcd270"
 
 [module."rdoxide_python::rdsynthonspacesearch".sources]
 "Code/GraphMol/SynthonSpaceSearch/Wrap/rdSynthonSpaceSearch.cpp" = "38d375c344b711b0e74809822ea4125213097a7e"
-"Code/GraphMol/SynthonSpaceSearch/nbWrap/rdSynthonSpaceSearch.cpp" = "bd4db49367926a6051390e91829b027be73c8f58"
+"Code/GraphMol/SynthonSpaceSearch/nbWrap/rdSynthonSpaceSearch.cpp" = "a9d1f0f7b1a536497e23f6a4d5f82285b0724f79"
 
 [module."rdoxide::graphmol::file_parsers::tdt_mol_supplier".sources]
 "Code/GraphMol/FileParsers/TDTMolSupplier.cpp" = "45f3972e4bc0fa5d54ef810e0a11251734f29de8"
@@ -1601,7 +1601,7 @@
 "Code/GraphMol/SLNParse/SLNParseOps.h" = "c89d9feb2e03b5fa6a8bd30cd65b19da3236f885"
 
 [module."rdoxide::graphmol::sln_parse::attribs".sources]
-"Code/GraphMol/SLNParse/SLNAttribs.cpp" = "5b3a28d2fe1f854ec63bcb5f05ed7b357f4971aa"
+"Code/GraphMol/SLNParse/SLNAttribs.cpp" = "fa9adfaac4e55dad9a9c6588f36a0635af00c21e"
 "Code/GraphMol/SLNParse/SLNAttribs.h" = "74c719d5bc56988d1eacbdb031376daa18b28019"
 
 [module."rdoxide_python::rdslnparse".sources]
@@ -1634,7 +1634,7 @@
 "Data/Fonts/Telex-Regular.ttf" = "a3948a1e59eeaf8bcdd6df12def637a6edbe9fa1"
 
 [module."rdoxide::graphmol::mol_draw2d::draw_shape".sources]
-"Code/GraphMol/MolDraw2D/DrawShape.cpp" = "fdedbb6812023e819c31b8e857c506dc85099b27"
+"Code/GraphMol/MolDraw2D/DrawShape.cpp" = "75207af7df6312107cd7b4517e1806206f93c040"
 "Code/GraphMol/MolDraw2D/DrawShape.h" = "a84bb2e91077eadd3e4838291c12065f7b8f6871"
 
 [module."rdoxide::graphmol::mol_draw2d::draw_annotation".sources]
@@ -1725,20 +1725,20 @@
 "Code/GraphMol/MolDraw2D/MolDraw2D.h" = "990e781e004d3d43394063abe950b9183398886e"
 
 [module."rdoxide::graphmol::mol_ops::haptic".sources]
-"Code/GraphMol/MolOps.cpp" = "86965b783ea65fab3ded49a13dc3cc8ddba9c315"
+"Code/GraphMol/MolOps.cpp" = "e61b41dcf77e87010646a8723f1caeecc9613fe6"
 
 [module."rdoxide_python::rdmolops_core_match".sources]
-"Code/GraphMol/Wrap/MolOps.cpp" = "2dc7ae10c4ce7523938a4db10e31215cfe2162db"
+"Code/GraphMol/Wrap/MolOps.cpp" = "c4b9da860d34cd3a3c123c66ce0db62543c42f12"
 
 [module."rdoxide::graphmol::smiles_parse::canonicalize_stereo_groups".sources]
 "Code/GraphMol/SmilesParse/CanonicalizeStereoGroups.h" = "e5e8a898ec51eeaab731b642c50c147f939025a5"
 "Code/GraphMol/SmilesParse/CanonicalizeStereoGroups.cpp" = "670c24204a767bf11a14d0fd66d7092ee0d7539e"
 
 [module."rdoxide_python::rdmolops_canon_stereo_groups".sources]
-"Code/GraphMol/Wrap/MolOps.cpp" = "2dc7ae10c4ce7523938a4db10e31215cfe2162db"
+"Code/GraphMol/Wrap/MolOps.cpp" = "c4b9da860d34cd3a3c123c66ce0db62543c42f12"
 
 [module."rdoxide_python::rdmolops_recursive_queries".sources]
-"Code/GraphMol/Wrap/MolOps.cpp" = "2dc7ae10c4ce7523938a4db10e31215cfe2162db"
+"Code/GraphMol/Wrap/MolOps.cpp" = "c4b9da860d34cd3a3c123c66ce0db62543c42f12"
 
 [module."rdoxide::graphmol::file_parsers::tpl".sources]
 "Code/GraphMol/FileParsers/TplFileParser.cpp" = "5fe3eacc0e852734df633d6a15ee192d8641a8be"
@@ -1748,7 +1748,7 @@
 "Code/GraphMol/Wrap/rdmolfiles.cpp" = "829058d8e8a382c358d2464cee762f8cff04f75f"
 
 [module."rdoxide::graphmol::file_parsers::mol2".sources]
-"Code/GraphMol/FileParsers/Mol2FileParser.cpp" = "cd3131c8c6ad966f5ce0a777db141c091abbce4d"
+"Code/GraphMol/FileParsers/Mol2FileParser.cpp" = "04ec5b9a052c1267708a6d972c5d9785547b16cb"
 
 [module."rdoxide_python::rdmolfiles_mol2".sources]
 "Code/GraphMol/Wrap/rdmolfiles.cpp" = "829058d8e8a382c358d2464cee762f8cff04f75f"
@@ -1767,7 +1767,7 @@
 
 [module."rdoxide::graphmol::chem_reactions::enumerate".sources]
 "Code/GraphMol/ChemReactions/Enumerate/CartesianProduct.h" = "bd13c92bb5e3e5ab300b2cb59dda32e3fea3706e"
-"Code/GraphMol/ChemReactions/Enumerate/Enumerate.cpp" = "7647130b5fbdb4ac580c79c57b919ee14eb1cee2"
+"Code/GraphMol/ChemReactions/Enumerate/Enumerate.cpp" = "c4e4414a40d1407666ff121cc964f1e23dd1ea02"
 "Code/GraphMol/ChemReactions/Enumerate/Enumerate.h" = "28b0aab3b2ea4b6d556bfab9edb7094a2d0c8c88"
 "Code/GraphMol/ChemReactions/Enumerate/EnumerateBase.h" = "f0295fc16633bbfc9173c97b1e9e7aa0588a2823"
 "Code/GraphMol/ChemReactions/Enumerate/EnumerateTypes.h" = "5e8decc2317f0476ef5a6d1301e1db7b368ba680"
@@ -1789,7 +1789,7 @@
 "External/GA/ga/StringChromosome.cpp" = "232416f4432d78c763a25f0cd9dd22af40a4e059"
 "External/GA/ga/StringChromosome.h" = "212f5af55f766faa15339f2378115d73631bb556"
 "External/GA/ga/StringChromosomeBase.h" = "8348610340577d090af7b260aa124f3f7f1c3150"
-"External/GA/util/RandomUtil.cpp" = "b4a23ac1ca37c40a074aaa891a4e2a4a387ec12d"
+"External/GA/util/RandomUtil.cpp" = "beee2c3ff79abaf3879f5a5d1c6f39e9fe96687e"
 "External/GA/util/RandomUtil.h" = "e1482785a305b6e9b11d356ee8e039fd691c6aa9"
 
 # InChI Software v1.07.3 is external (UPSTREAM.toml [external.InChI]); the
@@ -1805,12 +1805,12 @@
 "External/INCHI-API/python/inchi.py" = "24fdb9e22a79b1ce8bc60af97d8d7ad190620cff"
 
 [module."rdoxide::graphmol::descriptors::dclv".sources]
-"Code/GraphMol/Descriptors/DCLV.cpp" = "221e9480b2ba88291dfb40ef015f0e41428b4bda"
+"Code/GraphMol/Descriptors/DCLV.cpp" = "6e2787dd6de9d6d92e4b6c5d47902f3fa06c1014"
 "Code/GraphMol/Descriptors/DCLV.h" = "e1bcd3726324bcb9299e1dde52afc5b835c6ddce"
 "Code/GraphMol/Descriptors/DCLV_dots.h" = "3389ce57d92f3b9a465437ce442fe542bdbd6e8a"
 
 [module."rdoxide_python::rdmoldescriptors_dclv".sources]
-"Code/GraphMol/Descriptors/Wrap/rdMolDescriptors.cpp" = "4d3c2e1d6315579af9f3bf02b1564224fe48b82e"
+"Code/GraphMol/Descriptors/Wrap/rdMolDescriptors.cpp" = "53db4e55f7114582c88473be4fb9ab07a797a453"
 
 [module."rdoxide::graphmol::file_parsers::property_lists".sources]
 "Code/GraphMol/FileParsers/FileParserUtils.h" = "d90299415251376de0854f1132d9517ea892724a"
@@ -1819,8 +1819,8 @@
 "Code/GraphMol/Wrap/rdmolfiles.cpp" = "829058d8e8a382c358d2464cee762f8cff04f75f"
 
 [module."rdoxide::graphmol::file_parsers::cdxml".sources]
-"Code/GraphMol/FileParsers/CDXMLParser.cpp" = "62c1595324e45c66cfc2936a73ed62040b5d6c98"
-"Code/GraphMol/FileParsers/CDXMLParser.h" = "a0d87ba90a133951b3b99e5bcc8e6e6963aa469e"
+"Code/GraphMol/FileParsers/CDXMLParser.cpp" = "a45f5e72f53ed8965d88ebf4f51cde83dccf7422"
+"Code/GraphMol/FileParsers/CDXMLParser.h" = "613dbea78abae5bdb251909a83701667ed6cf92a"
 
 [module."rdoxide::graphmol::chem_reactions::cdxml".sources]
 "Code/GraphMol/ChemReactions/CDXMLParser.cpp" = "47d19d71357aa3b568ff3fc7bc48e1bd10601443"

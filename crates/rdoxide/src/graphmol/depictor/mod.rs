@@ -1,6 +1,6 @@
 //! 2D coordinate generation (`RDDepict::compute2DCoords`).
 //!
-//! Ported from RDKit `Code/GraphMol/Depictor/RDDepictor.cpp` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/Depictor/RDDepictor.cpp` (2026.09.3).
 //! The RDKit depictor is used (not CoordGen); random flip sampling is not
 //! ported yet.
 //!

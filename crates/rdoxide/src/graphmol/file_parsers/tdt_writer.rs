@@ -1,7 +1,7 @@
 //! Daylight TDT text (`RDKit::TDTWriter`): a `$SMI<...>` record per molecule
 //! with optional name, coordinates and property records.
 //!
-//! Ported from RDKit `Code/GraphMol/FileParsers/TDTWriter.cpp` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/FileParsers/TDTWriter.cpp` (2026.09.3).
 //! This type only produces text; the output sinks (files, Python file
 //! objects) live in the bindings.
 //!

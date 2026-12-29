@@ -1,6 +1,6 @@
 //! Bond perception from 3D coordinates ("connect the dots").
 //!
-//! Ported from RDKit `Code/GraphMol/FileParsers/ProximityBonds.{h,cpp}` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/FileParsers/ProximityBonds.{h,cpp}` (2026.09.3).
 //!
 //! Copyright (C) 2013 Greg Landrum and other RDKit contributors (originally by
 //! Roger Sayle). Licensed under the BSD 3-Clause license (see

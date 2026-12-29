@@ -2,7 +2,7 @@
 //! (`MolOps::getDistanceMat`, `getAdjacencyMatrix`, `get3DDistanceMat`,
 //! `getShortestPath`).
 //!
-//! Ported from RDKit `Code/GraphMol/Matrices.cpp` (2026.09.1). With unit
+//! Ported from RDKit `Code/GraphMol/Matrices.cpp` (2026.09.3). With unit
 //! bond weights, upstream's Floyd-Warshall gives the breadth-first-search
 //! distances computed here (unreachable pairs stay at 1e8).
 //!

@@ -1,6 +1,6 @@
 //! Stereochemistry checks, atom clashes and cis/trans perception.
 //!
-//! Ported from RDKit `Code/GraphMol/StructChecker/Stereo.cpp` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/StructChecker/Stereo.cpp` (2026.09.3).
 //! Upstream reports problems on `std::cerr`, which the `eprintln!`s keep.
 //!
 //! Copyright (c) 2016, Novartis Institutes for BioMedical Research Inc.

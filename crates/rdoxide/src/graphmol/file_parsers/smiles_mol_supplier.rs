@@ -2,7 +2,7 @@
 //! text file with one SMILES per line.
 //!
 //! Ported from RDKit `Code/GraphMol/FileParsers/SmilesMolSupplier.cpp`
-//! (2026.09.1). The input is held in memory and positions are byte offsets
+//! (2026.09.3). The input is held in memory and positions are byte offsets
 //! into it, with `std::istream`'s eof/fail state tracked by [`LineStream`]
 //! so that the stream-position bookkeeping matches upstream line by line.
 //!

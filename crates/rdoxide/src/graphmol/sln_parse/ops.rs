@@ -1,6 +1,6 @@
 //! The molecule building operations of the SLN parser.
 //!
-//! Ported from RDKit `Code/GraphMol/SLNParse/SLNParseOps.h` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/SLNParse/SLNParseOps.h` (2026.09.3).
 //! Upstream keeps the ring-closure bookmarks and the partial bonds of the
 //! molecules being built in their atom/bond bookmarks; here they live in
 //! [`SlnMol`].

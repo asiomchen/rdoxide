@@ -1,6 +1,6 @@
 //! Atropisomer perception (`RDKit::Atropisomers`).
 //!
-//! Ported from RDKit `Code/GraphMol/Atropisomers.cpp` (2026.09.1). Only the
+//! Ported from RDKit `Code/GraphMol/Atropisomers.cpp` (2026.09.3). Only the
 //! detection half is ported; wedging from atropisomers comes with the
 //! MolBlock writer.
 //!

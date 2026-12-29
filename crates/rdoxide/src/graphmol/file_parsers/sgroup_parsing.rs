@@ -2,7 +2,7 @@
 //! V3000 `BEGIN SGROUP` block.
 //!
 //! Ported from RDKit `Code/GraphMol/FileParsers/MolSGroupParsing.{h,cpp}`
-//! (2026.09.1) and the SGroup post-processing of `MolFileParser.cpp`.
+//! (2026.09.3) and the SGroup post-processing of `MolFileParser.cpp`.
 //!
 //! Copyright (C) 2002-2018 Greg Landrum and T5 Informatics GmbH.
 //! Licensed under the BSD 3-Clause license (see LICENSES/RDKit-BSD-3-Clause.txt).

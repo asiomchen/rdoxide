@@ -1,7 +1,7 @@
 //! BioCAD TPL file parser and writer.
 //!
 //! Ported from RDKit `Code/GraphMol/FileParsers/{TplFileParser,TplFileWriter}.cpp`
-//! (2026.09.1).
+//! (2026.09.3).
 //!
 //! Copyright (C) 2007-2024 Greg Landrum
 //! Licensed under the BSD 3-Clause license (see LICENSES/RDKit-BSD-3-Clause.txt).

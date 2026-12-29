@@ -1,6 +1,6 @@
 //! Bit-vector comparisons and similarity metrics (`BitOps`).
 //!
-//! Ported from RDKit `Code/DataStructs/BitOps.{h,cpp}` (2026.09.1).
+//! Ported from RDKit `Code/DataStructs/BitOps.{h,cpp}` (2026.09.3).
 //! Arithmetic follows the reference builds (see [`crate::rdgeneral::fp`]).
 //!
 //! Copyright (C) 2003-2025 Greg Landrum and other RDKit contributors.

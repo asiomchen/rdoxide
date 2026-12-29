@@ -2,7 +2,7 @@
 //! (`RDDepict::EmbeddedAtom`, `RDDepict::EmbeddedFrag`).
 //!
 //! Ported from RDKit `Code/GraphMol/Depictor/EmbeddedFrag.{h,cpp}`
-//! (2026.09.1). Random flip sampling is not
+//! (2026.09.3). Random flip sampling is not
 //! ported yet. Upstream's `std::map::operator[]` default-inserts missing
 //! atoms; [`EmbeddedFrag::ea`] reproduces that where upstream relies on it.
 //!

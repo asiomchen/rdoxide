@@ -1,6 +1,6 @@
 //! SLN attributes of atoms, bonds and molecules.
 //!
-//! Ported from RDKit `Code/GraphMol/SLNParse/SLNAttribs.{h,cpp}` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/SLNParse/SLNAttribs.{h,cpp}` (2026.09.3).
 //!
 //! Copyright (c) 2008, Novartis Institutes for BioMedical Research Inc.
 //! Licensed under the BSD 3-Clause license (see LICENSES/RDKit-BSD-3-Clause.txt).

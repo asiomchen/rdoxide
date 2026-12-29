@@ -2,7 +2,7 @@
 //! file, whose records start with a `$SMI<...>` line and end with `|`.
 //!
 //! Ported from RDKit `Code/GraphMol/FileParsers/TDTMolSupplier.cpp`
-//! (2026.09.1). Like the SMILES supplier the input is held in memory with
+//! (2026.09.3). Like the SMILES supplier the input is held in memory with
 //! `std::istream`'s eof/fail state tracked by [`LineStream`], so that the
 //! stream-position bookkeeping matches upstream line by line.
 //!

@@ -1,6 +1,6 @@
 //! MinHash fingerprints (MHFP) and the SECFP binary fingerprint.
 //!
-//! Ported from RDKit `Code/GraphMol/Fingerprints/MHFP.{h,cpp}` (2026.09.1);
+//! Ported from RDKit `Code/GraphMol/Fingerprints/MHFP.{h,cpp}` (2026.09.3);
 //! the method is described in Probst and Reymond, J. Cheminform. 2018, 10, 66.
 //!
 //! Copyright (C) 2019 Daniel Probst and other RDKit contributors.

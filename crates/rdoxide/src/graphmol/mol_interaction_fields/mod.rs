@@ -2,7 +2,7 @@
 //! dependent dielectric Coulomb, van der Waals (MMFF and UFF probes),
 //! evaluated on a uniform grid around a molecule.
 //!
-//! Ported from RDKit `Code/GraphMol/MolInteractionFields` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/MolInteractionFields` (2026.09.3).
 //! Note that, as upstream says, this functionality is experimental.
 //!
 //! Copyright (c) 2014-2024, Novartis Institutes for BioMedical Research and

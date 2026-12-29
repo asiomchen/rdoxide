@@ -1,7 +1,7 @@
 //! Reaction enumeration: strategies for walking through the combinations of
 //! building blocks, and the `EnumerateLibrary` engine built on them.
 //!
-//! Ported from RDKit `Code/GraphMol/ChemReactions/Enumerate/` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/ChemReactions/Enumerate/` (2026.09.3).
 //! Serialization through boost archives is not provided, which corresponds to
 //! an RDKit built without `RDK_USE_BOOST_SERIALIZATION`.
 //!

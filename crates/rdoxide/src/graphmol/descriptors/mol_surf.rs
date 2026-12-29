@@ -414,7 +414,7 @@ pub fn calc_tpsa(mol: &mut ROMol, force: bool, include_s_and_p: bool) -> Result<
 /// `assignContribsToBins`: adds each contribution to the bin its property
 /// value falls in. The bin is found with the same halving search as
 /// `std::upper_bound`, so unsorted user bins behave like upstream too.
-fn assign_contribs_to_bins(
+pub(super) fn assign_contribs_to_bins(
     contribs: &[f64],
     bin_prop: &[f64],
     bins: &[f64],

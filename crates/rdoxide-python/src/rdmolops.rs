@@ -279,6 +279,10 @@ pub fn init(m: &Bound<'_, PyModule>) -> PyResult<()> {
         "__doc__",
         "Module containing RDKit functionality for manipulating molecules.",
     )?;
+    m.add(
+        "MAX_SYMMETRIZED_RINGS",
+        rdoxide::graphmol::find_rings::MAX_SYMMETRIZED_RINGS,
+    )?;
     crate::enums::add_enum(
         m,
         "SymmetrizeSSSRAlgorithm",

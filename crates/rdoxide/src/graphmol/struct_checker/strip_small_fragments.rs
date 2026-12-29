@@ -1,7 +1,7 @@
 //! Removal of the minor fragments of a molecule.
 //!
 //! Ported from RDKit `Code/GraphMol/StructChecker/StripSmallFragments.cpp`
-//! (2026.09.1).
+//! (2026.09.3).
 //!
 //! Copyright (c) 2016, Novartis Institutes for BioMedical Research Inc.
 //! Licensed under the BSD 3-Clause license (see LICENSES/RDKit-BSD-3-Clause.txt).

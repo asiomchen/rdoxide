@@ -1,6 +1,6 @@
 //! Matched molecular pair fragmentation (Hussain and Rea).
 //!
-//! Ported from RDKit `Code/GraphMol/MMPA/MMPA.{h,cpp}` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/MMPA/MMPA.{h,cpp}` (2026.09.3).
 //!
 //! Copyright (C) 2015 Novartis Institutes for BioMedical Research Inc.
 //! Licensed under the BSD 3-Clause license (see LICENSES/RDKit-BSD-3-Clause.txt).

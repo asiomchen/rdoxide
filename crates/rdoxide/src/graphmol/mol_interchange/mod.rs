@@ -1,7 +1,7 @@
 //! The CommonChem / RDKit JSON molecule interchange format (`MolJSON`).
 //!
 //! Ported from RDKit `Code/GraphMol/MolInterchange/{MolInterchange.h,
-//! details.h,Parser.cpp,Writer.cpp}` (2026.09.1). Note that, as upstream says,
+//! details.h,Parser.cpp,Writer.cpp}` (2026.09.3). Note that, as upstream says,
 //! the format and API should be considered beta.
 //!
 //! Copyright (C) 2018-2022 Greg Landrum and other RDKit contributors.

@@ -1,9 +1,9 @@
 # The RDKit release rdoxide is ported from. tools/sync_upstream.py reads this.
 [rdkit]
 repository = "https://github.com/rdkit/rdkit.git"
-version = "2026.09.1"
-tag = "Release_2026_09_1"
-commit = "fece8caa860bdf6c9c82bdb9253f22a0cf87150c"
+version = "2026.09.3"
+tag = "Release_2026_09_3"
+commit = "2b54009e0b381fa12447402412dd0701d16f8138"
 
 # Third-party sources RDKit downloads at build time (see the External/
 # CMakeLists in the upstream checkout). Fetched by `sync_upstream.py fetch`

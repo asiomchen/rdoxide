@@ -1,7 +1,7 @@
 //! Molecules from Maestro files.
 //!
 //! Ported from RDKit `Code/GraphMol/FileParsers/MaeMolSupplier.cpp` and
-//! `MaestroProperties.h` (2026.09.1); the reader is [`super::mae_reader`].
+//! `MaestroProperties.h` (2026.09.3); the reader is [`super::mae_reader`].
 //!
 //! Copyright (C) 2018 Pat Lorton and other RDKit contributors.
 //! Licensed under the BSD 3-Clause license (see LICENSES/RDKit-BSD-3-Clause.txt).

@@ -2,7 +2,7 @@
 //! property serialization from `RDGeneral/StreamOps.h`.
 //!
 //! Ported from RDKit `Code/GraphMol/MolPickler.{h,cpp}` and
-//! `Code/RDGeneral/StreamOps.h` (2026.09.1). Pickles written by RDKit can be
+//! `Code/RDGeneral/StreamOps.h` (2026.09.3). Pickles written by RDKit can be
 //! read here and vice versa. Not ported yet: the version-1 format and custom (ExplicitBitVect) property handlers.
 //!
 //! Copyright (C) 2001-2025 Greg Landrum and other RDKit contributors.

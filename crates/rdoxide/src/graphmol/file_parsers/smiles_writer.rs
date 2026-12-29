@@ -1,7 +1,7 @@
 //! SMILES text files (`RDKit::SmilesWriter`): one molecule per line with an
 //! optional header, name column and property columns.
 //!
-//! Ported from RDKit `Code/GraphMol/FileParsers/SmilesWriter.cpp` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/FileParsers/SmilesWriter.cpp` (2026.09.3).
 //! This type only produces text; the output sinks (files, Python file
 //! objects) live in the bindings.
 //!

@@ -1,7 +1,7 @@
 //! MDL Mol block reader (`MolFromMolBlock`, `MolFromMolDataStream`).
 //!
 //! Ported from RDKit `Code/GraphMol/FileParsers/MolFileParser.cpp`
-//! (2026.09.1). V2000 CTABs (SGroups included, see `sgroup_parsing`) and
+//! (2026.09.3). V2000 CTABs (SGroups included, see `sgroup_parsing`) and
 //! V3000 blocks are ported; a few rarely used property lines
 //! (MRV/APO/LIN) are reported as parse errors until they are ported.
 //!

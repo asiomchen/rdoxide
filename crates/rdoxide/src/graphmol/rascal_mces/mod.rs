@@ -1,7 +1,7 @@
 //! RASCAL maximum common edge substructure (MCES) and the clustering built
 //! on it.
 //!
-//! Ported from RDKit `Code/GraphMol/RascalMCES` (2026.09.1), which implements
+//! Ported from RDKit `Code/GraphMol/RascalMCES` (2026.09.3), which implements
 //! Raymond, Gardiner & Willett, "RASCAL: Calculation of Graph Similarity using
 //! Maximum Common Edge Subgraphs", Comput. J. 45, 631 (2002).
 //!

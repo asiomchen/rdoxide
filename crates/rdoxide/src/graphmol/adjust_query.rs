@@ -2,7 +2,7 @@
 //! substructure query (degree and ring queries, generic atoms and bonds,
 //! MDL five-ring aromaticity, ...).
 //!
-//! Ported from RDKit `Code/GraphMol/AdjustQuery.cpp` (2026.09.1), including
+//! Ported from RDKit `Code/GraphMol/AdjustQuery.cpp` (2026.09.3), including
 //! the JSON parameter format (`parseAdjustQueryParametersFromJSON`).
 //!
 //! Copyright (C) 2015-2020 Greg Landrum and other RDKit contributors.

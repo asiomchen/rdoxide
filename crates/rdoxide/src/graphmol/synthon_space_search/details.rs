@@ -722,18 +722,11 @@ pub fn count_chiral_atoms(mol: &mut ROMol) -> Result<(u32, u32)> {
     Ok((num, exc))
 }
 
-/// `sortAndUniquifyToTry`: uniquify on hit name, keeping the order of the
-/// same name from different hitsets.
-pub fn sort_and_uniquify_to_try(to_try: &mut Vec<(&SynthonSpaceHitSet<'_>, Vec<usize>)>) {
-    let mut tmp: Vec<(usize, String)> = to_try
-        .iter()
-        .enumerate()
-        .map(|(i, (hs, nums))| (i, build_product_name_hs(hs, nums)))
-        .collect();
-    tmp.sort_by(|a, b| a.1.cmp(&b.1));
-    tmp.dedup_by(|b, a| a.1 == b.1);
-    let new_to_try = tmp.iter().map(|(i, _)| to_try[*i].clone()).collect();
-    *to_try = new_to_try;
+/// `uniquifyToTry`: keep the first possible hit of each product name and
+/// discard the later duplicates, in the input order.
+pub fn uniquify_to_try(to_try: &mut Vec<(&SynthonSpaceHitSet<'_>, Vec<usize>)>) {
+    let mut seen = std::collections::HashSet::new();
+    to_try.retain(|(hs, nums)| seen.insert(build_product_name_hs(hs, nums)));
 }
 
 /// `Stepper`: steps through all combinations of lists of different sizes,

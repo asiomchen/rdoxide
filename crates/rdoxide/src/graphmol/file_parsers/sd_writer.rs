@@ -1,6 +1,6 @@
 //! SD file text (`RDKit::SDWriter::getText`, `_MolToSDStream`).
 //!
-//! Ported from RDKit `Code/GraphMol/FileParsers/SDWriter.cpp` (2026.09.1).
+//! Ported from RDKit `Code/GraphMol/FileParsers/SDWriter.cpp` (2026.09.3).
 //! The output sinks (files, Python file objects) live in the bindings.
 //!
 //! Copyright (C) 2003-2025 Greg Landrum and other RDKit contributors.

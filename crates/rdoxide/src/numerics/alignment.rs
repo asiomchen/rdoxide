@@ -1,6 +1,6 @@
 //! Least-squares alignment of two point sets (quaternion method).
 //!
-//! Ported from RDKit `Code/Numerics/Alignment/AlignPoints.cpp` (2026.09.1).
+//! Ported from RDKit `Code/Numerics/Alignment/AlignPoints.cpp` (2026.09.3).
 //! The 4x4 eigenproblem is solved with the Jacobi routine of the
 //! `quatfit.c` program by David J. Heisterberg (Ohio Supercomputer Center,
 //! 1990), as upstream does.

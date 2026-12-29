@@ -76,6 +76,7 @@ mod rdmoldescriptors_dclv;
 mod rdmoldescriptors_molsurf;
 mod rdmoldescriptors_profiles;
 mod rdmoldescriptors_property;
+mod rdmoldescriptors_pyports;
 mod rdmoldescriptors_props;
 mod rdmoldescriptors_usr;
 mod rdmoldraw2d;
