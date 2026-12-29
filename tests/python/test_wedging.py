@@ -1,4 +1,4 @@
-"""Bond wedging helpers (expectations from RDKit 2026.09.1)."""
+"""Bond wedging helpers (expectations from RDKit 2026.09.3)."""
 
 import json
 import os
@@ -33,7 +33,7 @@ def depicted(smiles):
         ("C[C@H](F)Cl", [(1, 0, "BEGINWEDGE")]),
         ("N[C@@H](C)C(=O)O", [(1, 2, "BEGINDASH")]),
         ("C[C@H]1CC[C@@H](C)CC1", [(1, 0, "BEGINDASH"), (4, 5, "BEGINDASH")]),
-        ("C[C@@]12CC[C@H](C1)C2", [(1, 0, "BEGINWEDGE"), (4, 3, "BEGINWEDGE")]),
+        ("C[C@@]12CC[C@H](C1)C2", [(1, 0, "BEGINWEDGE"), (4, 6, "BEGINDASH")]),
         ("C1CC[C@@H]2CCCC[C@H]2C1", [(3, 2, "BEGINWEDGE"), (8, 7, "BEGINDASH")]),
     ],
 )
