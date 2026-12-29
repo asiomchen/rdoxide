@@ -118,7 +118,7 @@ fn is_parity_swapped(
             return Err(RDKitError::invariant("bad number of neighbors"));
         }
     }
-    Ok(count_swaps_to_interconvert(&reference, probe)? % 2 == 1)
+    Ok(count_swaps_to_interconvert(&reference, &probe)? % 2 == 1)
 }
 
 /// `getRingPatternsParityRelations`: the pairs of atoms, lowest index first,
