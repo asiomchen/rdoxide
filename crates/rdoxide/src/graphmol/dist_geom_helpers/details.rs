@@ -19,10 +19,6 @@ pub enum TorsionType {
 pub enum Type14 {
     InChain,
     InRing,
-    TwoInSameRing,
-    TwoInDiffRing,
-    ShareRingBond,
-    MacrocycleTwoInSameRing,
     MacrocycleAllInSameRing,
 }
 
@@ -75,7 +71,6 @@ pub struct Path14Configuration {
     pub aid3: u32,
     pub aid4: u32,
     pub value: TorsionValue,
-    pub type14: Type14,
     pub r_size: usize,
 }
 
@@ -87,7 +82,8 @@ impl Path14Configuration {
             TorsionType::Flexible => ring_torsion(self.r_size).into(),
             TorsionType::CisTrans => TorsionValues::new(&[0.0, PI]).into(),
             TorsionType::Custom => {
-                TorsionValues::new(&[self.value.value.expect("custom torsion value")]).into()
+                let value = self.value.value.expect("custom torsion value");
+                TorsionValues::new(&[value, -value]).into()
             }
         }
     }

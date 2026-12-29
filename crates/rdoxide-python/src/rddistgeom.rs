@@ -6,7 +6,7 @@ use std::sync::Arc;
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::{PyDict, PyList, PyTuple};
-use rdoxide::distgeom::{BoundsMatrix, triangle_smooth_bounds};
+use rdoxide::distgeom::{BoundsMatrix, ChiralSet, triangle_smooth_bounds};
 use rdoxide::graphmol::dist_geom_helpers::{
     CoordMap, EmbedFF, EmbedParameters, InitialEmbeddingMode, TopolBoundsOptions,
     TopolBoundsOutput, embed_molecule, embed_multiple_confs, embed_parameters_to_json,
@@ -22,6 +22,64 @@ use crate::geometry::PyPoint3D;
 use crate::mol::PyMol;
 use crate::pyconv::{float64_array, float64_values};
 use crate::rdmolfiles_write::Args;
+
+/// Captures a set of atoms defining a chiral volume in a molecule.
+/// The chiral volume is calculated using points 1-4.
+/// Point 0 is considered to be the centroid; if the chiral set does not have a
+/// centroid, set it to the same value as idx4.
+#[pyclass(
+    name = "ChiralSet",
+    module = "rdoxide.Chem.rdDistGeom",
+    skip_from_py_object
+)]
+#[derive(Debug, Clone)]
+pub struct PyChiralSet {
+    set: ChiralSet,
+}
+
+macro_rules! chiral_set_props {
+    ($( ($py:ident, $get:ident, $set:ident, $field:ident, $ty:ty) ),* $(,)?) => {
+        #[pymethods]
+        #[allow(non_snake_case)]
+        impl PyChiralSet {
+            #[new]
+            fn new(
+                pid0: usize,
+                pid1: usize,
+                pid2: usize,
+                pid3: usize,
+                pid4: usize,
+                lower_vol_bound: f64,
+                upper_vol_bound: f64,
+            ) -> PyResult<Self> {
+                let ids = [pid0, pid1, pid2, pid3, pid4];
+                let set = ChiralSet::new(ids, lower_vol_bound, upper_vol_bound, 0).py()?;
+                Ok(PyChiralSet { set })
+            }
+            $(
+                #[getter($py)]
+                fn $get(&self) -> $ty {
+                    self.set.$field
+                }
+                #[setter($py)]
+                fn $set(&mut self, value: $ty) {
+                    self.set.$field = value;
+                }
+            )*
+        }
+    };
+}
+
+chiral_set_props!(
+    (idx0, get_idx0, set_idx0, idx0, usize),
+    (idx1, get_idx1, set_idx1, idx1, usize),
+    (idx2, get_idx2, set_idx2, idx2, usize),
+    (idx3, get_idx3, set_idx3, idx3, usize),
+    (idx4, get_idx4, set_idx4, idx4, usize),
+    (volumeLowerBound, get_lower, set_lower, volume_lower_bound, f64),
+    (volumeUpperBound, get_upper, set_upper, volume_upper_bound, f64),
+    (structureFlags, get_flags, set_flags, structure_flags, u64),
+);
 
 /// Parameters controlling embedding
 #[pyclass(
@@ -263,6 +321,13 @@ simple_props!(
         only_initial_embedding,
         bool
     ),
+    (
+        optimizeConfWithId,
+        get_optimize_conf_with_id,
+        set_optimize_conf_with_id,
+        optimize_conf_with_id,
+        Option<u32>
+    ),
 );
 
 fn coord_map_from(dict: &Bound<'_, PyDict>) -> PyResult<CoordMap> {
@@ -368,6 +433,16 @@ impl PyEmbedParameters {
     #[pyo3(name = "SetCoordMap")]
     fn set_coord_map(&mut self, cmap: &Bound<'_, PyDict>) -> PyResult<()> {
         self.params.coord_map = Some(coord_map_from(cmap)?);
+        Ok(())
+    }
+
+    /// sets the additional chiral sets to be used
+    #[pyo3(name = "SetAdditionalChiralSets")]
+    fn set_additional_chiral_sets(&mut self, chiral_sets: &Bound<'_, PyList>) -> PyResult<()> {
+        self.params.additional_chiral_sets = chiral_sets
+            .iter()
+            .map(|s| Ok(s.extract::<PyRef<'_, PyChiralSet>>()?.set.clone()))
+            .collect::<PyResult<_>>()?;
         Ok(())
     }
 
@@ -900,6 +975,7 @@ pub fn init(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?;
     add_enum_exported(m, "EmbedFF", &[("UFF", 0), ("MMFF", 1)], None)?;
     m.add_class::<PyEmbedParameters>()?;
+    m.add_class::<PyChiralSet>()?;
     for f in [
         wrap_pyfunction!(py_embed_molecule, m)?,
         wrap_pyfunction!(py_embed_multiple_confs, m)?,

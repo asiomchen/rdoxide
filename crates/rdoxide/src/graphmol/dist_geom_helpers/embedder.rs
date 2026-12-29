@@ -7,6 +7,7 @@
 //! counters are collected in thread-safe counters and copied to the
 //! parameters at the end.
 
+use std::collections::BTreeSet;
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
@@ -114,6 +115,18 @@ fn fixed_points_from(params: &EmbedParameters) -> Vec<usize> {
     }
 }
 
+/// Moves the atoms of the coordinate map to their fixed positions.
+fn apply_coord_map(positions: &mut [f64], dim: usize, params: &EmbedParameters) {
+    if let (true, Some(map)) = (params.use_random_coords, &params.coord_map) {
+        for (&idx, p) in map {
+            let chunk = &mut positions[dim * idx as usize..dim * (idx as usize + 1)];
+            chunk[..3].copy_from_slice(&[p.x, p.y, p.z]);
+            // zero out any higher dimensional components
+            chunk[3..].fill(0.0);
+        }
+    }
+}
+
 /// Distance matrix (and random) coordinates for a start of the embedding.
 fn generate_initial_coords(
     positions: &mut [f64],
@@ -123,6 +136,11 @@ fn generate_initial_coords(
     rng: &mut MinStdRand,
 ) -> Result<bool> {
     let dim = eargs.dim();
+    if params.optimize_conf_with_id.is_some() {
+        // `setInitialCoords`: start from the conformer
+        apply_coord_map(positions, dim, params);
+        return Ok(true);
+    }
     match params.initial_embedding_mode {
         InitialEmbeddingMode::DgEmbedding => {
             pick_random_dist_mat(&eargs.mmat, dist_mat, rng)?;
@@ -164,14 +182,7 @@ fn generate_initial_coords(
                 -params.box_size_mult
             };
             let got = compute_random_coords(positions, box_size, rng)?;
-            if let (true, Some(map)) = (params.use_random_coords, &params.coord_map) {
-                for (&idx, p) in map {
-                    let chunk = &mut positions[dim * idx as usize..dim * (idx as usize + 1)];
-                    chunk[..3].copy_from_slice(&[p.x, p.y, p.z]);
-                    // zero out any higher dimensional components
-                    chunk[3..].fill(0.0);
-                }
-            }
+            apply_coord_map(positions, dim, params);
             Ok(got)
         }
     }
@@ -358,9 +369,6 @@ fn minimize_all_in_one(
 
 /// The checks of the K terms (linear-angle constraints and inversions) on the
 /// embedded 3D coordinates.
-///
-/// (Upstream also compares the total energy with the number of centers before
-/// anything is summed, which can never fail; that comparison is left out.)
 fn check_k_terms(positions: &[f64], eargs: &EmbedArgs) -> Result<bool> {
     let dim = eargs.dim();
     let mut positions3d = Vec::with_capacity(positions.len() / dim * 3);
@@ -373,7 +381,13 @@ fn check_k_terms(positions: &[f64], eargs: &EmbedArgs) -> Result<bool> {
         &eargs.details.improper_atoms,
         &eargs.details.angles,
     )?;
-    Ok(!angle_energies.iter().any(|&e| e > 0.05) && !inversion_energies.iter().any(|&e| e > 5.0))
+    let planarity_tolerance = 0.7;
+    let n_centers = eargs.details.angles.iter().filter(|a| a[3] != 0).count()
+        + eargs.details.improper_atoms.len();
+    let total: f64 = angle_energies.iter().chain(&inversion_energies).sum();
+    Ok(!angle_energies.iter().any(|&e| e > 0.05)
+        && !inversion_energies.iter().any(|&e| e > 5.0)
+        && total <= n_centers as f64 * planarity_tolerance)
 }
 
 /// Double bonds with stereo have their substituents on the right side.
@@ -395,7 +409,7 @@ fn double_bond_stereo_checks(positions: &[f64], eargs: &EmbedArgs, failures: &Fa
 
 /// The "distance matrix" chirality test.
 fn dist_matrix_chirality_test(positions: &[f64], eargs: &EmbedArgs, failures: &Failures) -> bool {
-    let mut atoms = std::collections::BTreeSet::new();
+    let mut atoms = BTreeSet::new();
     for set in &eargs.chiral_centers {
         if set.idx0 != set.idx4 {
             atoms.extend([set.idx0, set.idx1, set.idx2, set.idx3, set.idx4]);
@@ -519,10 +533,11 @@ fn embed_points(positions: &mut [f64], ctx: &EmbedContext<'_>, seed: i32) -> Res
             got_coords =
                 minimize_fourth_dimension(positions, eargs, params, basin_thresh, end_time)?;
             if !got_coords {
-                if timed_out(end_time) {
-                    failures.record(EmbedFailureCause::ExceededTimeout);
-                }
-                failures.record(EmbedFailureCause::MinimizeFourthDimension);
+                failures.record(if timed_out(end_time) {
+                    EmbedFailureCause::ExceededTimeout
+                } else {
+                    EmbedFailureCause::MinimizeFourthDimension
+                });
             }
         }
 
@@ -704,12 +719,18 @@ fn embed_helper(
     params: &EmbedParameters,
     basin_thresh: f64,
     confs_ok: &[bool],
+    start: Option<&Conformer>,
     end_time: Option<Instant>,
     failures: &Failures,
 ) -> Result<Vec<(usize, Option<Vec<f64>>)>> {
     let dim = eargs.dim();
     let n = eargs.mmat.num_rows();
     let mut positions = vec![0.0; n * dim];
+    if let Some(conf) = start {
+        for (chunk, p) in positions.chunks_exact_mut(dim).zip(conf.positions()) {
+            chunk[..3].copy_from_slice(&[p.x, p.y, p.z]);
+        }
+    }
     let ctx = EmbedContext {
         eargs,
         params,
@@ -823,6 +844,27 @@ fn is_conf_far_from_rest(
     Ok(true)
 }
 
+/// Adds the chiral sets of the user, which have to be new and in range.
+fn add_chiral_sets(sets: &mut Vec<ChiralSet>, extra: &[ChiralSet], n_atoms: usize) -> Result<()> {
+    let key = |s: &ChiralSet| (s.idx0, BTreeSet::from([s.idx1, s.idx2, s.idx3, s.idx4]));
+    let mut present: BTreeSet<_> = sets.iter().map(key).collect();
+    for set in extra {
+        if set.ids().iter().any(|&i| i >= n_atoms) {
+            return Err(RDKitError::Value(
+                "additionalChiralSets contains indices that are out of bounds for the molecule."
+                    .into(),
+            ));
+        }
+        if !present.insert(key(set)) {
+            return Err(RDKitError::Value(
+                "additionalChiralSets contains a duplicate of an existing chiral set.".into(),
+            ));
+        }
+    }
+    sets.extend_from_slice(extra);
+    Ok(())
+}
+
 /// What [`embed_multiple_confs`] does for the fragments, apart from setting
 /// up the result and the failure counters.
 fn embed_fragments(
@@ -851,13 +893,18 @@ fn embed_fragments(
     }
 
     // initialize the conformers to create
-    if params.clear_confs {
-        res.clear();
-        mol.clear_conformers();
-    }
     let n_total = mol.num_atoms() as usize;
-    let mut confs: Vec<Conformer> = (0..num_confs).map(|_| Conformer::new(n_total)).collect();
-    let mut confs_ok = vec![true; num_confs as usize];
+    let mut confs: Vec<Conformer> = if let Some(id) = params.optimize_conf_with_id {
+        vec![mol.conformer(id as i32)?.clone()]
+    } else {
+        if params.clear_confs {
+            res.clear();
+            mol.clear_conformers();
+        }
+        (0..num_confs).map(|_| Conformer::new(n_total)).collect()
+    };
+    let start = params.optimize_conf_with_id.map(|_| confs[0].clone());
+    let mut confs_ok = vec![true; confs.len()];
 
     let (frag_pieces, frag_mapping): (Vec<ROMol>, Vec<i32>) = if params.embed_fragments_separately {
         let (pieces, _) = get_mol_frags_as_mols(mol, true, false)?;
@@ -871,6 +918,23 @@ fn embed_fragments(
             "Constrained conformer generation (via the coordMap argument) does not work with molecules that have multiple fragments."
         );
         coord_map = None;
+    }
+    if params.optimize_conf_with_id.is_some() {
+        if frag_pieces.len() > 1 {
+            rd_log_warning!(
+                "Seeded conformer generation (via the optimizeConfWithId argument) does not work with molecules that have multiple fragments. Aborting."
+            );
+            res.push(-1);
+            return Ok(());
+        }
+        // the coordinate map only works with random coordinates
+        if coord_map.is_some() {
+            rd_log_warning!(
+                "optimizeConfWithId and coordMap are provided, initialEmbeddingMode is overwritten to RANDOM_COORDINATE_EMBEDDING"
+            );
+            params.use_random_coords = true;
+            params.initial_embedding_mode = InitialEmbeddingMode::RandomCoordinateEmbedding;
+        }
     }
     let mut constrained_atoms = vec![false; n_total];
     if let Some(map) = &coord_map {
@@ -893,6 +957,13 @@ fn embed_fragments(
             "Conformer generation using a user-provided boundsMat does not work with molecules that have multiple fragments. The boundsMat will be ignored."
         );
         coord_map = None; // FIXME (upstream): this should reset the bounds matrix
+    }
+
+    let single_fragment = frag_pieces.len() == 1;
+    if !single_fragment && !params.additional_chiral_sets.is_empty() {
+        rd_log_warning!(
+            "Conformer generation using a user-provided chiral sets does not work with molecules that have multiple fragments. The chiral sets will be ignored."
+        );
     }
 
     // embed the fragments one by one
@@ -961,7 +1032,11 @@ fn embed_fragments(
 
         // all the chiral centers
         assign_stereochemistry(&mut piece, false, false, false)?;
-        let (chiral_centers, tetrahedral_carbons) = find_chiral_sets(&piece, coord_map.as_ref())?;
+        let (mut chiral_centers, tetrahedral_carbons) =
+            find_chiral_sets(&piece, coord_map.as_ref())?;
+        if single_fragment {
+            add_chiral_sets(&mut chiral_centers, &params.additional_chiral_sets, n_atoms)?;
+        }
 
         let mut zmat = ZMatrix::new(n_atoms);
         if let Some(coords) = details.internal_coords.as_deref() {
@@ -1002,7 +1077,11 @@ fn embed_fragments(
             params.basin_thresh = 1e8;
         }
 
-        let num_threads = num_threads_to_use(params.thread_target());
+        let num_threads = if start.is_some() {
+            1
+        } else {
+            num_threads_to_use(params.thread_target())
+        };
         let thread_ids: Vec<usize> = (0..num_threads).collect();
         let snapshot = confs_ok.clone();
         let params_ref: &EmbedParameters = params;
@@ -1014,6 +1093,7 @@ fn embed_fragments(
                 params_ref,
                 params_ref.basin_thresh,
                 &snapshot,
+                start.as_ref(),
                 end_time,
                 failures,
             )
@@ -1042,6 +1122,20 @@ fn embed_fragments(
             res.push(-1);
             return Ok(());
         }
+    }
+
+    if let Some(id) = params.optimize_conf_with_id {
+        if !confs_ok[0] {
+            rd_log_warning!("Failed to refine the conformer with the provided id, cancelling");
+            res.push(-1);
+            return Ok(());
+        }
+        let dest = mol.conformer_mut(id as i32)?;
+        for (i, &p) in confs[0].positions().iter().enumerate() {
+            dest.set_atom_pos(i as u32, p)?;
+        }
+        res.push(id as i32);
+        return Ok(());
     }
 
     let self_matches = if params.prune_rms_thresh > 0.0 {

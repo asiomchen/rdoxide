@@ -3,7 +3,7 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use crate::distgeom::BoundsMatrix;
+use crate::distgeom::{BoundsMatrix, ChiralSet};
 use crate::geometry::Point3D;
 
 /// How the initial coordinates are generated.
@@ -69,6 +69,11 @@ pub struct EmbedParameters {
     pub enable_sequential_random_seeds: bool,
     pub symmetrize_conjugated_terminal_groups_for_pruning: bool,
     pub embed_force_field: EmbedFF,
+    /// refine this conformer of the molecule in place instead of creating new
+    /// ones
+    pub optimize_conf_with_id: Option<u32>,
+    /// chiral sets in addition to the ones found in the molecule
+    pub additional_chiral_sets: Vec<ChiralSet>,
 }
 
 impl EmbedParameters {
@@ -130,6 +135,8 @@ impl Default for EmbedParameters {
             enable_sequential_random_seeds: false,
             symmetrize_conjugated_terminal_groups_for_pruning: true,
             embed_force_field: EmbedFF::Uff,
+            optimize_conf_with_id: None,
+            additional_chiral_sets: Vec::new(),
         }
     }
 }

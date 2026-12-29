@@ -68,13 +68,21 @@ fn same_side(
     p0: &Point3D,
     tol: f64,
 ) -> bool {
-    let normal = (*v2 - *v1).cross_product(&(*v3 - *v1));
-    let d1 = normal.dot_product(&(*v4 - *v1));
-    let d2 = normal.dot_product(&(*p0 - *v1));
-    if d1.abs() < tol || d2.abs() < tol {
+    let unit = |mut v: Point3D| {
+        // a zero vector stays zero, like upstream
+        let _ = v.normalize();
+        v
+    };
+    let normal = unit((*v2 - *v1).cross_product(&(*v3 - *v1)));
+    let d1 = normal.dot_product(&unit(*v4 - *v1));
+    // there has to be a volume to be inside
+    if d1.abs() < tol {
         return false;
     }
-    !((d1 < 0.0) ^ (d2 < 0.0))
+    // a point close to the plane counts as inside; the factor of 2 is an
+    // empirical adjustment
+    let d2 = normal.dot_product(&unit(*p0 - *v1));
+    d2.abs() < tol / 2.0 || d1 * d2 > 0.0
 }
 
 /// Whether the center lies inside the tetrahedron of the other four points.

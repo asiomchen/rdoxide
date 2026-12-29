@@ -3,6 +3,7 @@
 //! value is written as a string; the callback and CPCI are not serialized.
 
 use super::embed_params::{EmbedFF, EmbedParameters, InitialEmbeddingMode};
+use crate::distgeom::ChiralSet;
 use crate::error::{RDKitError, Result};
 use crate::geometry::Point3D;
 use crate::rdgeneral::ptree::PTree;
@@ -25,7 +26,7 @@ macro_rules! int_param {
         }
     )*};
 }
-int_param!(u32, i32);
+int_param!(u32, i32, u64, usize);
 
 impl ParamValue for bool {
     fn to_text(&self) -> String {
@@ -134,6 +135,8 @@ fn format_g17(value: f64) -> String {
     }
 }
 
+const CHIRAL_SET_IDS: [&str; 5] = ["d_idx0", "d_idx1", "d_idx2", "d_idx3", "d_idx4"];
+
 /// Applies `$m!(json_name, rust_field)` to every plain parameter, in
 /// upstream's order.
 macro_rules! embed_params_fields {
@@ -190,6 +193,9 @@ pub fn embed_parameters_to_json(params: &EmbedParameters) -> String {
         "initialEmbeddingMode",
         params.initial_embedding_mode.to_text(),
     );
+    if let Some(id) = params.optimize_conf_with_id {
+        pt.put("optimizeConfWithId", id.to_text());
+    }
     if let Some(coord_map) = &params.coord_map {
         let mut coord_pt = PTree::new();
         for (idx, p) in coord_map {
@@ -212,6 +218,20 @@ pub fn embed_parameters_to_json(params: &EmbedParameters) -> String {
             matrix.push(row);
         }
         pt.add_child("boundsMatrix", matrix);
+    }
+    if !params.additional_chiral_sets.is_empty() {
+        let mut sets = PTree::new();
+        for s in &params.additional_chiral_sets {
+            let mut set = PTree::new();
+            for (name, idx) in CHIRAL_SET_IDS.iter().zip(s.ids()) {
+                set.put(name, idx.to_text());
+            }
+            set.put("d_volumeLowerBound", s.volume_lower_bound.to_text());
+            set.put("d_volumeUpperBound", s.volume_upper_bound.to_text());
+            set.put("d_structureFlags", s.structure_flags.to_text());
+            sets.push(set);
+        }
+        pt.add_child("additionalChiralSets", sets);
     }
     pt.to_json()
 }
@@ -262,6 +282,35 @@ pub fn update_embed_parameters_from_json(params: &mut EmbedParameters, json: &st
         }
         params.coord_map = Some(map);
     }
+    if let Some(entries) = pt.child("additionalChiralSets") {
+        let mut sets = Vec::new();
+        for entry in entries.children() {
+            fn get<T: ParamValue>(entry: &PTree, name: &str) -> Option<T> {
+                entry.get_str(name).and_then(T::from_text)
+            }
+            // like upstream, the bounds are read as single precision
+            let bound = |name| f64::from(get::<f64>(entry, name).unwrap_or(0.0) as f32);
+            let (lower, upper) = (bound("d_volumeLowerBound"), bound("d_volumeUpperBound"));
+            if lower > upper {
+                return Err(RDKitError::Value(
+                    "Chiral set has inconsistent volume bounds.".into(),
+                ));
+            }
+            sets.push(ChiralSet::new(
+                CHIRAL_SET_IDS.map(|name| get(entry, name).unwrap_or(0)),
+                lower,
+                upper,
+                get(entry, "d_structureFlags").unwrap_or(0),
+            )?);
+        }
+        params.additional_chiral_sets = sets;
+    }
+    if let Some(id) = pt
+        .get_str("optimizeConfWithId")
+        .and_then(ParamValue::from_text)
+    {
+        params.optimize_conf_with_id = Some(id);
+    }
     if let Some(text) = pt.get_str("initialEmbeddingMode") {
         params.initial_embedding_mode = ParamValue::from_text(text).ok_or_else(|| {
             RDKitError::Value(
@@ -294,10 +343,13 @@ mod tests {
         let mut p = EmbedParameters::etkdg_v3();
         p.random_seed = 42;
         p.initial_embedding_mode = InitialEmbeddingMode::RandomCoordinateEmbedding;
+        p.optimize_conf_with_id = Some(3);
+        p.additional_chiral_sets = vec![ChiralSet::new([4, 1, 2, 3, 4], 2.5, 100.0, 1).unwrap()];
         let mut q = EmbedParameters::default();
         update_embed_parameters_from_json(&mut q, &embed_parameters_to_json(&p)).unwrap();
         assert_eq!(embed_parameters_to_json(&p), embed_parameters_to_json(&q));
-        assert_eq!(q.random_seed, 42);
+        assert_eq!((q.random_seed, q.optimize_conf_with_id), (42, Some(3)));
+        assert_eq!(q.additional_chiral_sets, p.additional_chiral_sets);
         let mut r = EmbedParameters::default();
         update_embed_parameters_from_json(&mut r, r#"{"randomSeed": 7, "clearConfs": false}"#)
             .unwrap();

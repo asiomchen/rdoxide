@@ -25,6 +25,11 @@ pub struct ChiralSet {
 }
 
 impl ChiralSet {
+    /// The center and the four points.
+    pub fn ids(&self) -> [usize; 5] {
+        [self.idx0, self.idx1, self.idx2, self.idx3, self.idx4]
+    }
+
     pub fn new(
         pids: [usize; 5],
         lower_vol_bound: f64,
