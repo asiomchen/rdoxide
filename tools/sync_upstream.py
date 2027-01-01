@@ -117,7 +117,8 @@ def _cxx_raw_concat(src: str, start_marker: str) -> str:
         lit = src.find('R"DAT(', pos)
         semi = src.find(";", pos)
         if lit == -1 or semi < lit:
-            return "".join(_RAW_RE.findall(src[start:semi]))
+            # upstream splits the table in the middle of calcium, without a line break
+            return "\n".join(_RAW_RE.findall(src[start:semi]))
         pos = src.index(')DAT"', lit) + 5
 
 

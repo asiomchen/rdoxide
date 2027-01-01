@@ -248,6 +248,8 @@ mod tests {
         assert!((pt.get_mass_for_isotope(6, 13).unwrap() - 13.003354838).abs() < 1e-8);
         assert!((pt.get_abundance_for_isotope(1, 2).unwrap() - 0.0115).abs() < 1e-8);
         assert_eq!(pt.get_mass_for_isotope(6, 1000).unwrap(), 0.0);
+        // the first row after a split in upstream's table
+        assert!((pt.get_mass_for_isotope(20, 47).unwrap() - 46.954546).abs() < 1e-8);
         assert_eq!(pt.get_most_common_isotope(6).unwrap(), 12);
     }
 
